@@ -1,32 +1,37 @@
-<section class="page-intro">
-  <div><p class="section-label">Your next stop</p><h1>Find a place worth<br class="desktop-break"> the detour.</h1><p>Filter the practical details, read the ratings, and compare your favourites.</p></div>
-  <div class="intro-stamp" aria-hidden="true"><span>Go somewhere</span><strong>curious ↗</strong></div>
+<section class="journey-hero">
+  <div class="hero-copy"><p class="section-label"><app-travel-icon name="leaf" /> A pocketful of possibilities</p><h1>A little curiosity.<br>A lovely <span>detour.</span></h1><p>Quiet gardens, cosy cafés, somewhere new.<br class="desktop-break"> Find the little places that make a journey yours.</p><div class="hero-signoff"><span class="handwritten">Where shall we wander?</span><app-travel-icon name="arrow" /></div></div>
+  <div class="hero-picture"><img src="/photos/journey.jpg" width="900" height="520" alt="A quiet lakeside village beneath green mountains." fetchpriority="high"><span class="postmark" aria-hidden="true">A little<br>way away</span></div>
 </section>
+<section class="discovery-workspace" aria-labelledby="trip-filters-title">
+<div class="workspace-heading"><div><span class="notebook-tab"><app-travel-icon name="compass" /> Let's make a little plan</span><h2 id="trip-filters-title" class="sr-only">Find places for your trip</h2></div><button type="button" class="text-button" (click)="reset()">Reset filters</button></div>
 <form [formGroup]="form" class="filters" aria-label="Filter places" (submit)="$event.preventDefault()">
-  <div class="search-field"><label for="q">Search places</label><input id="q" formControlName="q" type="search" placeholder="Try Belfast or museum" maxlength="200" autocomplete="off"></div>
+  <div class="search-field"><label for="q">Search places</label><div class="search-input"><app-travel-icon name="search" /><input id="q" formControlName="q" type="search" placeholder="A city, a museum, a little escape…" maxlength="200" autocomplete="off"></div></div>
   <div><label for="country">Country</label><select id="country" formControlName="country"><option value="">All countries</option>@for (country of countries(); track country) { <option [value]="country">{{ country }}</option> }</select></div>
   <div><label for="category">Category</label><select id="category" formControlName="category"><option value="">All categories</option>@for (category of catalog()?.summary?.categories || []; track category._id) { <option [value]="category._id">{{ category._id }}</option> }</select></div>
   <div><label for="rating">Minimum rating</label><select id="rating" formControlName="min_rating"><option value="">Any rating</option><option value="4">4 stars and up</option><option value="3">3 stars and up</option><option value="2">2 stars and up</option><option value="1">1 star and up</option><option value="5">5 stars</option></select></div>
+  <div><label for="max-rating">Maximum rating</label><select id="max-rating" formControlName="max_rating"><option value="">Any rating</option><option value="5">Up to 5 stars</option><option value="4">Up to 4 stars</option><option value="3">Up to 3 stars</option><option value="2">Up to 2 stars</option><option value="1">Up to 1 star</option></select></div>
   <div><label for="access">Step-free access</label><select id="access" formControlName="accessible"><option value="">Any access</option><option value="true">Available</option><option value="false">Limited</option></select></div>
   <div><label for="sort">Sort by</label><select id="sort" formControlName="sort"><option value="name">Place name</option><option value="rating">Average rating</option><option value="review_count">Review count</option></select></div>
   <div><label for="order">Order</label><select id="order" formControlName="order"><option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
-  <button type="button" class="text-button" (click)="reset()">Reset filters</button>
 </form>
+</section>
+<nav class="category-trail" aria-label="Quick category filters"><span>In the mood for</span><button type="button" [class.chosen]="!form.controls.category.value" [attr.aria-pressed]="!form.controls.category.value" (click)="chooseCategory('')"><app-travel-icon name="compass" />A little of everything</button>@for (category of ['Park','Cafe','Museum','Restaurant','Attraction']; track category) { <button type="button" [class.chosen]="form.controls.category.value === category" [attr.aria-pressed]="form.controls.category.value === category" (click)="chooseCategory(category)"><img [src]="categoryArt(category)" alt="" aria-hidden="true" width="32" height="24">{{ category === 'Park' ? 'A breath of fresh air' : category === 'Cafe' ? 'A cosy café' : category === 'Museum' ? 'A curious little museum' : category === 'Restaurant' ? 'Something delicious' : 'A new discovery' }}</button> }</nav>
 @if (selection.count()) { <aside class="compare-tray"><div><strong>{{ selection.count() }} {{ selection.count() === 1 ? 'place' : 'places' }} on your shortlist</strong><span>Compare ratings, access and price side by side.</span></div><a class="button" routerLink="/compare">Compare places ↗</a></aside> }
 @if (selection.notice()) { <p class="feedback" role="status">{{ selection.notice() }}</p> }
 @let result = state();
 @if (result.status === 'loading') { <app-loading /> }
 @if (result.status === 'error') { <section class="empty" role="alert"><h2>We could not load places</h2><p>{{ result.message }}</p><button (click)="retry()">Try again</button></section> }
 @if (result.status === 'ready') {
-  <div class="results-heading"><h2>{{ hasFilters() ? 'Your matches' : 'Places to explore' }}</h2><p aria-live="polite">{{ result.data.total }} places · Page {{ filters().page }} of {{ result.data.pages || 1 }}</p></div>
+  <div class="results-heading"><div><p class="section-label">Postcards from your next adventure</p><h2>{{ hasFilters() ? 'Your matches' : 'Places to explore' }}<span class="heading-leaf" aria-hidden="true">✧</span></h2></div><p aria-live="polite">{{ result.data.total }} places · Page {{ filters().page }} of {{ result.data.pages || 1 }}</p></div>
   @if (!result.data.data.length) { <section class="empty"><h3>{{ filters().page > 1 ? 'This page has no places' : 'No places match these filters' }}</h3><p>Try a broader search or return to the first page.</p><button (click)="reset()">Show all places</button></section> }
   <div class="places-grid">@for (place of result.data.data; track place._id) {
-    <article class="place-card">
+    <article class="place-card" [attr.data-category]="place.category">
+      <a class="postcard-scene" [routerLink]="['/places', place.city_id, place._id]" [queryParams]="{from: returnUrl}" tabindex="-1" aria-hidden="true"><img [src]="categoryArt(place.category)" alt="" width="520" height="300" loading="lazy"><span class="postcard-stamp"><app-travel-icon name="leaf" /></span></a>
       <div class="place-band" [attr.data-category]="place.category"><span>{{ place.category }}</span><span>{{ place.country }}</span></div>
-      <div class="place-content"><p class="city-label">{{ place.city_name }}</p><h3><a [routerLink]="['/places', place.city_id, place._id]" [queryParams]="{from: returnUrl}">{{ place.name }}</a></h3>
+      <div class="place-content"><p class="city-label"><app-travel-icon name="pin" />{{ place.city_name }}</p><h3><a [routerLink]="['/places', place.city_id, place._id]" [queryParams]="{from: returnUrl}">{{ place.name }}</a></h3>
       <app-rating [value]="place.average_rating" [count]="place.review_count" />
       <p class="address">{{ place.address }}</p><div class="place-facts"><span>{{ place.accessible ? 'Step-free access' : 'Limited step-free access' }}</span><span>{{ place.price_level === 0 ? 'Free' : (place.price_level === undefined ? 'Price not listed' : 'Price level ' + place.price_level + '/4') }}</span></div>
-      <button type="button" class="secondary full-width" [attr.aria-pressed]="selection.has(place._id)" [attr.aria-label]="(selection.has(place._id) ? 'Remove ' : 'Compare ') + place.name" (click)="selection.toggle(place)">{{ selection.has(place._id) ? '✓ Added to comparison' : '+ Compare place' }}</button></div>
+      <button type="button" class="secondary full-width" [attr.aria-pressed]="selection.has(place._id)" [attr.aria-label]="(selection.has(place._id) ? 'Remove ' : 'Compare ') + place.name" (click)="selection.toggle(place)"><app-travel-icon name="case" />{{ selection.has(place._id) ? '✓ Added to comparison' : '+ Compare place' }}</button><span class="postcard-caption" aria-hidden="true">a little place to remember</span></div>
     </article>
   }</div>
   @if (result.data.pages > 1) { <nav class="pagination" aria-label="Place pages"><button class="secondary" [disabled]="filters().page <= 1" (click)="changePage(filters().page - 1)">← Previous page</button><span>{{ filters().page }} / {{ result.data.pages }}</span><button class="secondary" [disabled]="filters().page >= result.data.pages" (click)="changePage(filters().page + 1)">Next page →</button></nav> }

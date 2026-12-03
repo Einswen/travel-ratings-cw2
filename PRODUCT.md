@@ -1,33 +1,21 @@
-# Product
+# Travel Ratings product brief
 
-## Register
+## Purpose
 
-product
+Help travellers find places, compare a shortlist, judge ratings and contribute reviews and replies. Administrators maintain the destination catalog and inspect account/activity records.
 
-## Users
+## Users and scope
 
-Travellers comparing places and contributing reviews, using a phone while planning a visit or a laptop when selecting a shortlist. The COM661 demonstration uses synthetic listings and reviews, explicitly labelled as coursework data.
+Public users browse places, cities, nearby destinations and rating insights. Signed-in travellers contribute reviews, replies and helpful votes and manage their profile. Administrators manage cities and places and view accounts and audit history. Angular communicates with the unchanged CW1 Flask/MongoDB API through all 41 business method/path combinations.
 
-## Product Purpose
+## Visual direction
 
-Travel Ratings connects place discovery, comparison and account-owned reviews. A user can combine practical filters, compare up to three live records, inspect rating evidence, and create, edit or delete a contribution through the CW1 API.
+Fresh, playful and travel-oriented. Preserve the gentle green travel-journal interface, rounded typography, paper surfaces and postcard framing. The user requested real, freely usable photographs for scenic imagery. Use local Unsplash photos with source/licence records; avoid cartoon scene illustrations and a plain minimalist aesthetic.
 
-## Brand Personality
+## Product copy
 
-Bright, lively and travel-minded. The user confirmed a task-focused travel discovery and review tool on 2026-12-03, with this personality. Copy remains specific and helpful.
+Keep controls and help focused on travel tasks. Remove coursework, synthetic-data and implementation banners from product pages. Preserve accurate dataset provenance, attribution and AI contribution in the project documents.
 
-## Anti-references
+## Quality
 
-Avoid an administrative spreadsheet as the main experience, dark analytical dashboards, and travel advertising that presents synthetic fixtures as real recommendations. Avoid decorative counters and controls disconnected from the API.
-
-## Design Principles
-
-- Keep discovery and contribution in one understandable flow.
-- Make the rating distribution and review count visible beside the average.
-- Preserve search context in the URL and editing intent on request failures.
-- Let selection and navigation feel light and direct.
-- Match each visible claim to actual API data or an explicitly labelled fixture.
-
-## Accessibility & Inclusion
-
-Target WCAG 2.2 AA contrast and keyboard operation; provide visible focus, labelled native controls, live feedback, responsive layouts, a text equivalent for charts, and reduced-motion styles. These are implementation targets, not a claim of certification.
+Keyboard operation, responsive layouts at phone/tablet/desktop widths, visible validation, pending controls, real API persistence, route permissions and draft preservation after version conflicts. Video remains deferred by the user.

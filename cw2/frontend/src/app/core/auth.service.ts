@@ -34,6 +34,8 @@ export class AuthService {
   register(username: string, password: string, display_name: string) {
     return this.http.post<User>('/api/v1/auth/register', { username, password, display_name });
   }
+  updateProfile(display_name: string) { return this.http.patch<User>('/api/v1/users/me', { display_name }).pipe(tap(user => this.user.set(user))); }
+  deactivate() { return this.http.delete<void>('/api/v1/users/me').pipe(tap(() => this.clear())); }
   logout() { return this.http.post<void>('/api/v1/auth/logout', {}).pipe(tap(() => this.clear())); }
   clear(message = '') {
     this.user.set(null); this.accessToken = ''; this.expiresAt = 0; this.notice.set(message);
@@ -58,3 +60,5 @@ export function safeReturnUrl(value: string | null): string {
   return value && /^\/(?!\/)/.test(value) && !/[\\\r\n]/.test(value) ? value : '/explore';
 }
 export const accountGuard: CanActivateFn = (_, state) => inject(AuthService).user() ? true : inject(Router).createUrlTree(['/sign-in'], { queryParams: { returnUrl: state.url } });
+
+export const adminGuard: CanActivateFn = () => inject(AuthService).user()?.role === 'admin' ? true : inject(Router).createUrlTree(['/account']);

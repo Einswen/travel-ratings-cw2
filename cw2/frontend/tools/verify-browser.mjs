@@ -12,6 +12,8 @@ const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', timezoneId: 'Asia/Shanghai' });
 const page = await context.newPage();
 page.setDefaultTimeout(12000);
+const endpointCalls = new Set();
+page.on('request', request => { const url = new URL(request.url()); if (url.pathname.startsWith('/api/v1/')) endpointCalls.add(request.method() + ' ' + url.pathname.replace(/[a-f0-9]{24}/g, '{id}')); });
 const checks = []; const errors = []; const accessibility = []; const contrast = [];
 page.on('pageerror', error => errors.push(error.message));
 let token = ''; let reviewPath = ''; let accountCreated = false;
@@ -21,7 +23,7 @@ const marker = `CW2 acceptance ${Date.now()}`;
 async function check(name, action) {
   const start = Date.now(); await action(); checks.push({ name, status: 'passed', milliseconds: Date.now() - start }); console.log(`PASS ${name}`);
 }
-async function screenshot(name) { await page.screenshot({ path: path.join(evidence, name), fullPage: true }); }
+async function screenshot(name) { await page.evaluate(() => document.fonts.ready); await page.screenshot({ path: path.join(evidence, name), fullPage: true }); }
 async function a11y(name) {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
   accessibility.push({ page: name, violations: results.violations.map(v => ({ id: v.id, impact: v.impact, description: v.description, nodes: v.nodes.map(n => ({ target: n.target, summary: n.failureSummary })) })), incomplete: results.incomplete.map(x => ({ id: x.id, nodes: x.nodes.length })) });
@@ -52,9 +54,21 @@ const headers = () => ({ Authorization: `Bearer ${token}` });
 try {
   await check('Public discovery loads real API records', async () => {
     await page.goto(base + '/explore'); await page.locator('.place-card').first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await page.evaluate(() => document.fonts.check('800 16px Nunito')), 'Local rounded font loaded');
+    assert.ok(await page.locator('.hero-picture>img').evaluate(img => img.complete && img.naturalWidth > 0), 'Travel hero photograph loaded');
     assert.equal(await page.locator('.place-card').count(), 12); await screenshot('01-explore-desktop.png'); await a11y('Explore desktop');
   });
   let searchUrl = '';
+  await check('Photographic category shortcuts update the real search state', async () => {
+    await page.getByRole('button', { name: 'A cosy café', exact: true }).click();
+    await page.waitForURL(/category=Cafe/);
+    await page.waitForFunction(() => { const labels = [...document.querySelectorAll('.place-band>span:first-child')]; return labels.length > 0 && labels.every(label => label.textContent === 'Cafe'); });
+    assert.equal(await page.getByLabel('Category', { exact: true }).inputValue(), 'Cafe');
+    await page.getByRole('button', { name: 'A little of everything', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#category')?.value === '');
+    await page.locator('.place-card').first().waitFor();
+  });
   await check('Combined URL filters, details and back navigation preserve intent', async () => {
     await page.getByLabel('Country', { exact: true }).selectOption('United Kingdom');
     await page.getByLabel('Category', { exact: true }).selectOption('Museum');
@@ -187,6 +201,6 @@ try {
     const login = await context.request.post(base + '/api/v1/auth/login', { data: { username, password } }).catch(() => null);
     if (login?.ok()) { const cleanup = await login.json(); await context.request.delete(base + '/api/v1/users/me', { headers: { Authorization: `Bearer ${cleanup.access_token}` } }); }
   }
-  await fs.writeFile(path.join(evidence, 'browser-results.json'), JSON.stringify({ generatedAt: new Date().toISOString(), base, browser: browser.version(), checks, errors, accessibility, contrast }, null, 2));
+  await fs.writeFile(path.join(evidence, 'browser-results.json'), JSON.stringify({ generatedAt: new Date().toISOString(), base, browser: browser.version(), checks, errors, accessibility, contrast, endpointCalls: [...endpointCalls].sort() }, null, 2));
   await browser.close();
 }

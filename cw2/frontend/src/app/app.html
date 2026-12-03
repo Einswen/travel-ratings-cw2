@@ -1,15 +1,16 @@
 <a class="skip" href="#main" (click)="skipNavigation($event)">Skip to main content</a>
 <header class="site-header">
-  <a routerLink="/explore" class="brand" aria-label="Travel Ratings home"><span class="brand-icon" aria-hidden="true">↗</span>Travel<span>Ratings</span></a>
+  <a routerLink="/explore" class="brand" aria-label="Travel Ratings home"><span class="brand-icon"><app-travel-icon name="leaf" /></span><span class="brand-name">Travel Ratings<small>A little way away.</small></span></a>
   <nav aria-label="Main navigation">
-    <a routerLink="/explore" routerLinkActive="active">Explore</a>
-    <a routerLink="/compare" routerLinkActive="active">Compare <span class="count">{{ selection.count() }}</span></a>
-    <a routerLink="/insights" routerLinkActive="active">Rating insights</a>
+    <a routerLink="/explore" routerLinkActive="active"><app-travel-icon name="compass" />Explore</a>
+    <a routerLink="/compare" routerLinkActive="active"><app-travel-icon name="case" />Compare <span class="count">{{ selection.count() }}</span></a>
+    <a routerLink="/cities" routerLinkActive="active"><app-travel-icon name="pin" />Cities</a>
+    <a routerLink="/insights" routerLinkActive="active"><app-travel-icon name="journal" />Rating insights</a>
   </nav>
-  <a class="account-link" [routerLink]="auth.user() ? '/account' : '/sign-in'">{{ auth.user()?.display_name || 'Sign in' }} <span aria-hidden="true">↗</span></a>
+  @if(auth.user()?.role === 'admin') { <a class="manage-link" routerLink="/manage">Destination desk</a> }
+  <a class="account-link" [routerLink]="auth.user() ? '/account' : '/sign-in'"><app-travel-icon name="leaf" />{{ auth.user()?.display_name || 'Sign in' }}</a>
 </header>
-<div class="dataset-note">A travel planning playground. Listings and reviews are synthetic coursework data.</div>
 @if (auth.notice()) { <div class="notice page-width" role="status">{{ auth.notice() }} <a routerLink="/sign-in">Sign in</a></div> }
 <main id="main" class="page-width" tabindex="-1"><router-outlet /></main>
-<footer class="site-footer page-width"><span>Travel Ratings · COM661</span><span>Explore thoughtfully. Share what matters.</span></footer>
+<footer class="site-footer page-width"><div class="footer-brand"><app-travel-icon name="leaf" /><span>Travel Ratings<small>Little places. Lovely possibilities.</small></span></div><span>A little curiosity goes a long way.<br><small>Find your next lovely detour.</small></span></footer>
 <div class="sr-only" aria-live="polite">{{ selection.notice() }}</div>

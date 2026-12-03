@@ -1,21 +1,21 @@
-# Travel Ratings Design
+# Travel Ratings design system
 
-## Scene and theme
+## Scene and identity
 
-A traveller sits beside a bright window, comparing a few places on a laptop before saving a route to their phone. The interface is light, readable and lively, with generous white space and a restrained blue-violet action colour. Travel energy comes from clear place names, category colours and responsive selection feedback.
+A traveller plans a quiet escape with a pocket journal open nearby. A fresh moss-green interface and real travel photography make the application feel playful and outdoorsy. The user asked for rounded cartoon-inspired controls while replacing cartoon scenery with photographs.
 
-## Colour strategy
+## Palette and type
 
-Restrained product palette. The impeccable seed is hue 280; the primary uses hue 274 with a lower lightness for legibility. Background is pure white. A pale yellow accent highlights the coursework-data notice, and blue-violet identifies active actions. All authored colour tokens use OKLCH.
-
-## Typography
-
-System sans-serif; 16px body, 14px compact metadata, 20/26/40px heading hierarchy. Tabular numerals for rating and count comparisons. Prose width capped at 70ch.
+Moss controls #486640, green ink #354833, cream surfaces #fffdf4, sage background #f5f6e9 and leaf borders #cdd5b8. Nunito is self-hosted under the SIL Open Font License. Use clear labels, solid-colour text and measured contrast.
 
 ## Layout and components
 
-Top navigation, compact task introduction, filter workspace and responsive place grid. Detail pages have a wide review column and a rating sidebar. Comparison uses a semantic table in a labelled horizontally scrollable region. Native forms, details disclosures and inline deletion confirmation preserve familiar keyboard behaviour.
+Capsule navigation links Explore, Cities, Compare and Rating insights. Account and administrator links follow identity. Discovery pairs a photographic hero with a notebook filter workspace and postcard result cards. Local category photography, paper tape and small icon stamps supply travel character. Shared controls and surfaces extend to city discovery, discussions, account settings and the destination desk.
 
-## State and motion
+The six Unsplash photographs are local assets in cw2/frontend/public/photos. SOURCES.json preserves exact URLs and hashes; LICENSE.md records the free-use terms. Images are category/scenic covers rather than verified images of each fixture listing. Product pages omit coursework and synthetic-data banners; documentation records provenance.
 
-Visible content by default. Skeleton loading, useful empty states, recoverable errors, inline success feedback and disabled pending actions. Short colour and opacity transitions only, with reduced-motion support.
+## Workflow and accessibility
+
+Use named forms and inline editing with loading, pending, empty, error and successful states. Preserve drafts after failed saves. Original ETags protect review/reply/destination edits. PATCH saves changed fields; PUT replaces editable details. Deletion and account deactivation require confirmation. Route guards and server authorization protect administrator controls.
+
+Mobile layouts stack filters and panels. Wide semantic tables scroll inside labelled regions. Keyboard skip navigation, focus outlines, labelled controls and reduced-motion support remain part of the shared system.

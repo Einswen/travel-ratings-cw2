@@ -46,6 +46,24 @@ describe('API contract and authentication', () => {
     const req = http.expectOne('/api/v1/cities/city/places/place/reviews/review');
     expect(req.request.method).toBe('DELETE'); expect(req.request.headers.get('If-Match')).toBe('"5"'); req.flush(null, { status: 204, statusText: 'No Content' });
   });
+  it('preserves reply versions and distinguishes partial from replacement updates', () => {
+    api.saveReply('c','p','r','b','Keep this draft','"8"','PATCH').subscribe();
+    const req=http.expectOne('/api/v1/cities/c/places/p/reviews/r/replies/b');
+    expect(req.request.method).toBe('PATCH'); expect(req.request.headers.get('If-Match')).toBe('"8"'); expect(req.request.body).toEqual({text:'Keep this draft'}); req.flush({});
+  });
+  it('protects likes with the version read immediately before the operation', () => {
+    api.setLike('c','p','r',false,'"19"').subscribe();
+    const req=http.expectOne('/api/v1/cities/c/places/p/reviews/r/likes/me');
+    expect(req.request.method).toBe('DELETE'); expect(req.request.headers.get('If-Match')).toBe('"19"'); req.flush(null,{status:204,statusText:'No Content'});
+  });
+  it('keeps a partial city update separate from a full replacement', () => {
+    api.saveCity('c',{description:'A new description'},'"11"','PATCH').subscribe();
+    const req=http.expectOne('/api/v1/cities/c'); expect(req.request.method).toBe('PATCH'); expect(req.request.body).toEqual({description:'A new description'}); expect(req.request.headers.get('If-Match')).toBe('"11"'); req.flush({});
+  });
+  it('updates profile identity only after a successful response', () => {
+    const auth=TestBed.inject(AuthService);auth.updateProfile('New name').subscribe(); expect(auth.user()).toBeNull();
+    const req=http.expectOne('/api/v1/users/me');expect(req.request.method).toBe('PATCH');req.flush({_id:'u',username:'alice',display_name:'New name',role:'user'});expect(auth.user()?.display_name).toBe('New name');
+  });
   it('restores identity from the API rather than trusting a stored user profile', () => {
     sessionStorage.setItem('travel-session', JSON.stringify({ token: 'restored-token', expiresAt: Date.now() + 60000, user: { role: 'admin' } }));
     const auth = TestBed.inject(AuthService);

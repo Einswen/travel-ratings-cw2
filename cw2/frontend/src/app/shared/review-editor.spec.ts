@@ -14,20 +14,20 @@ describe('Review editor behaviour', () => {
   afterEach(() => http.verify());
   it('blocks an empty or whitespace-only review', () => {
     fixture.detectChanges(); const editor = fixture.componentInstance;
-    editor.form.setValue({ rating: 5, comment: '   ' }); editor.save();
+    editor.form.setValue({ mode: 'PUT', rating: 5, comment: '   ' }); editor.save();
     expect(editor.form.invalid).toBe(true); http.expectNone(path); expect(editor.pending()).toBe(false);
   });
   it('trims a valid contribution and emits success after the server response', () => {
     fixture.detectChanges(); const editor = fixture.componentInstance; let saved = false;
     editor.saved.subscribe(() => saved = true);
-    editor.form.setValue({ rating: 4, comment: '  Useful signs.  ' }); editor.form.markAsDirty(); editor.save();
+    editor.form.setValue({ mode: 'PUT', rating: 4, comment: '  Useful signs.  ' }); editor.form.markAsDirty(); editor.save();
     const req = http.expectOne(path); expect(req.request.body).toEqual({ rating: 4, comment: 'Useful signs.' });
     expect(saved).toBe(false); expect(editor.pending()).toBe(true); req.flush({});
     expect(saved).toBe(true); expect(editor.hasDraft()).toBe(false);
   });
   it('prevents a repeated click from creating two contributions', () => {
     fixture.detectChanges(); const editor = fixture.componentInstance;
-    editor.form.setValue({ rating: 4, comment: 'One contribution.' }); editor.save(); editor.save();
+    editor.form.setValue({ mode: 'PUT', rating: 4, comment: 'One contribution.' }); editor.save(); editor.save();
     const requests = http.match(path); expect(requests).toHaveLength(1); requests[0].flush({});
   });
   it('loads an existing representation and sends its original ETag', () => {
@@ -46,7 +46,7 @@ describe('Review editor behaviour', () => {
   });
   it('preserves input on a network failure and allows an explicit retry', () => {
     fixture.detectChanges(); const editor = fixture.componentInstance;
-    editor.form.setValue({ rating: 5, comment: 'Draft survives.' }); editor.save();
+    editor.form.setValue({ mode: 'PUT', rating: 5, comment: 'Draft survives.' }); editor.save();
     http.expectOne(path).error(new ProgressEvent('error')); expect(editor.form.controls.comment.value).toBe('Draft survives.');
     expect(editor.pending()).toBe(false); editor.save(); http.expectOne(path).flush({});
   });

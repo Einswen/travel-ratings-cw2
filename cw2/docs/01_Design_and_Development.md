@@ -4,19 +4,21 @@
 
 Travel Ratings connects three decisions that are often separated in a directory: finding a suitable place, judging the evidence behind its rating, and contributing an experience without losing work. The Angular frontend keeps these decisions in a continuous workflow. Search parameters survive a return from a place page, a shortlist becomes a live comparison, and review edits carry the version that the user actually read.
 
-The application is a travel discovery and review tool rather than a tourism advertising page. Its bright interface follows the user's chosen direction while giving practical information priority: category, country, access, price, average rating and review count. The coursework fixtures are identified as synthetic throughout the interface. The application therefore demonstrates travel-planning interactions without making unsupported recommendations about real venues.
+The application combines a playful travel-journal interface with self-hosted travel photography. Moss-green controls, rounded typography, cream surfaces and postcard framing connect public discovery, conversations, account settings and destination management. The scene and category photographs provide travel atmosphere; exact sources and licence terms are preserved with the local assets. Coursework provenance and AI contribution are documented here rather than displayed as banners inside the product. The data remains the unchanged CW1 fixture dataset.
 
 ## User tasks and contribution
 
 The discovery workspace combines name search, country, category, minimum rating, access, ordering and server-side pagination. A user can move to a detail page and return to the same query. A comparison holds up to three place identities and reloads their current representations rather than treating previously displayed values as permanently current.
 
-The detail page connects rating evidence to contribution. A distribution of one- to five-star reviews sits beside the average and count. Signed-in users can publish a review, read replies, and edit or delete their own contribution. The server independently enforces ownership. The interface uses the same error vocabulary for a failed request while preserving an editable draft when a write does not succeed.
+Photographic category shortcuts update the same reactive-form control and URL state as the native category selector. They offer a playful entry point into an existing, tested search mechanism without introducing a parallel filtering implementation.
+
+The detail page connects rating evidence to contribution. A distribution of one- to five-star reviews sits beside the average and count. Signed-in users can publish and update reviews, contribute replies, edit or delete their own replies, and mark reviews helpful. Replies expose paginated collections and individual versioned resources. The server independently enforces ownership. The interface uses the same error vocabulary for a failed request while preserving an editable draft when a write does not succeed.
 
 The insights route adds two ways to question an average: a minimum-review threshold for rankings and a period-by-period rating trend. Its rolling series is described precisely as the mean of the latest three observed period averages. It is not presented as a review-weighted or predictive measure. A table exposes the exact values behind the chart.
 
 ## Architecture
 
-The frontend uses standalone Angular components, strict TypeScript, reactive forms, signals and RxJS Observables. Pages are lazy-loaded through the Angular Router. The main application shell owns navigation and dataset context; it does not perform domain HTTP work.
+The frontend uses standalone Angular components, strict TypeScript, reactive forms, signals and RxJS Observables. Pages are lazy-loaded through the Angular Router. The main application shell owns navigation and identity context; it does not perform domain HTTP work.
 
 | Layer | Responsibility | Principal files |
 |---|---|---|
@@ -105,7 +107,15 @@ The automated tests target the mechanisms carrying these claims: request contrac
 
 OpenAI Codex was used to interpret the requirements, inspect the existing API, scaffold and implement the Angular frontend, write automated checks, and prepare these documents. AI assistance is substantial and includes generated code, documentation and debugging. The user selected the application's task focus and bright travel-oriented direction. No passage here claims that the student independently authored the generated implementation or has already demonstrated independent understanding.
 
-The AI conversation appendix is retained in the local assessment package, separately from this public repository. It records the user prompts and visible assistant responses available from the working chat. The student should preserve the full original chat and include any other CW2 sessions used later. Before submission, the student must review the code, test results, design reasoning, personal details and self-assessment, and be able to explain the most complex implementation in their own words. Video preparation is intentionally deferred by the user.
+The AI conversation appendix is retained in the local assessment package, separately from this public repository. It records user prompts and visible assistant responses from the working chat. The student should preserve the full original chat and include any other CW2 sessions used later. Before submission, the student must review the code, test results, design reasoning, personal details and self-assessment, and be able to explain the most complex implementation in their own words. Video preparation is intentionally deferred by the user.
+
+## Complete CW1 capability coverage
+
+The implementation now surfaces all 41 business method/path combinations declared by the CW1 Flask application, excluding protocol-generated HEAD and OPTIONS. City discovery supports filters, pagination, city-specific place collections and coordinate-based nearby search. Account settings update display names and deactivate ordinary accounts. The administrator destination desk creates, updates and deletes cities and places, lists accounts and exposes paginated audit activity and service health.
+
+City and place editors distinguish partial PATCH updates from complete PUT replacement. PATCH submits changed fields. PUT replaces editable details while the existing API retains nested resources. Each editor captures its ETag when opened, keeps the draft after a stale response and offers an explicit reload. Administrative routes require a validated administrator identity; the server remains authoritative for every protected request.
+
+Review discussion has its own local state, pending guard, validated text and draft protection. Likes read the current review immediately before the request and use that representation's ETag. Reply and destination mutations refresh their respective collections after confirmed success. These are domain controls connected to the existing API, not a generic endpoint console.
 
 ## References
 

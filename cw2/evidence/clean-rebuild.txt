@@ -1,0 +1,75 @@
+
+npm ci --offline --no-audit
+
+added 472 packages in 3s
+
+119 packages are looking for funding
+  run `npm fund` for details
+
+npm run build
+
+> travel-ratings-web@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-WYOTN7UW.js   | -             | 281.05 kB |                76.83 kB
+styles-LFWCBR5E.css | styles        |  37.09 kB |                 7.64 kB
+main-W4SGHTVF.js    | main          |   4.63 kB |                 1.60 kB
+chunk-TUMNRNTR.js   | -             |   2.12 kB |               873 bytes
+chunk-2SP3L7RS.js   | -             |   1.36 kB |               621 bytes
+chunk-LSU6SWGJ.js   | -             | 507 bytes |               507 bytes
+
+                    | Initial total | 326.75 kB |                88.08 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-NIATYDSL.js   | -             |  41.70 kB |                 8.64 kB
+chunk-JTNR44JM.js   | detail        |  26.53 kB |                 6.87 kB
+chunk-DND57Q2Q.js   | manage        |  19.21 kB |                 5.02 kB
+chunk-VOZHO7X5.js   | explore       |  13.13 kB |                 4.31 kB
+chunk-OPB47L3X.js   | cities        |  10.96 kB |                 3.40 kB
+chunk-JX7B6YHV.js   | insights      |   8.77 kB |                 3.10 kB
+chunk-H2YYZXEE.js   | compare       |   5.50 kB |                 1.86 kB
+chunk-DRHQOV2T.js   | auth-page     |   4.90 kB |                 1.89 kB
+chunk-BR2WJSAA.js   | -             |   4.82 kB |                 1.29 kB
+chunk-H4FDJ2N4.js   | account       |   4.79 kB |                 1.66 kB
+chunk-VXR6ONJ2.js   | -             |   2.03 kB |               881 bytes
+chunk-WHEEI3DN.js   | -             | 698 bytes |               698 bytes
+chunk-3GTKINGJ.js   | not-found     | 581 bytes |               581 bytes
+chunk-L5XKIIQR.js   | -             | 435 bytes |               435 bytes
+
+Application bundle generation complete. [2.029 seconds] - 2026-12-03T07:39:45.970Z
+
+Output location: <project>/cw2/runtime/archive-rebuild-je1njo4o/Travel_Ratings_Frontend/dist/travel-ratings-web
+
+
+npm run test:ci
+
+> travel-ratings-web@1.0.0 test:ci
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files              | Names                         |  Raw size
+styles.css                       | styles                        |  46.98 kB |
+spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB |
+spec-app-core-core.js            | spec-app-core-core            |  16.55 kB |
+chunk-RJZJBZ3O.js                | -                             |   9.73 kB |
+chunk-RSTWSNOR.js                | -                             |   4.75 kB |
+init-testbed.js                  | init-testbed                  |   1.21 kB |
+vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes |
+
+                                 | Initial total                 | 100.33 kB
+
+Application bundle generation complete. [0.595 seconds] - 2026-12-03T07:39:47.141Z
+
+
+ RUN  v4.1.12 <project>/cw2/runtime/archive-rebuild-je1njo4o/Travel_Ratings_Frontend
+
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  15:39:47
+   Duration  497ms (transform 67ms, setup 222ms, import 99ms, tests 70ms, environment 434ms)
+

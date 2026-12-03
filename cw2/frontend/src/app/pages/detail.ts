@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, inject, signal, viewChild, viewChildren } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
@@ -10,13 +10,14 @@ import { errorMessage, isVersionConflict, remote } from '../core/remote';
 import { SelectionService } from '../core/selection.service';
 import { Rating } from '../shared/rating';
 import { Loading } from '../shared/loading';
+import { ReviewConversation } from '../shared/review-conversation';
 import { ReviewEditor } from '../shared/review-editor';
 
-@Component({ selector: 'app-detail', imports: [RouterLink, DatePipe, DecimalPipe, Rating, Loading, ReviewEditor], templateUrl: './detail.html' })
+@Component({ selector: 'app-detail', imports: [RouterLink, DatePipe, DecimalPipe, Rating, Loading, ReviewEditor, ReviewConversation], templateUrl: './detail.html' })
 export class DetailPage {
   readonly api = inject(ApiService); readonly auth = inject(AuthService); readonly selection = inject(SelectionService);
   private readonly route = inject(ActivatedRoute); private readonly router = inject(Router); private readonly destroy = inject(DestroyRef);
-  readonly editor = viewChild(ReviewEditor);
+  readonly editor = viewChild(ReviewEditor); readonly conversations = viewChildren(ReviewConversation);
   readonly showEditor = signal(false); readonly editing = signal<Review | null>(null);
   readonly feedback = signal(''); readonly error = signal(''); readonly busy = signal(false);
   readonly deleting = signal<{ review: Review; etag: string } | null>(null);
@@ -33,8 +34,8 @@ export class DetailPage {
   get returnUrl() { const value = safeReturnUrl(this.route.snapshot.queryParamMap.get('from')); return value.startsWith('/explore') || value === '/compare' || value === '/insights' ? value : '/explore'; }
   get backLink() { return this.router.parseUrl(this.returnUrl); }
   get currentUrl() { return this.router.url; }
-  canLeave() { return !this.editor()?.hasDraft() || confirm('Leave this place and discard your unsaved review?'); }
-  refresh(page = this.page(), sort = this.sort()) { this.page.set(page); this.sort.set(sort); this.query$.next({ page, sort }); }
+  canLeave() { return (!this.editor()?.hasDraft() && !this.conversations().some(c => c.hasDraft())) || confirm('Leave this place and discard your unsaved review?'); }
+  refresh(page = this.page(), sort = this.sort()) { if (this.conversations().some(c => c.hasDraft()) && !confirm('Discard your unsaved reply and refresh these reviews?')) return; this.page.set(page); this.sort.set(sort); this.query$.next({ page, sort }); }
   canEdit(review: Review) { return !!this.auth.user() && (review.user_id === this.auth.user()?._id || this.auth.user()?.role === 'admin'); }
   openEditor(review: Review | null = null) { this.editing.set(review); this.showEditor.set(true); this.feedback.set(''); }
   saved() { this.showEditor.set(false); this.feedback.set('Your review was saved. Ratings and reviews have been refreshed.'); this.refresh(1); }

@@ -18,6 +18,7 @@ import { errorMessage, isVersionConflict } from '../core/remote';
         <label for="review-comment">Your experience</label><textarea id="review-comment" formControlName="comment" rows="5" maxlength="2000" aria-describedby="comment-help comment-error" [attr.aria-invalid]="form.controls.comment.touched && form.controls.comment.invalid"></textarea>
         <p id="comment-help" class="hint">Describe what helped your visit or what others should know. {{ form.controls.comment.value.length }}/2000 characters.</p>
         <p id="comment-error" class="field-error">@if (form.controls.comment.touched && form.controls.comment.invalid) { Write a review containing at least one non-space character, up to 2,000 characters. }</p>
+        @if (review()) { <label for="review-mode">Save method</label><select id="review-mode" formControlName="mode"><option value="PUT">Replace rating and review</option><option value="PATCH">Update rating and review</option></select> }
         <div class="actions"><button type="submit" [disabled]="conflict()">{{ pending() ? 'Saving review…' : (review() ? 'Save changes' : 'Publish review') }}</button></div>
       </fieldset>
       <button class="text-button" type="button" [disabled]="pending()" (click)="requestCancel()">Cancel review</button>
@@ -31,7 +32,7 @@ export class ReviewEditor implements OnInit {
   readonly saved = output<void>(); readonly cancelled = output<void>();
   readonly loading = signal(false); readonly pending = signal(false); readonly ready = signal(false); readonly conflict = signal(false); readonly error = signal(''); readonly notice = signal('');
   private etag = '';
-  readonly form = inject(FormBuilder).nonNullable.group({ rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]], comment: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(2000)]] });
+  readonly form = inject(FormBuilder).nonNullable.group({ mode: ['PUT' as 'PUT' | 'PATCH'], rating: [5, [Validators.required, Validators.min(1), Validators.max(5)]], comment: ['', [Validators.required, Validators.pattern(/\S/), Validators.maxLength(2000)]] });
   ngOnInit() { this.load(); }
   hasDraft() { return this.form.dirty; }
   load() {
@@ -53,9 +54,9 @@ export class ReviewEditor implements OnInit {
     this.form.markAllAsTouched();
     if (this.form.invalid || this.pending() || !this.ready() || this.conflict()) return;
     this.pending.set(true); this.error.set('');
-    const input = { ...this.form.getRawValue(), comment: this.form.controls.comment.value.trim() };
+    const input = { rating: this.form.controls.rating.value, comment: this.form.controls.comment.value.trim() };
     const review = this.review();
-    const request = review ? this.api.updateReview(this.cityId(), this.placeId(), review._id, input, this.etag) : this.api.addReview(this.cityId(), this.placeId(), input);
+    const request = review ? this.api.updateReview(this.cityId(), this.placeId(), review._id, input, this.etag, this.form.controls.mode.value) : this.api.addReview(this.cityId(), this.placeId(), input);
     request.pipe(takeUntilDestroyed(this.destroy)).subscribe({
       next: () => { this.pending.set(false); this.form.markAsPristine(); this.saved.emit(); },
       error: error => { this.pending.set(false); this.error.set(errorMessage(error)); this.conflict.set(isVersionConflict(error)); },

@@ -20,7 +20,6 @@ import { errorMessage } from '../core/remote';
       </fieldset>
     </form>
     <p class="auth-switch">{{ registering ? 'Already have an account?' : 'New here?' }} <a [routerLink]="registering ? '/sign-in' : '/register'" [queryParams]="{returnUrl: returnUrl}">{{ registering ? 'Sign in' : 'Create an account' }}</a></p>
-    <p class="hint">This local coursework application stores your sign-in token for this browser tab. Close the tab or sign out to end the local session.</p>
   </section></div>
 ` })
 export class AuthPage {

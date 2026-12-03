@@ -1,44 +1,44 @@
 [
   {
-    "file": "03_Application_Documentation.pdf",
-    "pages": 4,
-    "characters": 8336,
-    "out_of_page_chars": 0
-  },
-  {
-    "file": "04_Testing_Summary.pdf",
-    "pages": 5,
-    "characters": 8787,
+    "file": "01_Design_and_Development.pdf",
+    "pages": 6,
+    "characters": 16816,
     "out_of_page_chars": 0
   },
   {
     "file": "02_API_Endpoints_Summary.pdf",
-    "pages": 3,
-    "characters": 4739,
-    "out_of_page_chars": 0
-  },
-  {
-    "file": "07_Frontend_Code_Listing.pdf",
-    "pages": 54,
-    "characters": 111380,
-    "out_of_page_chars": 0
-  },
-  {
-    "file": "06_AI_Conversation_Appendix.pdf",
     "pages": 5,
-    "characters": 4602,
+    "characters": 9903,
     "out_of_page_chars": 0
   },
   {
-    "file": "01_Design_and_Development.pdf",
+    "file": "03_Application_Documentation.pdf",
+    "pages": 5,
+    "characters": 10914,
+    "out_of_page_chars": 0
+  },
+  {
+    "file": "04_Testing_Summary.pdf",
     "pages": 6,
-    "characters": 15082,
+    "characters": 11104,
     "out_of_page_chars": 0
   },
   {
     "file": "05_Self_Assessment_Draft.pdf",
     "pages": 2,
-    "characters": 4225,
+    "characters": 4290,
+    "out_of_page_chars": 0
+  },
+  {
+    "file": "06_AI_Conversation_Appendix.pdf",
+    "pages": 5,
+    "characters": 5799,
+    "out_of_page_chars": 0
+  },
+  {
+    "file": "07_Frontend_Code_Listing.pdf",
+    "pages": 110,
+    "characters": 228668,
     "out_of_page_chars": 0
   }
 ]

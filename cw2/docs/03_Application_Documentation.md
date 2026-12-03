@@ -12,6 +12,8 @@ The URL records the active filters. It can be bookmarked or shared, and the deta
 
 Each place shows category, country, city, name, rating evidence, address, access and price level. The comparison button toggles selection and announces the outcome. A full shortlist retains existing choices and asks the user to remove one before adding another.
 
+The storybook interface presents each listing as a photographic postcard. Photographs provide travel scenery and category covers. Quick choices such as A cosy café and A breath of fresh air select the corresponding category through the same URL-based search state. The photographs and icon sprite are stored locally under public/photos and public/art, and the rounded Nunito font is self-hosted with its SIL Open Font License.
+
 ## Compare
 
 Up to three selections persist in browser local storage. The saved values identify records; opening or refreshing the comparison requests their current data. The table compares location, category, average and count, access, price and address. On narrow screens, the labelled table region scrolls horizontally without forcing the whole page to overflow.
@@ -83,4 +85,26 @@ The UI manages review contributions; it reads replies but does not create, edit 
 | Browser automation lacks Chromium | Run `npx playwright install chromium` from frontend/. |
 | Port 4200 is occupied | Run either development server or production preview, not both. |
 
-AI contribution is documented in the Design and Development document and the repository's AI_USAGE.md. The full conversation appendix is retained in the local assessment package. Generated source code and documents require student review before submission.
+AI contribution is documented in the Design and Development document and AI_USAGE.md. The conversation appendix is retained in the local assessment package. Generated source code and documents require student review before submission.
+
+## City journeys and nearby search
+
+Open Cities to search by city name or country, select ordering, and page through destinations. A city opens its own paginated place collection. Nearby search accepts latitude, longitude and radius, then displays cities with kilometre distances and links to their places.
+
+## Discussions and helpful reviews
+
+Open Replies below a review to load its discussion and paginate the replies. Sign in to post a reply or mark a review helpful. Reply owners and administrators can edit or delete replies. The save method chooses a partial update or full text replacement. Review editing also supports both methods. A changed version preserves input and requires reloading the saved representation before retrying. Navigation warns about unsaved reply drafts.
+
+## Profile and account lifecycle
+
+Your account offers an editable display name, sign-out and, for ordinary accounts, deactivation. Deactivation signs out the account and keeps contributions attached to a stable deactivated identity. Administrators have a Destination desk link and cannot deactivate their own administrator account through the existing API.
+
+## Administrator destination desk
+
+Destinations lists cities and the selected city's places. Add or edit with named form fields for names, country/category, description, address, coordinates, image URL, access and price. Save changed fields uses PATCH; replace editable details uses PUT and removes optional fields left blank. Updates retain nested children according to CW1's contract. Delete actions explain cascading removal and require confirmation. Version conflicts retain the form draft and offer Reload saved details.
+
+Accounts and Activity show paginated server collections. The desk also displays the current service connection. Server authorization protects these capabilities independently of route guards.
+
+## Photograph sources
+
+Six photographs are self-hosted under public/photos. SOURCES.json preserves exact Unsplash download URLs, hashes and licence references; LICENSE.md records usage terms. The application makes no runtime request to an image provider. Nunito is self-hosted under its SIL Open Font License.

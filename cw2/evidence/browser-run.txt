@@ -1,0 +1,20 @@
+
+> travel-ratings-web@1.0.0 verify:browser
+> node tools/verify-browser.mjs
+
+PASS Public discovery loads real API records
+PASS Photographic category shortcuts update the real search state
+PASS Combined URL filters, details and back navigation preserve intent
+PASS Pagination and an empty query have explicit recoverable states
+PASS Comparison persists and refreshes live place representations
+PASS Registration signs in and returns to the selected place
+PASS Validation prevents an empty review and POST persists a valid review
+PASS PUT edits the owned review and refreshes the display
+PASS Stale PUT receives 412 and keeps the unsaved draft
+PASS Ownership is enforced by the API and DELETE removes the contribution
+PASS Insights provide actual rankings, chart and accessible data table
+PASS Phone, tablet and desktop layouts avoid document overflow
+PASS Keyboard users can skip navigation
+PASS Network failures produce an actionable error state
+PASS Revocation ends the session and the account route is guarded
+PASS Unknown routes offer a recovery path

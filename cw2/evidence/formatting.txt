@@ -1,0 +1,6 @@
+src/app/pages/cities.ts 97ms
+src/app/pages/manage.ts 21ms
+src/app/pages/manage.html 29ms
+src/app/pages/account.ts 10ms
+src/app/shared/review-conversation.ts 19ms
+src/app/core/api.service.ts 13ms

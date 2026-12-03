@@ -1,0 +1,34 @@
+{
+  "generatedAt": "2026-12-03T07:39:14.046Z",
+  "documents": [
+    {
+      "file": "01_Design_and_Development.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "02_API_Endpoints_Summary.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "03_Application_Documentation.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "04_Testing_Summary.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "05_Self_Assessment_Draft.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "06_AI_Conversation_Appendix.pdf",
+      "htmlOverflowChecks": 0
+    },
+    {
+      "file": "07_Frontend_Code_Listing.pdf",
+      "htmlOverflowChecks": 0
+    }
+  ],
+  "visualReview": "Pending: visual bridge connection failed; HTML overflow checks and PDF text/bounds checks are recorded separately."
+}

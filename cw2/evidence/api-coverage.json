@@ -1,0 +1,211 @@
+{
+  "business_method_path_count": 41,
+  "browser_observed_count": 41,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/api/v1/admin/audit",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/rankings",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/summary",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/trends",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/register",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cities",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cities/<city_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/cities/<city_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cities/<city_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cities/<city_id>/places",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/likes",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/likes/me",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/likes/me",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies",
+      "browser_request_observed": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id>",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cities/nearby",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/places",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users",
+      "browser_request_observed": true
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/users/me",
+      "browser_request_observed": true
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me",
+      "browser_request_observed": true
+    }
+  ]
+}

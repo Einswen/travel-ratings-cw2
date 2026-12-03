@@ -11,11 +11,11 @@ import { Loading } from '../shared/loading';
 @Component({ selector: 'app-insights', imports: [ReactiveFormsModule, RouterLink, DecimalPipe, DatePipe, Loading], templateUrl: './insights.html' })
 export class InsightsPage {
   private readonly api = inject(ApiService); private readonly retry$ = new Subject<void>();
-  readonly form = inject(FormBuilder).nonNullable.group({ category: 'Museum', minReviews: 3, interval: 'month' });
+  readonly form = inject(FormBuilder).nonNullable.group({ category: 'Museum', minReviews: 3, interval: 'month', city: '', dateFrom: '', dateTo: '', limit: 10 });
   readonly catalog = toSignal(this.api.catalog$.pipe(catchError(() => of(null))), { initialValue: null });
   readonly state = toSignal(merge(this.form.valueChanges.pipe(debounceTime(250)), this.retry$).pipe(startWith(null), switchMap(() => {
     const value = this.form.getRawValue();
-    return remote(forkJoin({ rankings: this.api.rankings(Number(value.minReviews), value.category), trends: this.api.trends(value.category, value.interval) }));
+    return remote(forkJoin({ rankings: this.api.rankings(Number(value.minReviews), value.category, value.city, Number(value.limit)), trends: this.api.trends(value.category, value.interval, value.city, value.dateFrom, value.dateTo) }));
   })), { initialValue: { status: 'loading' } as const });
   retry() { this.retry$.next(); }
   points(rows: Trend[], key: 'average_rating' | 'rolling_average_rating') { return rows.map((r, i) => `${this.x(i, rows.length)},${this.y(r[key])}`).join(' '); }

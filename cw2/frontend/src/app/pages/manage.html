@@ -1,0 +1,360 @@
+<section class="page-intro compact">
+  <div>
+    <p class="section-label">Destination desk</p>
+    <h1>Care for the places people discover.</h1>
+    <p>Manage destinations, check accounts and follow recent changes.</p>
+  </div>
+  <span class="connection-status" role="status">{{ health() }}</span>
+</section>
+<nav class="manage-tabs" aria-label="Management sections">
+  <button
+    class="secondary"
+    [attr.aria-pressed]="tab() === 'destinations'"
+    (click)="switchTab('destinations')"
+  >
+    Destinations</button
+  ><button class="secondary" [attr.aria-pressed]="tab() === 'users'" (click)="switchTab('users')">
+    Accounts</button
+  ><button class="secondary" [attr.aria-pressed]="tab() === 'audit'" (click)="switchTab('audit')">
+    Activity
+  </button>
+</nav>
+@if (error()) {
+  <div class="error" role="alert">
+    <p>{{ error() }}</p>
+    @if (editorKind() && editing()) {
+      <button class="secondary" [disabled]="busy()" (click)="edit(editing()!.kind, editing()!.id)">
+        Reload saved details
+      </button>
+    }
+  </div>
+}
+@if (notice()) {
+  <p class="notice" role="status">{{ notice() }}</p>
+}
+@if (tab() === 'destinations') {
+  <div class="management-layout">
+    <section class="management-cities">
+      <div class="results-heading">
+        <h2>Cities</h2>
+        <button [disabled]="busy()" (click)="newRecord('city')">Add city</button>
+      </div>
+      @if (!cities()) {
+        <p role="status">Loading cities…</p>
+      }
+      @for (city of cities()?.data || []; track city._id) {
+        <article class="management-row">
+          <button
+            class="city-select"
+            [attr.aria-pressed]="selectedCity()?._id === city._id"
+            [disabled]="busy()"
+            (click)="selectCity(city)"
+          >
+            <strong>{{ city.name }}</strong
+            ><span>{{ city.country }}</span>
+          </button>
+          <div class="actions">
+            <button class="text-button" [disabled]="busy()" (click)="edit('city', city._id)">
+              Edit {{ city.name }}</button
+            ><button
+              class="text-button danger-text"
+              [disabled]="busy()"
+              (click)="remove('city', city._id, city.name)"
+            >
+              Delete {{ city.name }}
+            </button>
+          </div>
+        </article>
+      }
+      @if ((cities()?.pages || 0) > 1) {
+        <nav class="pagination" aria-label="Manage city pages">
+          <button
+            class="secondary"
+            [disabled]="cityPage() <= 1"
+            (click)="loadCities(cityPage() - 1)"
+          >
+            Previous cities</button
+          ><span>{{ cityPage() }} / {{ cities()?.pages }}</span
+          ><button
+            class="secondary"
+            [disabled]="cityPage() >= (cities()?.pages || 1)"
+            (click)="loadCities(cityPage() + 1)"
+          >
+            Next cities
+          </button>
+        </nav>
+      }
+    </section>
+    <section class="management-places">
+      @if (selectedCity(); as city) {
+        <div class="results-heading">
+          <h2>Places in {{ city.name }}</h2>
+          <button [disabled]="busy()" (click)="newRecord('place')">Add place</button>
+        </div>
+        @for (place of places()?.data || []; track place._id) {
+          <article class="management-row">
+            <div>
+              <h3>
+                <a [routerLink]="['/places', city._id, place._id]">{{ place.name }}</a>
+              </h3>
+              <p>{{ place.category }} · {{ place.address }}</p>
+            </div>
+            <div class="actions">
+              <button class="text-button" [disabled]="busy()" (click)="edit('place', place._id)">
+                Edit {{ place.name }}</button
+              ><button
+                class="text-button danger-text"
+                [disabled]="busy()"
+                (click)="remove('place', place._id, place.name)"
+              >
+                Delete {{ place.name }}
+              </button>
+            </div>
+          </article>
+        } @empty {
+          <p>No places here yet. Add the first destination.</p>
+        }
+        @if ((places()?.pages || 0) > 1) {
+          <nav class="pagination" aria-label="Manage place pages">
+            <button
+              class="secondary"
+              [disabled]="placePage() <= 1"
+              (click)="loadPlaces(placePage() - 1)"
+            >
+              Previous places</button
+            ><span>{{ placePage() }} / {{ places()?.pages }}</span
+            ><button
+              class="secondary"
+              [disabled]="placePage() >= (places()?.pages || 1)"
+              (click)="loadPlaces(placePage() + 1)"
+            >
+              Next places
+            </button>
+          </nav>
+        }
+      } @else {
+        <h2>A home for every destination</h2>
+        <p>Select a city to manage its places.</p>
+      }
+    </section>
+  </div>
+  @if (editorKind(); as kind) {
+    <section class="account-panel destination-editor">
+      <h2>{{ editing() ? 'Edit' : 'Add' }} {{ kind }}</h2>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <fieldset [disabled]="busy()">
+          <legend class="sr-only">Destination details</legend>
+          <div class="destination-fields">
+            <div>
+              <label for="dest-name">{{ kind === 'city' ? 'City name' : 'Place name' }}</label
+              ><input id="dest-name" formControlName="name" maxlength="250" required />
+            </div>
+            @if (kind === 'city') {
+              <div>
+                <label for="dest-country">Country</label
+                ><input id="dest-country" formControlName="country" maxlength="250" required />
+              </div>
+            } @else {
+              <div>
+                <label for="dest-category">Place category</label
+                ><input
+                  id="dest-category"
+                  formControlName="category"
+                  maxlength="250"
+                  list="place-categories"
+                  required
+                /><datalist id="place-categories">
+                  <option>Park</option>
+                  <option>Cafe</option>
+                  <option>Museum</option>
+                  <option>Restaurant</option>
+                  <option>Attraction</option>
+                </datalist>
+              </div>
+              <div>
+                <label for="dest-address">Street address</label
+                ><input id="dest-address" formControlName="address" maxlength="250" required />
+              </div>
+            }
+            <div class="wide">
+              <label for="dest-description">Description</label
+              ><textarea
+                id="dest-description"
+                formControlName="description"
+                rows="4"
+                maxlength="2000"
+                [required]="kind === 'place'"
+              ></textarea>
+            </div>
+            <div class="wide">
+              <label for="dest-image">Photo URL (optional)</label
+              ><input
+                id="dest-image"
+                formControlName="image_url"
+                type="url"
+                maxlength="250"
+                placeholder="https://…"
+              />
+            </div>
+            <div>
+              <label for="dest-latitude">Latitude (optional)</label
+              ><input
+                id="dest-latitude"
+                formControlName="latitude"
+                type="number"
+                step="any"
+                min="-90"
+                max="90"
+              />
+            </div>
+            <div>
+              <label for="dest-longitude">Longitude (optional)</label
+              ><input
+                id="dest-longitude"
+                formControlName="longitude"
+                type="number"
+                step="any"
+                min="-180"
+                max="180"
+              />
+            </div>
+            @if (kind === 'place') {
+              <div>
+                <label for="dest-access">Step-free access</label
+                ><select id="dest-access" formControlName="accessible">
+                  <option [ngValue]="true">Available</option>
+                  <option [ngValue]="false">Limited</option>
+                </select>
+              </div>
+              <div>
+                <label for="dest-price">Price level</label
+                ><select id="dest-price" formControlName="price_level">
+                  <option [ngValue]="0">Free</option>
+                  <option [ngValue]="1">1 / 4</option>
+                  <option [ngValue]="2">2 / 4</option>
+                  <option [ngValue]="3">3 / 4</option>
+                  <option [ngValue]="4">4 / 4</option>
+                </select>
+              </div>
+            }
+            @if (editing()) {
+              <div>
+                <label for="dest-mode">Save method</label
+                ><select id="dest-mode" formControlName="mode">
+                  <option value="PATCH">Save changed fields</option>
+                  <option value="PUT">Replace editable details</option>
+                </select>
+                <p class="hint">
+                  Replace also removes optional fields left blank. Nested contributions stay
+                  attached.
+                </p>
+              </div>
+            }
+          </div>
+          @if (form.touched && form.invalid) {
+            <p class="field-error">Check the required name, field lengths, photo URL and price.</p>
+          }
+          <div class="actions">
+            <button>{{ busy() ? 'Saving…' : 'Save ' + kind }}</button
+            ><button type="button" class="secondary" (click)="cancelEditor()">
+              Cancel changes
+            </button>
+          </div>
+        </fieldset>
+      </form>
+    </section>
+  }
+}
+@if (tab() === 'users') {
+  <section class="account-panel">
+    <div class="results-heading">
+      <h2>Traveller accounts</h2>
+      <button class="secondary" (click)="loadUsers()">Refresh accounts</button>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Accounts" tabindex="0">
+      <table>
+        <caption>
+          {{
+            users()?.total || 0
+          }}
+          accounts
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Username</th>
+            <th scope="col">Display name</th>
+            <th scope="col">Role</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of users()?.data || []; track user._id) {
+            <tr>
+              <th scope="row">{{ user.username }}</th>
+              <td>{{ user.display_name }}</td>
+              <td>{{ user.role }}</td>
+              <td>{{ user.active ? 'Active' : 'Deactivated' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label="Account pages">
+      <button class="secondary" [disabled]="userPage() <= 1" (click)="loadUsers(userPage() - 1)">
+        Previous accounts</button
+      ><span>{{ userPage() }} / {{ users()?.pages || 1 }}</span
+      ><button
+        class="secondary"
+        [disabled]="userPage() >= (users()?.pages || 1)"
+        (click)="loadUsers(userPage() + 1)"
+      >
+        Next accounts
+      </button>
+    </nav>
+  </section>
+}
+@if (tab() === 'audit') {
+  <section class="account-panel">
+    <div class="results-heading">
+      <h2>Recent activity</h2>
+      <button class="secondary" (click)="loadAudit()">Refresh activity</button>
+    </div>
+    <div class="table-scroll" role="region" aria-label="Activity log" tabindex="0">
+      <table>
+        <caption>
+          Latest destination and account changes
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">When</th>
+            <th scope="col">Action</th>
+            <th scope="col">Record</th>
+            <th scope="col">Account</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of audit()?.data || []; track entry._id) {
+            <tr>
+              <td>{{ entry.created_at | date: 'medium' }}</td>
+              <th scope="row">{{ entry.action }}</th>
+              <td>{{ entry.target }}</td>
+              <td>{{ entry.actor_id }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <nav class="pagination" aria-label="Activity pages">
+      <button class="secondary" [disabled]="auditPage() <= 1" (click)="loadAudit(auditPage() - 1)">
+        Previous activity</button
+      ><span>{{ auditPage() }} / {{ audit()?.pages || 1 }}</span
+      ><button
+        class="secondary"
+        [disabled]="auditPage() >= (audit()?.pages || 1)"
+        (click)="loadAudit(auditPage() + 1)"
+      >
+        Next activity
+      </button>
+    </nav>
+  </section>
+}

@@ -15,7 +15,7 @@ export function remote<T>(source: Observable<T>): Observable<Remote<T>> {
 export function errorMessage(error: unknown): string {
   if (error instanceof HttpErrorResponse) {
     if (isVersionConflict(error)) return 'This record changed since you opened it. Your draft is kept. Load the latest version before trying again.';
-    if (error.status === 0 || error.status >= 500) return 'The service is unavailable. Check that the API is running, then try again.';
+    if (error.status === 0 || error.status >= 500) return 'We could not connect. Please try again in a moment.';
     if (error.status === 401) return 'Your session is unavailable. Sign in again to continue.';
     if (error.status === 403) return 'You do not have permission to change this contribution.';
     if (error.status === 404) return 'This record no longer exists. Return to Explore to find another place.';

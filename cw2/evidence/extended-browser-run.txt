@@ -1,0 +1,15 @@
+PASS Cities support search, pagination and a city-scoped place collection
+PASS Nearby search uses validated coordinates and displays measured distances
+PASS Authenticated travellers can mark a review helpful and reverse the action
+PASS Reply creation, partial update, full replacement and deletion persist
+PASS Stale reply edits keep the draft and require an explicit version reload
+PASS Review PATCH retains the rating and updates the visible contribution
+PASS Profile changes refresh identity and account deactivation ends the session
+PASS Administrators create cities and nested places using full forms
+PASS City and place PATCH/PUT operations preserve their nested resources
+PASS A concurrent city change rejects the stale save and retains the draft
+PASS Administrator account lists and paginated audit logs show server data
+PASS Administrative deletion removes the selected place and city
+PASS New public, account and management routes fit phone and tablet widths
+PASS Discovery loads local photographs and contains no coursework banners
+Completed 14 extended scenarios

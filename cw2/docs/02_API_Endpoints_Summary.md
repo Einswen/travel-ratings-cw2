@@ -6,28 +6,55 @@ The frontend calls the existing Travel Ratings CW1 API through the same-origin p
 
 Path abbreviations below: `C` is a city ObjectId, `P` a place ObjectId, `R` a review ObjectId, and `B` means `/cities/{C}/places/{P}`. All paths are relative to `/api/v1`. Identifiers are encoded by the data service.
 
-## Endpoints actually used by the application
+## Complete CW1 interface coverage
 
-| Method and path | Frontend use | Parameters / body | Authentication and headers | CW1 change |
+The Flask route registry declares **41 business method/path combinations**, excluding automatic HEAD and OPTIONS. Every one has a domain-specific frontend control or application request. The combined baseline and extended browser evidence observed **41/41** from the Angular pages. `evidence/api-coverage.json` records each result; `scripts/audit_api_coverage.py` compares the request log against the actual CW1 route map.
+
+| Method and path | Frontend use | Parameters / body | Authentication and headers | Browser request |
 |---|---|---|---|---|
-| GET /cities | Country options and catalog | page_size=100 | Public | None |
-| GET /analytics/summary | Category options | None | Public | None |
-| GET /places | Combined discovery and pagination | q, country, category, min_rating, accessible, sort, order, page, page_size=12 | Public | None |
-| GET /cities/{C} | Detail and comparison city context | Path city ID | Public | None |
-| GET B | Place detail and current comparison values | Path city/place IDs | Public; response includes ETag | None |
-| GET B/reviews | Review list, six per page | page, page_size=6, sort=date or rating, order=desc | Public | None |
-| GET B/reviews/{R} | Read the representation and version for edit/delete | Path identifiers | Public; reads response ETag | None |
-| POST B/reviews | Publish a review | JSON integer rating 1-5; comment 1-2000 trimmed characters | Bearer token; JSON | None |
-| PUT B/reviews/{R} | Replace editable review fields | JSON rating and comment | Bearer token, If-Match from editor read; owner/admin | None |
-| DELETE B/reviews/{R} | Delete review and nested replies | No body | Bearer token, If-Match from confirmation read; owner/admin | None |
-| GET /analytics/rankings | Ranking with review-count threshold | min_reviews, category, limit=10 | Public | None |
-| GET /analytics/trends | Rating and rolling-average series | category, interval=month or quarter | Public | None |
-| POST /auth/register | Create account | username, password, display_name | Public; JSON | None |
-| POST /auth/login | Obtain JWT and profile | username, password | Public; JSON | None |
-| POST /auth/logout | Revoke current JWT | Empty JSON object | Bearer token | None |
-| GET /users/me | Validate saved session and restore profile | None | Bearer token | None |
+| GET /admin/audit | Administrator activity history | page, page_size | Administrator | Observed |
+| GET /analytics/rankings | Threshold-based rankings | min_reviews, category, city_id, limit | Public | Observed |
+| GET /analytics/summary | Category catalog | None | Public | Observed |
+| GET /analytics/trends | Daily, weekly, monthly or quarterly chart/table | category, city_id, interval, date_from, date_to | Public | Observed |
+| POST /auth/login | Sign-in and session | username, password | Public | Observed |
+| POST /auth/logout | Server-side token revocation | Empty JSON object | Authenticated | Observed |
+| POST /auth/register | Account registration | username, password, display_name | Public | Observed |
+| GET /cities | City browser and administrator destination list | name, country, sort, order, page, page_size; POST city fields | GET public; POST administrator | Observed |
+| POST /cities | City browser and administrator destination list | name, country, sort, order, page, page_size; POST city fields | GET public; POST administrator | Observed |
+| DELETE /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
+| GET /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
+| PATCH /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
+| PUT /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
+| GET /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q; POST place fields | GET public; POST administrator | Observed |
+| POST /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q; POST place fields | GET public; POST administrator | Observed |
+| DELETE /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
+| PATCH /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
+| PUT /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id>/reviews | Paginated review list and review composer | page, page_size, sort, order; rating, comment | GET public; POST authenticated | Observed |
+| POST /cities/<city_id>/places/<place_id>/reviews | Paginated review list and review composer | page, page_size, sort, order; rating, comment | GET public; POST authenticated | Observed |
+| DELETE /cities/<city_id>/places/<place_id>/reviews/<review_id> | Read original review version; partial/full edit and delete | rating, comment | GET public; mutation owner/admin; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id>/reviews/<review_id> | Read original review version; partial/full edit and delete | rating, comment | GET public; mutation owner/admin; If-Match | Observed |
+| PATCH /cities/<city_id>/places/<place_id>/reviews/<review_id> | Read original review version; partial/full edit and delete | rating, comment | GET public; mutation owner/admin; If-Match | Observed |
+| PUT /cities/<city_id>/places/<place_id>/reviews/<review_id> | Read original review version; partial/full edit and delete | rating, comment | GET public; mutation owner/admin; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id>/reviews/<review_id>/likes | Discussion helpful-vote count | page_size=100 | Public | Observed |
+| DELETE /cities/<city_id>/places/<place_id>/reviews/<review_id>/likes/me | Mark helpful and remove helpful vote | No editable fields | Authenticated; If-Match | Observed |
+| PUT /cities/<city_id>/places/<place_id>/reviews/<review_id>/likes/me | Mark helpful and remove helpful vote | No editable fields | Authenticated; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies | Paginated discussion and reply composer | page, page_size; text | GET public; POST authenticated | Observed |
+| POST /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies | Paginated discussion and reply composer | page, page_size; text | GET public; POST authenticated | Observed |
+| DELETE /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id> | Read original reply version; partial/full edit and delete | text | GET public; mutation owner/admin; If-Match | Observed |
+| GET /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id> | Read original reply version; partial/full edit and delete | text | GET public; mutation owner/admin; If-Match | Observed |
+| PATCH /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id> | Read original reply version; partial/full edit and delete | text | GET public; mutation owner/admin; If-Match | Observed |
+| PUT /cities/<city_id>/places/<place_id>/reviews/<review_id>/replies/<reply_id> | Read original reply version; partial/full edit and delete | text | GET public; mutation owner/admin; If-Match | Observed |
+| GET /cities/nearby | Nearby cities search | longitude, latitude, radius_km, limit | Public | Observed |
+| GET /health | Destination desk connection status | None | Administrator UI; endpoint public | Observed |
+| GET /places | Combined place discovery | q, country, category, min_rating, max_rating, accessible, sort, order, page, page_size | Public | Observed |
+| GET /users | Administrator account directory | page, page_size | Administrator | Observed |
+| DELETE /users/me | Session restoration; display-name settings; account deactivation | PATCH display_name; DELETE no body | Authenticated; administrator self-deactivation disabled | Observed |
+| GET /users/me | Session restoration; display-name settings; account deactivation | PATCH display_name; DELETE no body | Authenticated; administrator self-deactivation disabled | Observed |
+| PATCH /users/me | Session restoration; display-name settings; account deactivation | PATCH display_name; DELETE no body | Authenticated; administrator self-deactivation disabled | Observed |
 
-The complete UI contract above contains 16 method/path combinations. Optional backend capabilities not used by this frontend are not presented as implemented UI features. Review replies are read from the review representation; the UI does not call a reply mutation endpoint.
+All backend endpoint implementations remain unchanged from CW1. Partial updates and full replacements are exposed deliberately in review, reply and administrator editors. Account deactivation and cascading destination deletion require explicit confirmation.
 
 ## Data transfer
 
@@ -47,8 +74,11 @@ Individual review GET responses expose a strong ETag. PUT and DELETE use the ori
 | Playwright | playwright | Real-browser acceptance automation |
 | axe-core integration | @axe-core/playwright | Automated accessibility checks on recorded states |
 | OpenStreetMap webpage | OpenStreetMap contributors | Optional external link to the listed coordinates; not embedded and not required for app operation |
+| Nunito variable font | Vernon Adams, Cyreal, Jacques Le Bailly; SIL Open Font License | Rounded typography, self-hosted under public/fonts with its license |
+| Unsplash photography | Unsplash License | Six local travel photographs; exact source URLs and hashes in public/photos/SOURCES.json, terms in LICENSE.md |
+| Original local icons | Project SVG sprite | Navigation and task icons; no third-party game assets |
 
-No Auth0, weather, map-image, lorem ipsum or AG Grid service is used. The interface does not require a frontend API key. Seed data includes map-image URLs inherited from CW1, but this frontend does not fetch or display those images.
+No Auth0, weather, embedded map-image, lorem ipsum or AG Grid service is used. The interface does not require a frontend API key. Seed data includes map-image URLs inherited from CW1, but this frontend does not fetch or display those images.
 
 ## Error presentation
 

@@ -2,14 +2,19 @@
 
 An Angular application for finding travel places, comparing a shortlist and managing authenticated reviews. Built for COM661 CW2 using the existing Flask and MongoDB API.
 
-![Place discovery](cw2/evidence/01-explore-desktop.png)
+![Travel discovery](cw2/evidence/storybook-desktop.png)
+
+A playful green travel journal with self-hosted real travel photography, rounded controls and postcard framing.
 
 ## Features
 
+- City browsing, city-specific place collections and nearby city search with kilometre distances.
+- Profile updates and account deactivation.
+- Administrator city/place CRUD, account directory, audit activity and connection status.
 - Combined place search, country/category/access/rating filters, sorting and server-side pagination.
 - URL-based discovery state that survives detail navigation and browser refresh.
 - A persistent comparison of up to three places, refreshed from current API data.
-- Ratings, distributions, paginated reviews and read-only replies.
+- Ratings, distributions, paginated reviews, reply creation/editing/deletion and helpful votes.
 - Registration, login, verified session restoration and server-side logout.
 - Review creation, editing and deletion with server-side ownership enforcement.
 - ETag-based editing that retains a draft when a stale write is rejected.
@@ -69,11 +74,14 @@ From `cw2/frontend`:
 npm run test:ci
 npx playwright install chromium
 npm run verify:browser
+npm run verify:extended
 ```
 
 Browser checks require the production frontend, API and database to be running. They create a temporary test account, exercise persistent review operations, remove their review and deactivate the account.
 
-The recorded run passed **22 unit/component tests** and **15 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in five tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
+Browser request evidence covers **41/41 CW1 business method/path combinations**. See [the complete endpoint mapping](cw2/docs/02_API_Endpoints_Summary.md).
+
+The recorded run passed **26 unit/component tests** and **30 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
 
 ## Documentation
 
@@ -84,3 +92,5 @@ The recorded run passed **22 unit/component tests** and **15 browser scenarios**
 - [AI contribution](AI_USAGE.md)
 
 The project uses Angular standalone components, reactive forms, typed HttpClient requests, signals and RxJS. Backend endpoint implementations are reused from CW1 without changes. No frontend API key is required. Video and the student's final self-assessment are maintained outside this public source repository.
+
+Travel photographs are self-hosted under the Unsplash License. Exact source URLs, hashes and terms are included in [the photo records](cw2/frontend/public/photos/LICENSE.md).

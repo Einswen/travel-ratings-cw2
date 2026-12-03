@@ -10,8 +10,9 @@ import { remote } from '../core/remote';
 import { SelectionService } from '../core/selection.service';
 import { Rating } from '../shared/rating';
 import { Loading } from '../shared/loading';
+import { TravelIcon } from '../shared/travel-icon';
 
-@Component({ selector: 'app-explore', imports: [ReactiveFormsModule, RouterLink, Rating, Loading], templateUrl: './explore.html' })
+@Component({ selector: 'app-explore', imports: [ReactiveFormsModule, RouterLink, Rating, Loading, TravelIcon], templateUrl: './explore.html' })
 export class ExplorePage {
   private readonly api = inject(ApiService);
   private readonly route = inject(ActivatedRoute);
@@ -19,7 +20,7 @@ export class ExplorePage {
   private readonly destroyRef = inject(DestroyRef);
   readonly selection = inject(SelectionService);
   readonly filters = signal<Filters>(DEFAULT_FILTERS);
-  readonly form = inject(FormBuilder).nonNullable.group({ q: '', country: '', category: '', min_rating: '', accessible: '', sort: 'name', order: 'asc' });
+  readonly form = inject(FormBuilder).nonNullable.group({ q: '', country: '', category: '', min_rating: '', max_rating: '', accessible: '', sort: 'name', order: 'asc' });
   private readonly retry$ = new Subject<void>();
   readonly catalog = toSignal(this.api.catalog$.pipe(catchError(() => of(null))), { initialValue: null });
   readonly state = toSignal(merge(this.route.queryParamMap, this.retry$.pipe(map(() => this.route.snapshot.queryParamMap))).pipe(
@@ -36,5 +37,7 @@ export class ExplorePage {
   changePage(page: number) { void this.router.navigate([], { relativeTo: this.route, queryParams: { ...this.filters(), page } }); }
   reset() { this.form.reset({ ...DEFAULT_FILTERS }, { emitEvent: false }); void this.router.navigate(['/explore']); }
   retry() { this.retry$.next(); }
-  hasFilters() { const f = this.filters(); return !!(f.q || f.country || f.category || f.min_rating || f.accessible); }
+  hasFilters() { const f = this.filters(); return !!(f.q || f.country || f.category || f.min_rating || f.max_rating || f.accessible); }
+  chooseCategory(category: string) { this.form.controls.category.setValue(category); }
+  categoryArt(category: string) { return '/photos/' + (['Park', 'Museum', 'Cafe', 'Restaurant', 'Attraction'].includes(category) ? category.toLowerCase() : 'attraction') + '.jpg'; }
 }
