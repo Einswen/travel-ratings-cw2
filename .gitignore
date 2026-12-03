@@ -1,0 +1,12 @@
+**/node_modules/
+**/.angular/
+**/dist/
+**/__pycache__/
+**/.venv/
+cw2/runtime/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+cw2/evidence/failure.png

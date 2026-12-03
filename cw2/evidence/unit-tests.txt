@@ -1,0 +1,28 @@
+
+> travel-ratings-web@1.0.0 test:ci
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files              | Names                         |  Raw size
+spec-app-shared-review-editor.js | spec-app-shared-review-editor |  19.06 kB | 
+styles.css                       | styles                        |  18.49 kB | 
+spec-app-core-core.js            | spec-app-core-core            |  14.45 kB | 
+chunk-7ZXDQA7R.js                | -                             |   5.65 kB | 
+chunk-RSTWSNOR.js                | -                             |   4.75 kB | 
+init-testbed.js                  | init-testbed                  |   1.21 kB | 
+vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes | 
+
+                                 | Initial total                 |  64.59 kB
+
+Application bundle generation complete. [0.554 seconds] - 2026-12-03T06:31:47.830Z
+
+
+ RUN  v4.1.12 ${PROJECT_ROOT}/cw2/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  14:31:47
+   Duration  637ms (transform 64ms, setup 205ms, import 98ms, tests 66ms, environment 736ms)
+

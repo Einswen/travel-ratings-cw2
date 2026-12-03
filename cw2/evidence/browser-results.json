@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-03T06:32:32.935Z",
+  "base": "http://127.0.0.1:4200",
+  "browser": "159.0.8154.6",
+  "checks": [
+    {
+      "name": "Public discovery loads real API records",
+      "status": "passed",
+      "milliseconds": 461
+    },
+    {
+      "name": "Combined URL filters, details and back navigation preserve intent",
+      "status": "passed",
+      "milliseconds": 509
+    },
+    {
+      "name": "Pagination and an empty query have explicit recoverable states",
+      "status": "passed",
+      "milliseconds": 983
+    },
+    {
+      "name": "Comparison persists and refreshes live place representations",
+      "status": "passed",
+      "milliseconds": 452
+    },
+    {
+      "name": "Registration signs in and returns to the selected place",
+      "status": "passed",
+      "milliseconds": 465
+    },
+    {
+      "name": "Validation prevents an empty review and POST persists a valid review",
+      "status": "passed",
+      "milliseconds": 222
+    },
+    {
+      "name": "PUT edits the owned review and refreshes the display",
+      "status": "passed",
+      "milliseconds": 113
+    },
+    {
+      "name": "Stale PUT receives 412 and keeps the unsaved draft",
+      "status": "passed",
+      "milliseconds": 271
+    },
+    {
+      "name": "Ownership is enforced by the API and DELETE removes the contribution",
+      "status": "passed",
+      "milliseconds": 158
+    },
+    {
+      "name": "Insights provide actual rankings, chart and accessible data table",
+      "status": "passed",
+      "milliseconds": 349
+    },
+    {
+      "name": "Phone, tablet and desktop layouts avoid document overflow",
+      "status": "passed",
+      "milliseconds": 609
+    },
+    {
+      "name": "Keyboard users can skip navigation",
+      "status": "passed",
+      "milliseconds": 46
+    },
+    {
+      "name": "Network failures produce an actionable error state",
+      "status": "passed",
+      "milliseconds": 117
+    },
+    {
+      "name": "Revocation ends the session and the account route is guarded",
+      "status": "passed",
+      "milliseconds": 84
+    },
+    {
+      "name": "Unknown routes offer a recovery path",
+      "status": "passed",
+      "milliseconds": 18
+    }
+  ],
+  "errors": [],
+  "accessibility": [
+    {
+      "page": "Explore desktop",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 12
+        }
+      ]
+    },
+    {
+      "page": "Comparison",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 2
+        }
+      ]
+    },
+    {
+      "page": "Signed-in place detail",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 9
+        }
+      ]
+    },
+    {
+      "page": "Rating insights",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 15
+        }
+      ]
+    },
+    {
+      "page": "Explore phone",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 12
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "page": "Explore desktop",
+      "checked": 162,
+      "minimum": 6.29,
+      "failures": []
+    },
+    {
+      "page": "Comparison",
+      "checked": 47,
+      "minimum": 6.29,
+      "failures": []
+    },
+    {
+      "page": "Signed-in place detail",
+      "checked": 74,
+      "minimum": 6.29,
+      "failures": []
+    },
+    {
+      "page": "Rating insights",
+      "checked": 127,
+      "minimum": 6.29,
+      "failures": []
+    },
+    {
+      "page": "Explore phone",
+      "checked": 163,
+      "minimum": 6.19,
+      "failures": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+
+> travel-ratings-web@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-XOHTLN3Z.js   | -             | 280.96 kB |                76.78 kB
+styles-FXX6GAMT.css | styles        |  14.69 kB |                 3.42 kB
+main-BVOA3KCN.js    | main          |   3.64 kB |                 1.38 kB
+chunk-SRF4BK2E.js   | -             |   1.85 kB |               803 bytes
+chunk-NAJZJJTM.js   | -             |   1.36 kB |               621 bytes
+
+                    | Initial total | 302.50 kB |                83.00 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-ALMRBJL2.js   | -             |  39.26 kB |                 8.38 kB
+chunk-VWYHWGYM.js   | detail        |  16.84 kB |                 5.26 kB
+chunk-RKS2QHWR.js   | explore       |   9.59 kB |                 3.31 kB
+chunk-ZRXOR6EP.js   | insights      |   7.41 kB |                 2.79 kB
+chunk-BLBYJPYW.js   | compare       |   5.46 kB |                 1.85 kB
+chunk-XC2JFPAY.js   | auth-page     |   5.07 kB |                 1.95 kB
+chunk-MIDFAS5F.js   | -             |   2.66 kB |                 1.00 kB
+chunk-F2UCTJBD.js   | -             |   2.06 kB |               887 bytes
+chunk-UHIE37TV.js   | account       |   1.90 kB |               890 bytes
+chunk-7UO35G2G.js   | -             | 698 bytes |               698 bytes
+chunk-WE36FKEJ.js   | not-found     | 581 bytes |               581 bytes
+
+Application bundle generation complete. [1.159 seconds] - 2026-12-03T06:32:27.643Z
+
+Output location: ${PROJECT_ROOT}/cw2/frontend/dist/travel-ratings-web
+

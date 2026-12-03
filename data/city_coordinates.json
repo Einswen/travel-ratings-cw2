@@ -1,0 +1,1010 @@
+{
+  "source": "OpenStreetMap Nominatim",
+  "source_url": "https://nominatim.openstreetmap.org/",
+  "copyright_url": "https://www.openstreetmap.org/copyright",
+  "licence": "Open Database License (ODbL) 1.0",
+  "usage_policy": "https://operations.osmfoundation.org/policies/nominatim/",
+  "generated_at": "2026-10-29T07:04:02.679774+00:00",
+  "cities": {
+    "London": {
+      "country": "United Kingdom",
+      "latitude": 51.507446,
+      "longitude": -0.127765,
+      "display_name": "Greater London, England, United Kingdom",
+      "osm_type": "relation",
+      "osm_id": 175342,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "London, United Kingdom"
+    },
+    "Edinburgh": {
+      "country": "United Kingdom",
+      "latitude": 55.953346,
+      "longitude": -3.188375,
+      "display_name": "City of Edinburgh, Alba / Scotland, United Kingdom",
+      "osm_type": "relation",
+      "osm_id": 1920901,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Edinburgh, United Kingdom"
+    },
+    "Manchester": {
+      "country": "United Kingdom",
+      "latitude": 53.442462,
+      "longitude": -2.232455,
+      "display_name": "Manchester, Greater Manchester, England, United Kingdom",
+      "osm_type": "relation",
+      "osm_id": 146656,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Manchester, United Kingdom"
+    },
+    "Belfast": {
+      "country": "United Kingdom",
+      "latitude": 54.596391,
+      "longitude": -5.930183,
+      "display_name": "Belfast City District, County Antrim, Northern Ireland / Tuaisceart Éireann, United Kingdom",
+      "osm_type": "relation",
+      "osm_id": 19414244,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Belfast, United Kingdom"
+    },
+    "Bristol": {
+      "country": "United Kingdom",
+      "latitude": 51.443014,
+      "longitude": -2.581662,
+      "display_name": "City of Bristol, West of England, England, United Kingdom",
+      "osm_type": "relation",
+      "osm_id": 57539,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bristol, United Kingdom"
+    },
+    "Paris": {
+      "country": "France",
+      "latitude": 48.853495,
+      "longitude": 2.348391,
+      "display_name": "Paris, Île-de-France, France métropolitaine, France",
+      "osm_type": "relation",
+      "osm_id": 71525,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Paris, France"
+    },
+    "Lyon": {
+      "country": "France",
+      "latitude": 45.757814,
+      "longitude": 4.832011,
+      "display_name": "Lyon, Métropole de Lyon, Rhône, Auvergne-Rhône-Alpes, France métropolitaine, France",
+      "osm_type": "relation",
+      "osm_id": 120965,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Lyon, France"
+    },
+    "Nice": {
+      "country": "France",
+      "latitude": 43.700936,
+      "longitude": 7.268391,
+      "display_name": "Nice, Alpes-Maritimes, Provence-Alpes-Côte d'Azur, France métropolitaine, France",
+      "osm_type": "relation",
+      "osm_id": 170100,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Nice, France"
+    },
+    "Bordeaux": {
+      "country": "France",
+      "latitude": 44.841225,
+      "longitude": -0.580036,
+      "display_name": "Bordeaux, Gironde, Nouvelle-Aquitaine, France métropolitaine, France",
+      "osm_type": "relation",
+      "osm_id": 105270,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bordeaux, France"
+    },
+    "Marseille": {
+      "country": "France",
+      "latitude": 43.296399,
+      "longitude": 5.377789,
+      "display_name": "Marseille, Bouches-du-Rhône, Provence-Alpes-Côte d'Azur, France métropolitaine, France",
+      "osm_type": "relation",
+      "osm_id": 76469,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Marseille, France"
+    },
+    "Berlin": {
+      "country": "Germany",
+      "latitude": 52.517389,
+      "longitude": 13.395131,
+      "display_name": "Berlin, Deutschland",
+      "osm_type": "relation",
+      "osm_id": 62422,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Berlin, Germany"
+    },
+    "Munich": {
+      "country": "Germany",
+      "latitude": 48.137108,
+      "longitude": 11.575382,
+      "display_name": "München, Bayern, Deutschland",
+      "osm_type": "relation",
+      "osm_id": 62428,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Munich, Germany"
+    },
+    "Hamburg": {
+      "country": "Germany",
+      "latitude": 53.550172,
+      "longitude": 10.001316,
+      "display_name": "Hamburg, Deutschland",
+      "osm_type": "relation",
+      "osm_id": 62782,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Hamburg, Germany"
+    },
+    "Cologne": {
+      "country": "Germany",
+      "latitude": 50.938361,
+      "longitude": 6.959974,
+      "display_name": "Köln, Nordrhein-Westfalen, Deutschland",
+      "osm_type": "relation",
+      "osm_id": 62578,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Cologne, Germany"
+    },
+    "Dresden": {
+      "country": "Germany",
+      "latitude": 51.049329,
+      "longitude": 13.738144,
+      "display_name": "Dresden, Sachsen, Deutschland",
+      "osm_type": "relation",
+      "osm_id": 191645,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Dresden, Germany"
+    },
+    "Rome": {
+      "country": "Italy",
+      "latitude": 41.89332,
+      "longitude": 12.482932,
+      "display_name": "Roma, Roma Capitale, Lazio, Italia",
+      "osm_type": "relation",
+      "osm_id": 41485,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Rome, Italy"
+    },
+    "Milan": {
+      "country": "Italy",
+      "latitude": 45.464194,
+      "longitude": 9.189635,
+      "display_name": "Milano, Rodano, Milano, Lombardia, Italia",
+      "osm_type": "relation",
+      "osm_id": 44915,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Milan, Italy"
+    },
+    "Venice": {
+      "country": "Italy",
+      "latitude": 45.437191,
+      "longitude": 12.33459,
+      "display_name": "Venezia, Veneto, 30121-30176, Italia",
+      "osm_type": "relation",
+      "osm_id": 44741,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Venice, Italy"
+    },
+    "Florence": {
+      "country": "Italy",
+      "latitude": 43.769796,
+      "longitude": 11.25564,
+      "display_name": "Firenze, Toscana, Italia",
+      "osm_type": "relation",
+      "osm_id": 42602,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Florence, Italy"
+    },
+    "Naples": {
+      "country": "Italy",
+      "latitude": 40.835885,
+      "longitude": 14.248768,
+      "display_name": "Napoli, Campania, Italia",
+      "osm_type": "relation",
+      "osm_id": 40767,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Naples, Italy"
+    },
+    "Madrid": {
+      "country": "Spain",
+      "latitude": 40.416782,
+      "longitude": -3.703507,
+      "display_name": "Madrid, Comunidad de Madrid, España",
+      "osm_type": "relation",
+      "osm_id": 5326784,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Madrid, Spain"
+    },
+    "Barcelona": {
+      "country": "Spain",
+      "latitude": 41.38258,
+      "longitude": 2.177073,
+      "display_name": "Barcelona, Barcelonès, Barcelona, Catalunya, España",
+      "osm_type": "relation",
+      "osm_id": 347950,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Barcelona, Spain"
+    },
+    "Seville": {
+      "country": "Spain",
+      "latitude": 37.38863,
+      "longitude": -5.99534,
+      "display_name": "Sevilla, Andalucía, España",
+      "osm_type": "relation",
+      "osm_id": 342563,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Seville, Spain"
+    },
+    "Valencia": {
+      "country": "Spain",
+      "latitude": 39.469707,
+      "longitude": -0.376335,
+      "display_name": "València, Comarca de València, València / Valencia, Comunitat Valenciana, España",
+      "osm_type": "relation",
+      "osm_id": 344953,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Valencia, Spain"
+    },
+    "Bilbao": {
+      "country": "Spain",
+      "latitude": 43.263002,
+      "longitude": -2.935004,
+      "display_name": "Bilbao, Bizkaia, Euskadi, España",
+      "osm_type": "relation",
+      "osm_id": 339549,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bilbao, Spain"
+    },
+    "Lisbon": {
+      "country": "Portugal",
+      "latitude": 38.707751,
+      "longitude": -9.136592,
+      "display_name": "Lisboa, Portugal",
+      "osm_type": "relation",
+      "osm_id": 5400890,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Lisbon, Portugal"
+    },
+    "Porto": {
+      "country": "Portugal",
+      "latitude": 41.150219,
+      "longitude": -8.61035,
+      "display_name": "Porto, Portugal",
+      "osm_type": "relation",
+      "osm_id": 3372453,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Porto, Portugal"
+    },
+    "Coimbra": {
+      "country": "Portugal",
+      "latitude": 40.211187,
+      "longitude": -8.429148,
+      "display_name": "Coimbra, Portugal",
+      "osm_type": "relation",
+      "osm_id": 5379538,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Coimbra, Portugal"
+    },
+    "Faro": {
+      "country": "Portugal",
+      "latitude": 37.016294,
+      "longitude": -7.935182,
+      "display_name": "Faro, Portugal",
+      "osm_type": "relation",
+      "osm_id": 5404220,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Faro, Portugal"
+    },
+    "Braga": {
+      "country": "Portugal",
+      "latitude": 41.551058,
+      "longitude": -8.428005,
+      "display_name": "Braga, Portugal",
+      "osm_type": "relation",
+      "osm_id": 4115866,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Braga, Portugal"
+    },
+    "Tokyo": {
+      "country": "Japan",
+      "latitude": 35.67686,
+      "longitude": 139.763895,
+      "display_name": "東京都, 日本",
+      "osm_type": "relation",
+      "osm_id": 1543125,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Tokyo, Japan"
+    },
+    "Kyoto": {
+      "country": "Japan",
+      "latitude": 35.011575,
+      "longitude": 135.768144,
+      "display_name": "京都市, 京都府, 日本",
+      "osm_type": "relation",
+      "osm_id": 357794,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Kyoto, Japan"
+    },
+    "Osaka": {
+      "country": "Japan",
+      "latitude": 34.693757,
+      "longitude": 135.501454,
+      "display_name": "大阪市, 大阪府, 日本",
+      "osm_type": "relation",
+      "osm_id": 358674,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Osaka, Japan"
+    },
+    "Nagoya": {
+      "country": "Japan",
+      "latitude": 35.185105,
+      "longitude": 136.899844,
+      "display_name": "名古屋市, 愛知県, 日本",
+      "osm_type": "relation",
+      "osm_id": 4576938,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Nagoya, Japan"
+    },
+    "Fukuoka": {
+      "country": "Japan",
+      "latitude": 33.589899,
+      "longitude": 130.401751,
+      "display_name": "福岡市, 福岡県, 日本",
+      "osm_type": "relation",
+      "osm_id": 4008611,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Fukuoka, Japan"
+    },
+    "Beijing": {
+      "country": "China",
+      "latitude": 39.905714,
+      "longitude": 116.391297,
+      "display_name": "北京市, 中国",
+      "osm_type": "relation",
+      "osm_id": 912940,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Beijing, China"
+    },
+    "Shanghai": {
+      "country": "China",
+      "latitude": 31.231271,
+      "longitude": 121.470015,
+      "display_name": "上海市, 中国",
+      "osm_type": "relation",
+      "osm_id": 913067,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Shanghai, China"
+    },
+    "Xian": {
+      "country": "China",
+      "latitude": 34.261004,
+      "longitude": 108.942336,
+      "display_name": "西安市, 陕西省, 中国",
+      "osm_type": "relation",
+      "osm_id": 3226004,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Xi'an, China"
+    },
+    "Chengdu": {
+      "country": "China",
+      "latitude": 30.659867,
+      "longitude": 104.063315,
+      "display_name": "成都市, 四川省, 中国",
+      "osm_type": "relation",
+      "osm_id": 2110264,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Chengdu, China"
+    },
+    "Hangzhou": {
+      "country": "China",
+      "latitude": 30.248963,
+      "longitude": 120.205234,
+      "display_name": "杭州市, 浙江省, 中国",
+      "osm_type": "relation",
+      "osm_id": 3221112,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Hangzhou, China"
+    },
+    "Seoul": {
+      "country": "South Korea",
+      "latitude": 37.566679,
+      "longitude": 126.978291,
+      "display_name": "서울특별시, 대한민국",
+      "osm_type": "relation",
+      "osm_id": 2297418,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Seoul, South Korea"
+    },
+    "Busan": {
+      "country": "South Korea",
+      "latitude": 35.179953,
+      "longitude": 129.075236,
+      "display_name": "부산광역시, 대한민국",
+      "osm_type": "relation",
+      "osm_id": 2396450,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Busan, South Korea"
+    },
+    "Incheon": {
+      "country": "South Korea",
+      "latitude": 37.456,
+      "longitude": 126.7052,
+      "display_name": "인천광역시, 대한민국",
+      "osm_type": "relation",
+      "osm_id": 2297419,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Incheon, South Korea"
+    },
+    "Daegu": {
+      "country": "South Korea",
+      "latitude": 35.8713,
+      "longitude": 128.6018,
+      "display_name": "대구광역시, 대한민국",
+      "osm_type": "relation",
+      "osm_id": 2395674,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Daegu, South Korea"
+    },
+    "Daejeon": {
+      "country": "South Korea",
+      "latitude": 36.349701,
+      "longitude": 127.384902,
+      "display_name": "대전광역시, 대한민국",
+      "osm_type": "relation",
+      "osm_id": 2349984,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Daejeon, South Korea"
+    },
+    "Bangkok": {
+      "country": "Thailand",
+      "latitude": 13.752494,
+      "longitude": 100.493509,
+      "display_name": "กรุงเทพมหานคร, ประเทศไทย",
+      "osm_type": "relation",
+      "osm_id": 92277,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bangkok, Thailand"
+    },
+    "Chiang Mai": {
+      "country": "Thailand",
+      "latitude": 18.788278,
+      "longitude": 98.98588,
+      "display_name": "เทศบาลนครเชียงใหม่, ฟ้าฮ่าม, อำเภอเมืองเชียงใหม่, จังหวัดเชียงใหม่, ประเทศไทย",
+      "osm_type": "relation",
+      "osm_id": 18271830,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Chiang Mai, Thailand"
+    },
+    "Phuket": {
+      "country": "Thailand",
+      "latitude": 7.88479,
+      "longitude": 98.38915,
+      "display_name": "เทศบาลนครภูเก็ต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+      "osm_type": "relation",
+      "osm_id": 18271854,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Phuket City, Thailand"
+    },
+    "Ayutthaya": {
+      "country": "Thailand",
+      "latitude": 14.353543,
+      "longitude": 100.564568,
+      "display_name": "เทศบาลนครพระนครศรีอยุธยา, อำเภอพระนครศรีอยุธยา, จังหวัดพระนครศรีอยุธยา, 13000, ประเทศไทย",
+      "osm_type": "relation",
+      "osm_id": 10839539,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Phra Nakhon Si Ayutthaya, Thailand"
+    },
+    "Pattaya": {
+      "country": "Thailand",
+      "latitude": 12.936692,
+      "longitude": 100.8865,
+      "display_name": "เมืองพัทยา, หนองปลาไหล, อำเภอบางละมุง, จังหวัดชลบุรี, ประเทศไทย",
+      "osm_type": "relation",
+      "osm_id": 12645794,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Pattaya, Thailand"
+    },
+    "New York": {
+      "country": "United States",
+      "latitude": 40.712728,
+      "longitude": -74.006015,
+      "display_name": "New York, United States",
+      "osm_type": "relation",
+      "osm_id": 175905,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "New York, United States"
+    },
+    "Boston": {
+      "country": "United States",
+      "latitude": 42.358834,
+      "longitude": -71.05783,
+      "display_name": "Boston, Suffolk County, Massachusetts, United States",
+      "osm_type": "relation",
+      "osm_id": 2315704,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Boston, United States"
+    },
+    "Chicago": {
+      "country": "United States",
+      "latitude": 41.875562,
+      "longitude": -87.624421,
+      "display_name": "Chicago, South Chicago Township, Cook County, Illinois, United States",
+      "osm_type": "relation",
+      "osm_id": 122604,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Chicago, United States"
+    },
+    "Seattle": {
+      "country": "United States",
+      "latitude": 47.603832,
+      "longitude": -122.330062,
+      "display_name": "Seattle, King County, Washington, United States",
+      "osm_type": "relation",
+      "osm_id": 237385,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Seattle, United States"
+    },
+    "San Francisco": {
+      "country": "United States",
+      "latitude": 37.787936,
+      "longitude": -122.40752,
+      "display_name": "San Francisco, California, United States",
+      "osm_type": "relation",
+      "osm_id": 111968,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "San Francisco, United States"
+    },
+    "Toronto": {
+      "country": "Canada",
+      "latitude": 43.653482,
+      "longitude": -79.383935,
+      "display_name": "Toronto, Ontario, Canada",
+      "osm_type": "relation",
+      "osm_id": 324211,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Toronto, Canada"
+    },
+    "Vancouver": {
+      "country": "Canada",
+      "latitude": 49.260872,
+      "longitude": -123.113952,
+      "display_name": "Vancouver, Metro Vancouver Regional District, British Columbia, Canada",
+      "osm_type": "relation",
+      "osm_id": 1852574,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Vancouver, Canada"
+    },
+    "Montreal": {
+      "country": "Canada",
+      "latitude": 45.503182,
+      "longitude": -73.569806,
+      "display_name": "Montréal, Agglomération de Montréal, Montréal (région administrative), Québec, Canada",
+      "osm_type": "relation",
+      "osm_id": 1634158,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Montreal, Canada"
+    },
+    "Ottawa": {
+      "country": "Canada",
+      "latitude": 45.420878,
+      "longitude": -75.690111,
+      "display_name": "Ottawa, Eastern Ontario, Ontario, Canada",
+      "osm_type": "relation",
+      "osm_id": 4136816,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Ottawa, Canada"
+    },
+    "Quebec City": {
+      "country": "Canada",
+      "latitude": 46.813743,
+      "longitude": -71.208406,
+      "display_name": "Québec, Agglomération de Québec, Capitale-Nationale, Québec, Canada",
+      "osm_type": "relation",
+      "osm_id": 2319206,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Quebec City, Canada"
+    },
+    "Sydney": {
+      "country": "Australia",
+      "latitude": -33.869844,
+      "longitude": 151.208285,
+      "display_name": "Sydney, New South Wales, Australia",
+      "osm_type": "relation",
+      "osm_id": 5750005,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Sydney, Australia"
+    },
+    "Melbourne": {
+      "country": "Australia",
+      "latitude": -37.814245,
+      "longitude": 144.963173,
+      "display_name": "Melbourne, Victoria, Australia",
+      "osm_type": "relation",
+      "osm_id": 4246124,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Melbourne, Australia"
+    },
+    "Brisbane": {
+      "country": "Australia",
+      "latitude": -27.468962,
+      "longitude": 153.023501,
+      "display_name": "Brisbane, Queensland, Australia",
+      "osm_type": "relation",
+      "osm_id": 14027280,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Brisbane, Australia"
+    },
+    "Perth": {
+      "country": "Australia",
+      "latitude": -31.955897,
+      "longitude": 115.860578,
+      "display_name": "Perth, Western Australia, 6000, Australia",
+      "osm_type": "node",
+      "osm_id": 29277817,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Perth, Australia"
+    },
+    "Adelaide": {
+      "country": "Australia",
+      "latitude": -34.928181,
+      "longitude": 138.599931,
+      "display_name": "Adelaide, South Australia, Australia",
+      "osm_type": "relation",
+      "osm_id": 11381689,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Adelaide, Australia"
+    },
+    "Auckland": {
+      "country": "New Zealand",
+      "latitude": -36.852095,
+      "longitude": 174.76318,
+      "display_name": "Auckland, Waitematā, Auckland, 1010, New Zealand / Aotearoa",
+      "osm_type": "node",
+      "osm_id": 292806332,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Auckland, New Zealand"
+    },
+    "Wellington": {
+      "country": "New Zealand",
+      "latitude": -41.288795,
+      "longitude": 174.777211,
+      "display_name": "Wellington, Wellington City, Wellington, 6011, New Zealand / Aotearoa",
+      "osm_type": "node",
+      "osm_id": 204648,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Wellington, New Zealand"
+    },
+    "Christchurch": {
+      "country": "New Zealand",
+      "latitude": -43.530955,
+      "longitude": 172.636434,
+      "display_name": "Christchurch, Christchurch City, Canterbury, New Zealand / Aotearoa",
+      "osm_type": "relation",
+      "osm_id": 2730349,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Christchurch, New Zealand"
+    },
+    "Queenstown": {
+      "country": "New Zealand",
+      "latitude": -45.032192,
+      "longitude": 168.661,
+      "display_name": "Queenstown, Queenstown-Lakes District, Otago, 9348, New Zealand / Aotearoa",
+      "osm_type": "node",
+      "osm_id": 175734291,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Queenstown, New Zealand"
+    },
+    "Dunedin": {
+      "country": "New Zealand",
+      "latitude": -45.874098,
+      "longitude": 170.503576,
+      "display_name": "Dunedin, Dunedin City, Otago, 9054, New Zealand / Aotearoa",
+      "osm_type": "node",
+      "osm_id": 1037917163,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Dunedin, New Zealand"
+    },
+    "Amsterdam": {
+      "country": "Netherlands",
+      "latitude": 52.37308,
+      "longitude": 4.892453,
+      "display_name": "Amsterdam, Noord-Holland, Nederland",
+      "osm_type": "relation",
+      "osm_id": 271110,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Amsterdam, Netherlands"
+    },
+    "Rotterdam": {
+      "country": "Netherlands",
+      "latitude": 51.924442,
+      "longitude": 4.47775,
+      "display_name": "Rotterdam, Zuid-Holland, Nederland",
+      "osm_type": "relation",
+      "osm_id": 1411101,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Rotterdam, Netherlands"
+    },
+    "Utrecht": {
+      "country": "Netherlands",
+      "latitude": 52.090701,
+      "longitude": 5.121563,
+      "display_name": "Utrecht, Nederland",
+      "osm_type": "relation",
+      "osm_id": 419203,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Utrecht, Netherlands"
+    },
+    "The Hague": {
+      "country": "Netherlands",
+      "latitude": 52.079984,
+      "longitude": 4.311346,
+      "display_name": "Den Haag, Zuid-Holland, Nederland",
+      "osm_type": "relation",
+      "osm_id": 192737,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "The Hague, Netherlands"
+    },
+    "Delft": {
+      "country": "Netherlands",
+      "latitude": 51.999457,
+      "longitude": 4.362724,
+      "display_name": "Delft, Zuid-Holland, Nederland",
+      "osm_type": "relation",
+      "osm_id": 271202,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Delft, Netherlands"
+    },
+    "Brussels": {
+      "country": "Belgium",
+      "latitude": 50.846737,
+      "longitude": 4.352493,
+      "display_name": "Bruxelles - Brussel, Brussel-Hoofdstad - Bruxelles-Capitale, Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest, België / Belgique / Belgien",
+      "osm_type": "relation",
+      "osm_id": 58274,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Brussels, Belgium"
+    },
+    "Bruges": {
+      "country": "Belgium",
+      "latitude": 51.208553,
+      "longitude": 3.226772,
+      "display_name": "Brugge, West-Vlaanderen, Vlaanderen, België / Belgique / Belgien",
+      "osm_type": "relation",
+      "osm_id": 562654,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bruges, Belgium"
+    },
+    "Ghent": {
+      "country": "Belgium",
+      "latitude": 51.053829,
+      "longitude": 3.725012,
+      "display_name": "Gent, Oost-Vlaanderen, Vlaanderen, België / Belgique / Belgien",
+      "osm_type": "relation",
+      "osm_id": 897671,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Ghent, Belgium"
+    },
+    "Antwerp": {
+      "country": "Belgium",
+      "latitude": 51.22111,
+      "longitude": 4.399708,
+      "display_name": "Antwerpen, Vlaanderen, België / Belgique / Belgien",
+      "osm_type": "relation",
+      "osm_id": 59518,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Antwerp, Belgium"
+    },
+    "Leuven": {
+      "country": "Belgium",
+      "latitude": 50.879202,
+      "longitude": 4.701168,
+      "display_name": "Leuven, Vlaams-Brabant, Vlaanderen, België / Belgique / Belgien",
+      "osm_type": "relation",
+      "osm_id": 196311,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Leuven, Belgium"
+    },
+    "Zurich": {
+      "country": "Switzerland",
+      "latitude": 47.374449,
+      "longitude": 8.541042,
+      "display_name": "Zürich, Bezirk Zürich, Zürich, Schweiz/Suisse/Svizzera/Svizra",
+      "osm_type": "relation",
+      "osm_id": 1682248,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Zurich, Switzerland"
+    },
+    "Geneva": {
+      "country": "Switzerland",
+      "latitude": 46.201756,
+      "longitude": 6.146601,
+      "display_name": "Genève, Schweiz/Suisse/Svizzera/Svizra",
+      "osm_type": "relation",
+      "osm_id": 1685488,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Geneva, Switzerland"
+    },
+    "Basel": {
+      "country": "Switzerland",
+      "latitude": 47.558108,
+      "longitude": 7.587826,
+      "display_name": "Basel, Basel-Stadt, Schweiz/Suisse/Svizzera/Svizra",
+      "osm_type": "relation",
+      "osm_id": 1683619,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Basel, Switzerland"
+    },
+    "Bern": {
+      "country": "Switzerland",
+      "latitude": 46.948474,
+      "longitude": 7.452175,
+      "display_name": "Bern, Verwaltungskreis Bern-Mittelland, Verwaltungsregion Bern-Mittelland, Bern/Berne, Schweiz/Suisse/Svizzera/Svizra",
+      "osm_type": "relation",
+      "osm_id": 1682378,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Bern, Switzerland"
+    },
+    "Lucerne": {
+      "country": "Switzerland",
+      "latitude": 47.052144,
+      "longitude": 8.305812,
+      "display_name": "Luzern, Schweiz/Suisse/Svizzera/Svizra",
+      "osm_type": "relation",
+      "osm_id": 1682891,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Lucerne, Switzerland"
+    },
+    "Vienna": {
+      "country": "Austria",
+      "latitude": 48.208354,
+      "longitude": 16.372504,
+      "display_name": "Wien, Österreich",
+      "osm_type": "relation",
+      "osm_id": 109166,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Vienna, Austria"
+    },
+    "Salzburg": {
+      "country": "Austria",
+      "latitude": 47.798135,
+      "longitude": 13.046481,
+      "display_name": "Salzburg, Österreich",
+      "osm_type": "relation",
+      "osm_id": 86538,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Salzburg, Austria"
+    },
+    "Innsbruck": {
+      "country": "Austria",
+      "latitude": 47.26543,
+      "longitude": 11.392769,
+      "display_name": "Innsbruck, Tirol, Österreich",
+      "osm_type": "relation",
+      "osm_id": 4835169,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Innsbruck, Austria"
+    },
+    "Graz": {
+      "country": "Austria",
+      "latitude": 47.070868,
+      "longitude": 15.438279,
+      "display_name": "Graz, Steiermark, Österreich",
+      "osm_type": "relation",
+      "osm_id": 34719,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Graz, Austria"
+    },
+    "Linz": {
+      "country": "Austria",
+      "latitude": 48.305908,
+      "longitude": 14.286198,
+      "display_name": "Linz, Oberösterreich, Österreich",
+      "osm_type": "relation",
+      "osm_id": 86708,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Linz, Austria"
+    },
+    "Stockholm": {
+      "country": "Sweden",
+      "latitude": 59.325117,
+      "longitude": 18.071093,
+      "display_name": "Stockholm, Stockholms kommun, Stockholms län, 111 29, Sverige",
+      "osm_type": "node",
+      "osm_id": 25929985,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Stockholm, Sweden"
+    },
+    "Gothenburg": {
+      "country": "Sweden",
+      "latitude": 57.707233,
+      "longitude": 11.967017,
+      "display_name": "Göteborg, Göteborgs Stad, Västra Götalands län, 411 10, Sverige",
+      "osm_type": "node",
+      "osm_id": 25930131,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Gothenburg, Sweden"
+    },
+    "Malmo": {
+      "country": "Sweden",
+      "latitude": 55.605293,
+      "longitude": 13.000157,
+      "display_name": "Malmö, Malmö kommun, Skåne län, Sverige",
+      "osm_type": "relation",
+      "osm_id": 10663667,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Malmo, Sweden"
+    },
+    "Uppsala": {
+      "country": "Sweden",
+      "latitude": 59.858613,
+      "longitude": 17.638744,
+      "display_name": "Uppsala, Uppsala kommun, Uppsala län, 753 20, Sverige",
+      "osm_type": "node",
+      "osm_id": 25735371,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Uppsala, Sweden"
+    },
+    "Lund": {
+      "country": "Sweden",
+      "latitude": 55.70293,
+      "longitude": 13.192945,
+      "display_name": "Lund, Lunds kommun, Skåne län, Sverige",
+      "osm_type": "relation",
+      "osm_id": 2468628,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Lund, Sweden"
+    },
+    "Copenhagen": {
+      "country": "Denmark",
+      "latitude": 55.686724,
+      "longitude": 12.570072,
+      "display_name": "København, Københavns Kommune, Region Hovedstaden, 1357, Danmark",
+      "osm_type": "node",
+      "osm_id": 13707878,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Copenhagen, Denmark"
+    },
+    "Aarhus": {
+      "country": "Denmark",
+      "latitude": 56.149628,
+      "longitude": 10.213405,
+      "display_name": "Aarhus, Aarhus Kommune, Region Midtjylland, 8000, Danmark",
+      "osm_type": "node",
+      "osm_id": 26559213,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Aarhus, Denmark"
+    },
+    "Odense": {
+      "country": "Denmark",
+      "latitude": 55.399723,
+      "longitude": 10.38521,
+      "display_name": "Odense, Odense Kommune, Region Syddanmark, 5000, Danmark",
+      "osm_type": "node",
+      "osm_id": 26559274,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Odense, Denmark"
+    },
+    "Aalborg": {
+      "country": "Denmark",
+      "latitude": 57.046263,
+      "longitude": 9.921526,
+      "display_name": "Aalborg, Aalborg Kommune, Region Nordjylland, 9000, Danmark",
+      "osm_type": "node",
+      "osm_id": 2247730880,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Aalborg, Denmark"
+    },
+    "Roskilde": {
+      "country": "Denmark",
+      "latitude": 55.643348,
+      "longitude": 12.081925,
+      "display_name": "Roskilde, Roskilde Kommune, Region Sjælland, 4000, Danmark",
+      "osm_type": "node",
+      "osm_id": 21040334,
+      "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+      "query": "Roskilde, Denmark"
+    }
+  }
+}

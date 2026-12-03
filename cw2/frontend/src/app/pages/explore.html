@@ -1,0 +1,33 @@
+<section class="page-intro">
+  <div><p class="section-label">Your next stop</p><h1>Find a place worth<br class="desktop-break"> the detour.</h1><p>Filter the practical details, read the ratings, and compare your favourites.</p></div>
+  <div class="intro-stamp" aria-hidden="true"><span>Go somewhere</span><strong>curious ↗</strong></div>
+</section>
+<form [formGroup]="form" class="filters" aria-label="Filter places" (submit)="$event.preventDefault()">
+  <div class="search-field"><label for="q">Search places</label><input id="q" formControlName="q" type="search" placeholder="Try Belfast or museum" maxlength="200" autocomplete="off"></div>
+  <div><label for="country">Country</label><select id="country" formControlName="country"><option value="">All countries</option>@for (country of countries(); track country) { <option [value]="country">{{ country }}</option> }</select></div>
+  <div><label for="category">Category</label><select id="category" formControlName="category"><option value="">All categories</option>@for (category of catalog()?.summary?.categories || []; track category._id) { <option [value]="category._id">{{ category._id }}</option> }</select></div>
+  <div><label for="rating">Minimum rating</label><select id="rating" formControlName="min_rating"><option value="">Any rating</option><option value="4">4 stars and up</option><option value="3">3 stars and up</option><option value="2">2 stars and up</option><option value="1">1 star and up</option><option value="5">5 stars</option></select></div>
+  <div><label for="access">Step-free access</label><select id="access" formControlName="accessible"><option value="">Any access</option><option value="true">Available</option><option value="false">Limited</option></select></div>
+  <div><label for="sort">Sort by</label><select id="sort" formControlName="sort"><option value="name">Place name</option><option value="rating">Average rating</option><option value="review_count">Review count</option></select></div>
+  <div><label for="order">Order</label><select id="order" formControlName="order"><option value="asc">Ascending</option><option value="desc">Descending</option></select></div>
+  <button type="button" class="text-button" (click)="reset()">Reset filters</button>
+</form>
+@if (selection.count()) { <aside class="compare-tray"><div><strong>{{ selection.count() }} {{ selection.count() === 1 ? 'place' : 'places' }} on your shortlist</strong><span>Compare ratings, access and price side by side.</span></div><a class="button" routerLink="/compare">Compare places ↗</a></aside> }
+@if (selection.notice()) { <p class="feedback" role="status">{{ selection.notice() }}</p> }
+@let result = state();
+@if (result.status === 'loading') { <app-loading /> }
+@if (result.status === 'error') { <section class="empty" role="alert"><h2>We could not load places</h2><p>{{ result.message }}</p><button (click)="retry()">Try again</button></section> }
+@if (result.status === 'ready') {
+  <div class="results-heading"><h2>{{ hasFilters() ? 'Your matches' : 'Places to explore' }}</h2><p aria-live="polite">{{ result.data.total }} places · Page {{ filters().page }} of {{ result.data.pages || 1 }}</p></div>
+  @if (!result.data.data.length) { <section class="empty"><h3>{{ filters().page > 1 ? 'This page has no places' : 'No places match these filters' }}</h3><p>Try a broader search or return to the first page.</p><button (click)="reset()">Show all places</button></section> }
+  <div class="places-grid">@for (place of result.data.data; track place._id) {
+    <article class="place-card">
+      <div class="place-band" [attr.data-category]="place.category"><span>{{ place.category }}</span><span>{{ place.country }}</span></div>
+      <div class="place-content"><p class="city-label">{{ place.city_name }}</p><h3><a [routerLink]="['/places', place.city_id, place._id]" [queryParams]="{from: returnUrl}">{{ place.name }}</a></h3>
+      <app-rating [value]="place.average_rating" [count]="place.review_count" />
+      <p class="address">{{ place.address }}</p><div class="place-facts"><span>{{ place.accessible ? 'Step-free access' : 'Limited step-free access' }}</span><span>{{ place.price_level === 0 ? 'Free' : (place.price_level === undefined ? 'Price not listed' : 'Price level ' + place.price_level + '/4') }}</span></div>
+      <button type="button" class="secondary full-width" [attr.aria-pressed]="selection.has(place._id)" [attr.aria-label]="(selection.has(place._id) ? 'Remove ' : 'Compare ') + place.name" (click)="selection.toggle(place)">{{ selection.has(place._id) ? '✓ Added to comparison' : '+ Compare place' }}</button></div>
+    </article>
+  }</div>
+  @if (result.data.pages > 1) { <nav class="pagination" aria-label="Place pages"><button class="secondary" [disabled]="filters().page <= 1" (click)="changePage(filters().page - 1)">← Previous page</button><span>{{ filters().page }} / {{ result.data.pages }}</span><button class="secondary" [disabled]="filters().page >= result.data.pages" (click)="changePage(filters().page + 1)">Next page →</button></nav> }
+}

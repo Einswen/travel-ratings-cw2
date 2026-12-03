@@ -1,0 +1,32 @@
+{
+  "source": "Travel_Ratings_Frontend.zip",
+  "sha256": "1f3c03016eb78765d66c6812b91522dad0a033e1f18fd2e09faadcd77ddbad6a",
+  "commands": [
+    {
+      "command": [
+        "npm",
+        "ci",
+        "--offline",
+        "--no-audit"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "npm",
+        "run",
+        "test:ci"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "passed": true
+}

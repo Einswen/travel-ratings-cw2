@@ -1,0 +1,15 @@
+<a class="skip" href="#main" (click)="skipNavigation($event)">Skip to main content</a>
+<header class="site-header">
+  <a routerLink="/explore" class="brand" aria-label="Travel Ratings home"><span class="brand-icon" aria-hidden="true">↗</span>Travel<span>Ratings</span></a>
+  <nav aria-label="Main navigation">
+    <a routerLink="/explore" routerLinkActive="active">Explore</a>
+    <a routerLink="/compare" routerLinkActive="active">Compare <span class="count">{{ selection.count() }}</span></a>
+    <a routerLink="/insights" routerLinkActive="active">Rating insights</a>
+  </nav>
+  <a class="account-link" [routerLink]="auth.user() ? '/account' : '/sign-in'">{{ auth.user()?.display_name || 'Sign in' }} <span aria-hidden="true">↗</span></a>
+</header>
+<div class="dataset-note">A travel planning playground. Listings and reviews are synthetic coursework data.</div>
+@if (auth.notice()) { <div class="notice page-width" role="status">{{ auth.notice() }} <a routerLink="/sign-in">Sign in</a></div> }
+<main id="main" class="page-width" tabindex="-1"><router-outlet /></main>
+<footer class="site-footer page-width"><span>Travel Ratings · COM661</span><span>Explore thoughtfully. Share what matters.</span></footer>
+<div class="sr-only" aria-live="polite">{{ selection.notice() }}</div>
