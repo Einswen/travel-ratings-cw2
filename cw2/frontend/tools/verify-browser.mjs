@@ -59,6 +59,53 @@ try {
     assert.ok(await page.locator('.hero-picture>img').evaluate(img => img.complete && img.naturalWidth > 0), 'Travel hero photograph loaded');
     assert.equal(await page.locator('.place-card').count(), 12); await screenshot('01-explore-desktop.png'); await a11y('Explore desktop');
   });
+  await check('Filtering updates in place, preserves scroll and focus, and cancels obsolete requests', async () => {
+    let releaseMuseum; let markStarted;
+    const gate = new Promise(resolve => { releaseMuseum = resolve; });
+    const started = new Promise(resolve => { markStarted = resolve; });
+    const handler = async route => {
+      if (new URL(route.request().url()).searchParams.get('category') === 'Museum') {
+        markStarted(); await gate;
+      }
+      try { await route.continue(); } catch { /* Superseded requests are intentionally cancelled. */ }
+    };
+    await page.route('**/api/v1/places?*', handler);
+    const before = await page.evaluate(() => {
+      window.__filterProbe = { document, header: document.querySelector('.site-header'), card: document.querySelector('.place-card'), timeOrigin: performance.timeOrigin };
+      const control = document.querySelector('#category'); control.focus();
+      scrollTo(0, document.querySelector('.discovery-workspace').getBoundingClientRect().top + scrollY - 30);
+      return { y: scrollY, cards: document.querySelectorAll('.place-card').length };
+    });
+    try {
+      await page.getByLabel('Category', { exact: true }).selectOption('Museum');
+      await started;
+      await page.getByText('Updating places…', { exact: true }).waitFor();
+      const pending = await page.evaluate(() => ({
+        y: scrollY, focused: document.activeElement?.id,
+        sameDocument: window.__filterProbe.document === document && window.__filterProbe.timeOrigin === performance.timeOrigin,
+        sameHeader: window.__filterProbe.header === document.querySelector('.site-header'),
+        sameCard: window.__filterProbe.card === document.querySelector('.place-card'),
+        cards: document.querySelectorAll('.place-card').length,
+        inert: document.querySelector('.places-grid').hasAttribute('inert'),
+      }));
+      assert.equal(pending.sameDocument, true); assert.equal(pending.sameHeader, true); assert.equal(pending.sameCard, true);
+      assert.equal(pending.cards, before.cards); assert.equal(pending.focused, 'category'); assert.equal(pending.inert, true);
+      assert.ok(Math.abs(pending.y - before.y) <= 2, 'Filter navigation must preserve scroll position');
+      // A faster, newer query wins even when the first response is still delayed.
+      await page.getByLabel('Category', { exact: true }).selectOption('Park');
+      await page.waitForURL(/category=Park/);
+      await page.waitForFunction(() => document.querySelector('.discovery-results')?.getAttribute('aria-busy') === 'false' && [...document.querySelectorAll('.place-band>span:first-child')].every(el => el.textContent === 'Park'));
+      releaseMuseum();
+      await page.waitForFunction(() => document.querySelector('#category')?.value === 'Park' && document.querySelector('.discovery-results')?.getAttribute('aria-busy') === 'false');
+      assert.equal(await page.getByLabel('Category', { exact: true }).inputValue(), 'Park');
+      assert.ok((await page.locator('.place-band>span:first-child').allTextContents()).every(x => x === 'Park'));
+      assert.ok(Math.abs((await page.evaluate(() => scrollY)) - before.y) <= 2);
+      await page.getByRole('button', { name: 'Reset filters', exact: true }).click();
+      await page.waitForURL(base + '/explore');
+      await page.locator('.discovery-results[aria-busy="false"]').waitFor();
+      assert.equal(await page.locator('.place-card').count(), 12);
+    } finally { releaseMuseum(); await page.unroute('**/api/v1/places?*', handler); }
+  });
   let searchUrl = '';
   await check('Photographic category shortcuts update the real search state', async () => {
     await page.getByRole('button', { name: 'A cosy café', exact: true }).click();
@@ -66,7 +113,7 @@ try {
     await page.waitForFunction(() => { const labels = [...document.querySelectorAll('.place-band>span:first-child')]; return labels.length > 0 && labels.every(label => label.textContent === 'Cafe'); });
     assert.equal(await page.getByLabel('Category', { exact: true }).inputValue(), 'Cafe');
     await page.getByRole('button', { name: 'A little of everything', exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('#category')?.value === '');
+    await page.waitForFunction(() => document.querySelector('#category')?.value === '' && document.querySelector('.discovery-results')?.getAttribute('aria-busy') === 'false');
     await page.locator('.place-card').first().waitFor();
   });
   await check('Combined URL filters, details and back navigation preserve intent', async () => {
@@ -74,7 +121,7 @@ try {
     await page.getByLabel('Category', { exact: true }).selectOption('Museum');
     await page.getByLabel('Minimum rating', { exact: true }).selectOption('3');
     await page.getByLabel('Step-free access', { exact: true }).selectOption('true');
-    await page.waitForURL(/accessible=true/); await page.locator('.place-card').first().waitFor();
+    await page.waitForURL(/accessible=true/); await page.locator('.discovery-results[aria-busy="false"]').waitFor();
     searchUrl = page.url();
     assert.ok((await page.locator('.place-card .place-band').allTextContents()).every(x => x.includes('Museum') && x.includes('United Kingdom')));
     await page.locator('.place-card h3 a').first().click(); await page.getByRole('heading', { name: 'Visitor reviews' }).waitFor();

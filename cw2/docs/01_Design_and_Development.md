@@ -128,3 +128,11 @@ Review discussion has its own local state, pending guard, validated text and dra
 7. Existing Travel Ratings CW1 source: travel_api/auth.py, common.py, resources.py and queries.py. Backend contract reused without endpoint changes.
 
 References 4-6 identify the relevant framework/protocol documentation. Implementation claims are supported by the local code and recorded tests, not by claiming that every linked reference was independently reviewed in this session.
+
+## In-place discovery updates
+
+Discovery retains the last successful page together with its query while a replacement request is pending. A small live status announces the update and the existing result region stays in the document; pending results are inert so a traveller cannot open a stale match as if it belonged to the new query. A failed request retains the last results and offers a retry.
+
+Filter navigation sets Angular's per-navigation scroll option to manual, preserving viewport position without changing normal route and history scrolling. Default-valued query parameters are omitted. Selects and category shortcuts update immediately; typed search is debounced for 300 ms. switchMap cancels obsolete requests, and identical canonical query states do not trigger duplicate loads. Keyed cards retain their DOM nodes when a place remains in the result set.
+
+A delayed-network browser regression verifies the same document, header and first card survive a pending request, the selector keeps focus, the viewport position stays stable, and a newer query wins over an obsolete delayed request.

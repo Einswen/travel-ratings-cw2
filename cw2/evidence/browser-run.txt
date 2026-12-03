@@ -3,6 +3,7 @@
 > node tools/verify-browser.mjs
 
 PASS Public discovery loads real API records
+PASS Filtering updates in place, preserves scroll and focus, and cancels obsolete requests
 PASS Photographic category shortcuts update the real search state
 PASS Combined URL filters, details and back navigation preserve intent
 PASS Pagination and an empty query have explicit recoverable states

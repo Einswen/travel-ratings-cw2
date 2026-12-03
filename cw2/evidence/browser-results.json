@@ -1,87 +1,92 @@
 {
-  "generatedAt": "2026-12-03T07:33:31.193Z",
+  "generatedAt": "2026-12-03T08:08:27.519Z",
   "base": "http://127.0.0.1:4200",
   "browser": "159.0.8154.6",
   "checks": [
     {
       "name": "Public discovery loads real API records",
       "status": "passed",
-      "milliseconds": 777
+      "milliseconds": 898
+    },
+    {
+      "name": "Filtering updates in place, preserves scroll and focus, and cancels obsolete requests",
+      "status": "passed",
+      "milliseconds": 168
     },
     {
       "name": "Photographic category shortcuts update the real search state",
       "status": "passed",
-      "milliseconds": 369
+      "milliseconds": 98
     },
     {
       "name": "Combined URL filters, details and back navigation preserve intent",
       "status": "passed",
-      "milliseconds": 462
+      "milliseconds": 156
     },
     {
       "name": "Pagination and an empty query have explicit recoverable states",
       "status": "passed",
-      "milliseconds": 1012
+      "milliseconds": 1009
     },
     {
       "name": "Comparison persists and refreshes live place representations",
       "status": "passed",
-      "milliseconds": 501
+      "milliseconds": 495
     },
     {
       "name": "Registration signs in and returns to the selected place",
       "status": "passed",
-      "milliseconds": 515
+      "milliseconds": 563
     },
     {
       "name": "Validation prevents an empty review and POST persists a valid review",
       "status": "passed",
-      "milliseconds": 191
+      "milliseconds": 153
     },
     {
       "name": "PUT edits the owned review and refreshes the display",
       "status": "passed",
-      "milliseconds": 98
+      "milliseconds": 126
     },
     {
       "name": "Stale PUT receives 412 and keeps the unsaved draft",
       "status": "passed",
-      "milliseconds": 322
+      "milliseconds": 273
     },
     {
       "name": "Ownership is enforced by the API and DELETE removes the contribution",
       "status": "passed",
-      "milliseconds": 176
+      "milliseconds": 210
     },
     {
       "name": "Insights provide actual rankings, chart and accessible data table",
       "status": "passed",
-      "milliseconds": 504
+      "milliseconds": 478
     },
     {
       "name": "Phone, tablet and desktop layouts avoid document overflow",
       "status": "passed",
-      "milliseconds": 1127
+      "milliseconds": 1233
     },
     {
       "name": "Keyboard users can skip navigation",
       "status": "passed",
-      "milliseconds": 65
+      "milliseconds": 75
     },
     {
       "name": "Network failures produce an actionable error state",
       "status": "passed",
-      "milliseconds": 107
+      "milliseconds": 120
     },
     {
       "name": "Revocation ends the session and the account route is guarded",
       "status": "passed",
-      "milliseconds": 113
+      "milliseconds": 114
     },
     {
       "name": "Unknown routes offer a recovery path",
       "status": "passed",
-      "milliseconds": 25
+      "milliseconds": 32
     }
   ],
   "errors": [],

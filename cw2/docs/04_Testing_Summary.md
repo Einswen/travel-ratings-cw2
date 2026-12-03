@@ -2,13 +2,13 @@
 
 ## Result and purpose
 
-Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on the separate CW2 MongoDB database. The latest recorded run passed **30 browser acceptance scenarios** and **27 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
+Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on the separate CW2 MongoDB database. The latest recorded run passed **31 browser acceptance scenarios** and **27 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
 
 The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.
 
 ## Environment and commands
 
-- Run recorded at 2026-12-03T07:33:31.193Z (UTC), Asia/Shanghai browser timezone.
+- Run recorded at 2026-12-03T08:08:27.519Z (UTC), Asia/Shanghai browser timezone.
 - Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.
 - Node.js v24.22.3; Angular core 21.2.27; RxJS 7.8.2.
 - Angular production build, Flask API on 5002, MongoDB 8.0.34 on 27019, database travel_ratings_cw2.
@@ -22,35 +22,36 @@ From frontend/: **npm ci**, **npm run build**, **npm run test:ci**, **npx playwr
 | ID | Scenario and assertion | Result |
 |---|---|---|
 | B01 | Public discovery loads real API records | Passed |
-| B02 | Photographic category shortcuts update the real search state | Passed |
-| B03 | Combined URL filters, details and back navigation preserve intent | Passed |
-| B04 | Pagination and an empty query have explicit recoverable states | Passed |
-| B05 | Comparison persists and refreshes live place representations | Passed |
-| B06 | Registration signs in and returns to the selected place | Passed |
-| B07 | Validation prevents an empty review and POST persists a valid review | Passed |
-| B08 | PUT edits the owned review and refreshes the display | Passed |
-| B09 | Stale PUT receives 412 and keeps the unsaved draft | Passed |
-| B10 | Ownership is enforced by the API and DELETE removes the contribution | Passed |
-| B11 | Insights provide actual rankings, chart and accessible data table | Passed |
-| B12 | Phone, tablet and desktop layouts avoid document overflow | Passed |
-| B13 | Keyboard users can skip navigation | Passed |
-| B14 | Network failures produce an actionable error state | Passed |
-| B15 | Revocation ends the session and the account route is guarded | Passed |
-| B16 | Unknown routes offer a recovery path | Passed |
-| B17 | Cities support search, pagination and a city-scoped place collection | Passed |
-| B18 | Nearby search uses validated coordinates and displays measured distances | Passed |
-| B19 | Authenticated travellers can mark a review helpful and reverse the action | Passed |
-| B20 | Reply creation, partial update, full replacement and deletion persist | Passed |
-| B21 | Stale reply edits keep the draft and require an explicit version reload | Passed |
-| B22 | Review PATCH retains the rating and updates the visible contribution | Passed |
-| B23 | Profile changes refresh identity and account deactivation ends the session | Passed |
-| B24 | Administrators create cities and nested places using full forms | Passed |
-| B25 | City and place PATCH/PUT operations preserve their nested resources | Passed |
-| B26 | A concurrent city change rejects the stale save and retains the draft | Passed |
-| B27 | Administrator account lists and paginated audit logs show server data | Passed |
-| B28 | Administrative deletion removes the selected place and city | Passed |
-| B29 | New public, account and management routes fit phone and tablet widths | Passed |
-| B30 | Discovery loads local photographs and contains no coursework banners | Passed |
+| B02 | Filtering updates in place, preserves scroll and focus, and cancels obsolete requests | Passed |
+| B03 | Photographic category shortcuts update the real search state | Passed |
+| B04 | Combined URL filters, details and back navigation preserve intent | Passed |
+| B05 | Pagination and an empty query have explicit recoverable states | Passed |
+| B06 | Comparison persists and refreshes live place representations | Passed |
+| B07 | Registration signs in and returns to the selected place | Passed |
+| B08 | Validation prevents an empty review and POST persists a valid review | Passed |
+| B09 | PUT edits the owned review and refreshes the display | Passed |
+| B10 | Stale PUT receives 412 and keeps the unsaved draft | Passed |
+| B11 | Ownership is enforced by the API and DELETE removes the contribution | Passed |
+| B12 | Insights provide actual rankings, chart and accessible data table | Passed |
+| B13 | Phone, tablet and desktop layouts avoid document overflow | Passed |
+| B14 | Keyboard users can skip navigation | Passed |
+| B15 | Network failures produce an actionable error state | Passed |
+| B16 | Revocation ends the session and the account route is guarded | Passed |
+| B17 | Unknown routes offer a recovery path | Passed |
+| B18 | Cities support search, pagination and a city-scoped place collection | Passed |
+| B19 | Nearby search uses validated coordinates and displays measured distances | Passed |
+| B20 | Authenticated travellers can mark a review helpful and reverse the action | Passed |
+| B21 | Reply creation, partial update, full replacement and deletion persist | Passed |
+| B22 | Stale reply edits keep the draft and require an explicit version reload | Passed |
+| B23 | Review PATCH retains the rating and updates the visible contribution | Passed |
+| B24 | Profile changes refresh identity and account deactivation ends the session | Passed |
+| B25 | Administrators create cities and nested places using full forms | Passed |
+| B26 | City and place PATCH/PUT operations preserve their nested resources | Passed |
+| B27 | A concurrent city change rejects the stale save and retains the draft | Passed |
+| B28 | Administrator account lists and paginated audit logs show server data | Passed |
+| B29 | Administrative deletion removes the selected place and city | Passed |
+| B30 | New public, account and management routes fit phone and tablet widths | Passed |
+| B31 | Discovery loads local photographs and contains no coursework banners | Passed |
 
 The CRUD sequence registers a temporary account, creates one review, verifies the persisted representation, edits it, introduces a competing version through the API, confirms a 412 while retaining the draft, verifies another user's 403, and deletes the contribution through the UI. The logout check confirms server-side token rejection after revocation. The test restores the review count and deactivates its account afterwards; audit records and deactivated fixture accounts may remain in the isolated test database.
 

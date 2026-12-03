@@ -108,3 +108,7 @@ Accounts and Activity show paginated server collections. The desk also displays 
 ## Photograph sources
 
 Six photographs are self-hosted under public/photos. SOURCES.json preserves exact Unsplash download URLs, hashes and licence references; LICENSE.md records usage terms. The application makes no runtime request to an image provider. Nunito is self-hosted under its SIL Open Font License.
+
+## Live filtering
+
+Place filtering updates the results in place. Country, category, rating, access and ordering choices apply immediately; search typing waits 300 ms. While new results load, the current cards remain visible with an Updating places indicator. Filtering and pagination keep the viewport position. The URL retains the meaningful query so results remain shareable and recoverable on refresh. Requests superseded by a later filter are cancelled. A failed update retains the previous results and offers Try again.

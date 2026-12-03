@@ -2,7 +2,7 @@
   {
     "file": "01_Design_and_Development.pdf",
     "pages": 6,
-    "characters": 16816,
+    "characters": 17900,
     "out_of_page_chars": 0
   },
   {
@@ -14,13 +14,13 @@
   {
     "file": "03_Application_Documentation.pdf",
     "pages": 5,
-    "characters": 10914,
+    "characters": 11429,
     "out_of_page_chars": 0
   },
   {
     "file": "04_Testing_Summary.pdf",
     "pages": 6,
-    "characters": 11209,
+    "characters": 11302,
     "out_of_page_chars": 0
   },
   {
@@ -37,8 +37,8 @@
   },
   {
     "file": "07_Frontend_Code_Listing.pdf",
-    "pages": 111,
-    "characters": 229664,
+    "pages": 112,
+    "characters": 235746,
     "out_of_page_chars": 0
   }
 ]

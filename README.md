@@ -11,6 +11,7 @@ A playful green travel journal with self-hosted real travel photography, rounded
 - City browsing, city-specific place collections and nearby city search with kilometre distances.
 - Profile updates and account deactivation.
 - Administrator city/place CRUD, account directory, audit activity and connection status.
+- In-place filtering that preserves cards, viewport and focus, with immediate selects and cancelled obsolete requests.
 - Combined place search, country/category/access/rating filters, sorting and server-side pagination.
 - URL-based discovery state that survives detail navigation and browser refresh.
 - A persistent comparison of up to three places, refreshed from current API data.
@@ -81,7 +82,7 @@ Browser checks require the production frontend, API and database to be running. 
 
 Browser request evidence covers **41/41 CW1 business method/path combinations**. See [the complete endpoint mapping](cw2/docs/02_API_Endpoints_Summary.md).
 
-The recorded run passed **27 unit/component tests** and **30 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
+The recorded run passed **27 unit/component tests** and **31 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
 
 ## Documentation
 

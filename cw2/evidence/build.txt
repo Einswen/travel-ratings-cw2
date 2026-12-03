@@ -5,32 +5,32 @@
 ❯ Building...
 ✔ Building...
 Initial chunk files | Names         |  Raw size | Estimated transfer size
-chunk-WYOTN7UW.js   | -             | 281.05 kB |                76.83 kB
-styles-LFWCBR5E.css | styles        |  37.09 kB |                 7.64 kB
-main-PTTI3Q5P.js    | main          |   4.63 kB |                 1.59 kB
-chunk-TUMNRNTR.js   | -             |   2.12 kB |               873 bytes
-chunk-2SP3L7RS.js   | -             |   1.36 kB |               621 bytes
-chunk-LSU6SWGJ.js   | -             | 507 bytes |               507 bytes
+chunk-5D62ZNL4.js   | -             | 281.27 kB |                76.94 kB
+styles-R7OEZCT3.css | styles        |  37.63 kB |                 7.75 kB
+main-M5MOGZ5N.js    | main          |   4.63 kB |                 1.59 kB
+chunk-FGWDAY4T.js   | -             |   2.12 kB |               879 bytes
+chunk-GKQO3C6Y.js   | -             |   1.36 kB |               620 bytes
+chunk-J76TCHNM.js   | -             | 508 bytes |               508 bytes
 
-                    | Initial total | 326.75 kB |                88.06 kB
+                    | Initial total | 327.52 kB |                88.29 kB
 
 Lazy chunk files    | Names         |  Raw size | Estimated transfer size
-chunk-NIATYDSL.js   | -             |  41.70 kB |                 8.64 kB
-chunk-EYSKO7X4.js   | detail        |  26.53 kB |                 6.88 kB
-chunk-YZ7GIMJZ.js   | manage        |  19.21 kB |                 5.04 kB
-chunk-HS35JXIP.js   | explore       |  13.13 kB |                 4.31 kB
-chunk-SAVAHKIA.js   | cities        |  10.96 kB |                 3.40 kB
-chunk-TLFZ2FY2.js   | insights      |   8.77 kB |                 3.09 kB
-chunk-DZDPYIT7.js   | compare       |   5.50 kB |                 1.86 kB
-chunk-74J4UM2P.js   | -             |   4.99 kB |                 1.31 kB
-chunk-DRHQOV2T.js   | auth-page     |   4.90 kB |                 1.89 kB
-chunk-H4FDJ2N4.js   | account       |   4.79 kB |                 1.66 kB
-chunk-VXR6ONJ2.js   | -             |   2.03 kB |               881 bytes
-chunk-WHEEI3DN.js   | -             | 698 bytes |               698 bytes
-chunk-3GTKINGJ.js   | not-found     | 581 bytes |               581 bytes
-chunk-L5XKIIQR.js   | -             | 435 bytes |               435 bytes
+chunk-XSAXDSYL.js   | -             |  41.71 kB |                 8.63 kB
+chunk-D7CDQH2X.js   | detail        |  26.53 kB |                 6.84 kB
+chunk-AOV25NMW.js   | manage        |  19.21 kB |                 5.03 kB
+chunk-26SR5TZF.js   | explore       |  14.40 kB |                 4.70 kB
+chunk-72CTLP7S.js   | cities        |  10.96 kB |                 3.40 kB
+chunk-3LOQMECJ.js   | insights      |   8.77 kB |                 3.08 kB
+chunk-2GSU6YTY.js   | compare       |   5.49 kB |                 1.86 kB
+chunk-ZT2WS7NX.js   | -             |   5.00 kB |                 1.31 kB
+chunk-WWHXZHGY.js   | auth-page     |   4.90 kB |                 1.90 kB
+chunk-C764B25C.js   | account       |   4.79 kB |                 1.66 kB
+chunk-ZBMXR4XN.js   | -             |   2.03 kB |               880 bytes
+chunk-M3K3KXB6.js   | -             | 698 bytes |               698 bytes
+chunk-53VSJAIW.js   | not-found     | 581 bytes |               581 bytes
+chunk-JZOK535U.js   | -             | 435 bytes |               435 bytes
 
-Application bundle generation complete. [1.390 seconds] - 2026-12-03T07:43:20.290Z
+Application bundle generation complete. [1.507 seconds] - 2026-12-03T08:06:55.511Z
 
 Output location: <project>/cw2/frontend/dist/travel-ratings-web
 

@@ -19,3 +19,5 @@ The six Unsplash photographs are local assets in cw2/frontend/public/photos. SOU
 Use named forms and inline editing with loading, pending, empty, error and successful states. Preserve drafts after failed saves. Original ETags protect review/reply/destination edits. PATCH saves changed fields; PUT replaces editable details. Deletion and account deactivation require confirmation. Route guards and server authorization protect administrator controls.
 
 Mobile layouts stack filters and panels. Wide semantic tables scroll inside labelled regions. Keyboard skip navigation, focus outlines, labelled controls and reduced-motion support remain part of the shared system.
+
+Discovery filtering retains the current cards and viewport while fetching a new result. A small progress status and a brief opacity transition communicate pending state. Select controls react immediately; text search uses a 300 ms debounce. Requests superseded by a newer query are cancelled.

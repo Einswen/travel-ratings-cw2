@@ -293,3 +293,11 @@ th,td { border-bottom: 1px dashed #d0d9b9; }
 .manage-link { font-size: .78rem; font-weight: 800; white-space: nowrap; } .site-header { gap: 1rem; } .site-header nav { gap: .15rem; } .site-header nav>a { padding-inline: .65rem; }
 @media(max-width:1000px) { .city-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } .site-header { flex-wrap: wrap; padding-block: 1rem; } .management-layout { grid-template-columns: 1fr; } }
 @media(max-width:700px) { .city-grid,.nearby-form,.destination-fields { grid-template-columns: 1fr; } .destination-fields .wide { grid-column: auto; } .site-header nav { order: 3; width: 100%; } .site-header nav>a { padding-inline: .45rem; font-size: .68rem; } .site-header nav .travel-icon { width: 14px; } .manage-link { font-size: .68rem; margin-left: auto; } .nearby-results li { flex-direction: column; gap: .3rem; } .management-layout>section { padding: 1rem; } }
+
+/* Discovery updates in place without collapsing the previous results. */
+.discovery-status { min-height: 28px; display: flex; align-items: center; gap: .55rem; color: var(--primary); font-size: .8rem; font-weight: 750; }
+.update-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: discovery-pulse .9s ease-in-out infinite alternate; }
+.discovery-results .places-grid { transition: opacity .16s ease; }
+.discovery-results.is-updating .places-grid { opacity: .65; }
+@keyframes discovery-pulse { to { opacity: .35; } }
+@media(prefers-reduced-motion:reduce) { .update-dot { animation: none; } .discovery-results .places-grid { transition: none; } }
