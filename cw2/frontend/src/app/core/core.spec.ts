@@ -46,6 +46,14 @@ describe('API contract and authentication', () => {
     const req = http.expectOne('/api/v1/cities/city/places/place/reviews/review');
     expect(req.request.method).toBe('DELETE'); expect(req.request.headers.get('If-Match')).toBe('"5"'); req.flush(null, { status: 204, statusText: 'No Content' });
   });
+  it('normalizes reply and audit timestamps before local date formatting', () => {
+    let replyTime='';let auditTime='';
+    api.replies('c','p','r').subscribe(result=>replyTime=result.data[0].created_at);
+    http.expectOne(r=>r.url==='/api/v1/cities/c/places/p/reviews/r/replies').flush({data:[{created_at:'2026-01-01T23:30:00'}]});
+    api.audit().subscribe(result=>auditTime=result.data[0].created_at);
+    http.expectOne(r=>r.url==='/api/v1/admin/audit').flush({data:[{created_at:'2026-01-01T23:30:00'}]});
+    expect(replyTime).toBe('2026-01-01T23:30:00Z');expect(auditTime).toBe('2026-01-01T23:30:00Z');
+  });
   it('preserves reply versions and distinguishes partial from replacement updates', () => {
     api.saveReply('c','p','r','b','Keep this draft','"8"','PATCH').subscribe();
     const req=http.expectOne('/api/v1/cities/c/places/p/reviews/r/replies/b');

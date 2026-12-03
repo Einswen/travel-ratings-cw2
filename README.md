@@ -81,7 +81,7 @@ Browser checks require the production frontend, API and database to be running. 
 
 Browser request evidence covers **41/41 CW1 business method/path combinations**. See [the complete endpoint mapping](cw2/docs/02_API_Endpoints_Summary.md).
 
-The recorded run passed **26 unit/component tests** and **30 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
+The recorded run passed **27 unit/component tests** and **30 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
 
 ## Documentation
 

@@ -2,7 +2,7 @@
 
 ## Result and purpose
 
-Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on the separate CW2 MongoDB database. The latest recorded run passed **30 browser acceptance scenarios** and **26 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
+Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on the separate CW2 MongoDB database. The latest recorded run passed **30 browser acceptance scenarios** and **27 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
 
 The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.
 
@@ -66,28 +66,29 @@ The extended scenarios additionally create and update a city and nested place wi
 | U02 | sends a typed review with POST | core/core.spec.ts |
 | U03 | sends PUT with the version read by the editor | core/core.spec.ts |
 | U04 | protects DELETE with an If-Match header | core/core.spec.ts |
-| U05 | preserves reply versions and distinguishes partial from replacement updates | core/core.spec.ts |
-| U06 | protects likes with the version read immediately before the operation | core/core.spec.ts |
-| U07 | keeps a partial city update separate from a full replacement | core/core.spec.ts |
-| U08 | updates profile identity only after a successful response | core/core.spec.ts |
-| U09 | restores identity from the API rather than trusting a stored user profile | core/core.spec.ts |
-| U10 | clears identity and the stored token after a protected 401 | core/core.spec.ts |
-| U11 | does not restore expired credentials | core/core.spec.ts |
-| U12 | normalizes invalid query parameters instead of forwarding them | core/core.spec.ts |
-| U13 | preserves valid combined search and pagination | core/core.spec.ts |
-| U14 | prevents external and protocol-relative post-login redirects | core/core.spec.ts |
-| U15 | drops corrupted, duplicated and excessive saved comparison records | core/core.spec.ts |
-| U16 | enforces the three-place limit without silently replacing a selection | core/core.spec.ts |
-| U17 | turns request errors into visible recoverable remote states | core/core.spec.ts |
-| U18 | emits loading before the ready payload | core/core.spec.ts |
-| U19 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
-| U20 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
-| U21 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
-| U22 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
-| U23 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
-| U24 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
-| U25 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
-| U26 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
+| U05 | normalizes reply and audit timestamps before local date formatting | core/core.spec.ts |
+| U06 | preserves reply versions and distinguishes partial from replacement updates | core/core.spec.ts |
+| U07 | protects likes with the version read immediately before the operation | core/core.spec.ts |
+| U08 | keeps a partial city update separate from a full replacement | core/core.spec.ts |
+| U09 | updates profile identity only after a successful response | core/core.spec.ts |
+| U10 | restores identity from the API rather than trusting a stored user profile | core/core.spec.ts |
+| U11 | clears identity and the stored token after a protected 401 | core/core.spec.ts |
+| U12 | does not restore expired credentials | core/core.spec.ts |
+| U13 | normalizes invalid query parameters instead of forwarding them | core/core.spec.ts |
+| U14 | preserves valid combined search and pagination | core/core.spec.ts |
+| U15 | prevents external and protocol-relative post-login redirects | core/core.spec.ts |
+| U16 | drops corrupted, duplicated and excessive saved comparison records | core/core.spec.ts |
+| U17 | enforces the three-place limit without silently replacing a selection | core/core.spec.ts |
+| U18 | turns request errors into visible recoverable remote states | core/core.spec.ts |
+| U19 | emits loading before the ready payload | core/core.spec.ts |
+| U20 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
+| U21 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
+| U22 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
+| U23 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
+| U24 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
+| U25 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
+| U26 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
+| U27 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
 
 HTTP tests inspect method, body, query parameters and headers. Editor tests assert pending-state deduplication, original ETag use, whitespace validation, retained input after failure and conflict blocking. The UTC boundary test ensures a timezone-less UTC period from PyMongo is explicitly suffixed before browser date formatting.
 

@@ -113,13 +113,11 @@ export class ApiService {
     if (cityId) params = params.set('city_id', cityId);
     if (dateFrom) params = params.set('date_from', dateFrom);
     if (dateTo) params = params.set('date_to', dateTo);
-    return this.http
-      .get<{ data: Trend[] }>(`${this.base}/analytics/trends`, { params })
-      .pipe(
-        map((result) => ({
-          data: result.data.map((row) => ({ ...row, period: utcTimestamp(row.period) })),
-        })),
-      );
+    return this.http.get<{ data: Trend[] }>(`${this.base}/analytics/trends`, { params }).pipe(
+      map((result) => ({
+        data: result.data.map((row) => ({ ...row, period: utcTimestamp(row.period) })),
+      })),
+    );
   }
 
   cities(page = 1, name = '', country = '', sort = 'name', order = 'asc') {
@@ -158,9 +156,16 @@ export class ApiService {
     });
   }
   audit(page = 1) {
-    return this.http.get<Page<Audit>>(`${this.base}/admin/audit`, {
-      params: { page, page_size: 20 },
-    });
+    return this.http
+      .get<Page<Audit>>(`${this.base}/admin/audit`, {
+        params: { page, page_size: 20 },
+      })
+      .pipe(
+        map((result) => ({
+          ...result,
+          data: result.data.map((row) => ({ ...row, created_at: utcTimestamp(row.created_at) })),
+        })),
+      );
   }
   createCity(value: CityInput) {
     return this.http.post<City>(`${this.base}/cities`, value);
@@ -198,10 +203,17 @@ export class ApiService {
     return this.http.delete<void>(this.placePath(city, place), { headers: { 'If-Match': etag } });
   }
   replies(city: string, place: string, review: string, page = 1) {
-    return this.http.get<Page<Reply>>(
-      `${this.placePath(city, place)}/reviews/${encodeURIComponent(review)}/replies`,
-      { params: { page, page_size: 10 } },
-    );
+    return this.http
+      .get<Page<Reply>>(
+        `${this.placePath(city, place)}/reviews/${encodeURIComponent(review)}/replies`,
+        { params: { page, page_size: 10 } },
+      )
+      .pipe(
+        map((result) => ({
+          ...result,
+          data: result.data.map((row) => ({ ...row, created_at: utcTimestamp(row.created_at) })),
+        })),
+      );
   }
   replyPath(city: string, place: string, review: string, reply: string) {
     return `${this.placePath(city, place)}/reviews/${encodeURIComponent(review)}/replies/${encodeURIComponent(reply)}`;
