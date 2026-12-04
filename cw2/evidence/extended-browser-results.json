@@ -1,76 +1,76 @@
 {
-  "generatedAt": "2026-12-03T07:38:32.944Z",
+  "generatedAt": "2026-12-04T16:09:14.983Z",
   "browser": "159.0.8154.6",
   "checks": [
     {
       "name": "Cities support search, pagination and a city-scoped place collection",
       "status": "passed",
-      "milliseconds": 1439
+      "milliseconds": 1406
     },
     {
       "name": "Nearby search uses validated coordinates and displays measured distances",
       "status": "passed",
-      "milliseconds": 561
+      "milliseconds": 572
     },
     {
       "name": "Authenticated travellers can mark a review helpful and reverse the action",
       "status": "passed",
-      "milliseconds": 552
+      "milliseconds": 550
     },
     {
       "name": "Reply creation, partial update, full replacement and deletion persist",
       "status": "passed",
-      "milliseconds": 697
+      "milliseconds": 788
     },
     {
       "name": "Stale reply edits keep the draft and require an explicit version reload",
       "status": "passed",
-      "milliseconds": 377
+      "milliseconds": 316
     },
     {
       "name": "Review PATCH retains the rating and updates the visible contribution",
       "status": "passed",
-      "milliseconds": 284
+      "milliseconds": 269
     },
     {
       "name": "Profile changes refresh identity and account deactivation ends the session",
       "status": "passed",
-      "milliseconds": 247
+      "milliseconds": 222
     },
     {
       "name": "Administrators create cities and nested places using full forms",
       "status": "passed",
-      "milliseconds": 467
+      "milliseconds": 452
     },
     {
       "name": "City and place PATCH/PUT operations preserve their nested resources",
       "status": "passed",
-      "milliseconds": 745
+      "milliseconds": 731
     },
     {
       "name": "A concurrent city change rejects the stale save and retains the draft",
       "status": "passed",
-      "milliseconds": 196
+      "milliseconds": 194
     },
     {
       "name": "Administrator account lists and paginated audit logs show server data",
       "status": "passed",
-      "milliseconds": 595
+      "milliseconds": 566
     },
     {
       "name": "Administrative deletion removes the selected place and city",
       "status": "passed",
-      "milliseconds": 148
+      "milliseconds": 142
     },
     {
       "name": "New public, account and management routes fit phone and tablet widths",
       "status": "passed",
-      "milliseconds": 2625
+      "milliseconds": 2583
     },
     {
       "name": "Discovery loads local photographs and contains no coursework banners",
       "status": "passed",
-      "milliseconds": 596
+      "milliseconds": 628
     }
   ],
   "errors": [],
@@ -81,7 +81,7 @@
       "incomplete": [
         {
           "id": "color-contrast",
-          "nodes": 63
+          "nodes": 70
         }
       ]
     },
@@ -149,7 +149,7 @@
   "contrast": [
     {
       "page": "City places",
-      "checked": 80,
+      "checked": 87,
       "minimum": 4.59,
       "failures": []
     },

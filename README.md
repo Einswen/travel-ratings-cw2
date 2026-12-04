@@ -76,13 +76,14 @@ npm run test:ci
 npx playwright install chromium
 npm run verify:browser
 npm run verify:extended
+npm run verify:journeys
 ```
 
 Browser checks require the production frontend, API and database to be running. They create a temporary test account, exercise persistent review operations, remove their review and deactivate the account.
 
 Browser request evidence covers **41/41 CW1 business method/path combinations**. See [the complete endpoint mapping](cw2/docs/02_API_Endpoints_Summary.md).
 
-The recorded run passed **27 unit/component tests** and **31 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 12 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
+The recorded run passed **34 unit/component tests** and **41 browser scenarios**. It checked 390px, 768px and 1440px layouts. Automated accessibility checks reported no violations in 15 tested states; supplemental solid-colour text contrast measurements passed. The tested code ZIP also rebuilt in a separate empty directory. See [the testing summary](cw2/docs/04_Testing_Summary.md) for scope and limitations. CI rebuilds and runs the isolated unit/component tests.
 
 ## Documentation
 
@@ -95,3 +96,9 @@ The recorded run passed **27 unit/component tests** and **31 browser scenarios**
 The project uses Angular standalone components, reactive forms, typed HttpClient requests, signals and RxJS. Backend endpoint implementations are reused from CW1 without changes. No frontend API key is required. Video and the student's final self-assessment are maintained outside this public source repository.
 
 Travel photographs are self-hosted under the Unsplash License. Exact source URLs, hashes and terms are included in [the photo records](cw2/frontend/public/photos/LICENSE.md).
+
+## Complete travel journeys
+
+Saved custom city/place photograph URLs now render publicly, with local scenic fallback. City metadata paginates beyond 100 records and refreshes after successful writes. Shared global/city filters preserve URL context through details and sign-in, with return scroll/focus restoration. Rating insights show real overview totals, category counts, global stars and precise UTC period labels; all-category trends are separate series. Invalid ranges, deleted result pages, unavailable images and catalog failures have recovery paths.
+
+For disposable browser verification start `python cw2/scripts/serve_verification_api.py` from the root, start the preview with `PORT=4201 API_URL=http://127.0.0.1:5003 npm run preview`, and run each suite with `WEB_URL=http://127.0.0.1:4201`. Stop the verification API afterwards; it removes only its temporary clone and records source-database hash/count preservation. Normal browsing remains on port 4200/API 5002.

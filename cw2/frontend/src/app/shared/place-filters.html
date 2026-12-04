@@ -1,0 +1,90 @@
+<form
+  [formGroup]="form()"
+  class="filters"
+  aria-label="Filter places"
+  (submit)="$event.preventDefault()"
+>
+  <div class="search-field">
+    <label [for]="prefix() + 'q'">Search places</label>
+    <div class="search-input">
+      <input
+        [id]="prefix() + 'q'"
+        formControlName="q"
+        type="search"
+        placeholder="A city, a museum, a little escape…"
+        maxlength="200"
+        autocomplete="off"
+      />
+    </div>
+  </div>
+  @if (showCountry()) {
+    <div>
+      <label [for]="prefix() + 'country'">Country</label
+      ><select [id]="prefix() + 'country'" formControlName="country">
+        <option value="">All countries</option>
+        @for (country of countries(); track country) {
+          <option [value]="country">{{ country }}</option>
+        }
+      </select>
+    </div>
+  }
+  <div>
+    <label [for]="prefix() + 'category'">Category</label
+    ><select [id]="prefix() + 'category'" formControlName="category">
+      <option value="">All categories</option>
+      @for (category of categories(); track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </div>
+  <div>
+    <label [for]="prefix() + 'rating'">Minimum rating</label
+    ><select [id]="prefix() + 'rating'" formControlName="min_rating">
+      <option value="">Any rating</option>
+      <option value="4">4 stars and up</option>
+      <option value="3">3 stars and up</option>
+      <option value="2">2 stars and up</option>
+      <option value="1">1 star and up</option>
+      <option value="5">5 stars</option>
+    </select>
+  </div>
+  <div>
+    <label [for]="prefix() + 'max-rating'">Maximum rating</label
+    ><select [id]="prefix() + 'max-rating'" formControlName="max_rating">
+      <option value="">Any rating</option>
+      <option value="5">Up to 5 stars</option>
+      <option value="4">Up to 4 stars</option>
+      <option value="3">Up to 3 stars</option>
+      <option value="2">Up to 2 stars</option>
+      <option value="1">Up to 1 star</option>
+    </select>
+  </div>
+  <div>
+    <label [for]="prefix() + 'access'">Step-free access</label
+    ><select [id]="prefix() + 'access'" formControlName="accessible">
+      <option value="">Any access</option>
+      <option value="true">Available</option>
+      <option value="false">Limited</option>
+    </select>
+  </div>
+  <div>
+    <label [for]="prefix() + 'sort'">Sort by</label
+    ><select [id]="prefix() + 'sort'" formControlName="sort">
+      <option value="name">Place name</option>
+      <option value="rating">Average rating</option>
+      <option value="review_count">Review count</option>
+    </select>
+  </div>
+  <div>
+    <label [for]="prefix() + 'order'">Order</label
+    ><select [id]="prefix() + 'order'" formControlName="order">
+      <option value="asc">Ascending</option>
+      <option value="desc">Descending</option>
+    </select>
+  </div>
+  @if (form().hasError('ratingRange')) {
+    <p class="field-error filter-validation" role="alert">
+      Minimum rating must not exceed maximum rating.
+    </p>
+  }
+</form>

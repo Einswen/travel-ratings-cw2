@@ -1,3 +1,7 @@
+
+> travel-ratings-web@1.0.0 verify:extended
+> node tools/verify-complete-api.mjs
+
 PASS Cities support search, pagination and a city-scoped place collection
 PASS Nearby search uses validated coordinates and displays measured distances
 PASS Authenticated travellers can mark a review helpful and reverse the action

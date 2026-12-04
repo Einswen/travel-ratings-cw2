@@ -5,24 +5,24 @@
 ❯ Building...
 ✔ Building...
 Initial chunk files              | Names                         |  Raw size
-styles.css                       | styles                        |  46.98 kB |
+styles.css                       | styles                        |  49.16 kB |
+spec-app-core-core.js            | spec-app-core-core            |  39.45 kB |
 spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB |
-spec-app-core-core.js            | spec-app-core-core            |  17.22 kB |
-chunk-A7WGWF26.js                | -                             |  10.13 kB |
+chunk-NPLI7ANM.js                | -                             |  12.02 kB |
 chunk-RSTWSNOR.js                | -                             |   4.75 kB |
 init-testbed.js                  | init-testbed                  |   1.21 kB |
 vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes |
 
-                                 | Initial total                 | 101.39 kB
+                                 | Initial total                 | 127.69 kB
 
-Application bundle generation complete. [0.691 seconds] - 2026-12-03T07:43:17.771Z
+Application bundle generation complete. [0.691 seconds] - 2026-12-04T16:13:13.381Z
 
 
  RUN  v4.1.12 <project>/cw2/frontend
 
 
  Test Files  2 passed (2)
-      Tests  27 passed (27)
-   Start at  15:43:17
-   Duration  712ms (transform 74ms, setup 249ms, import 130ms, tests 83ms, environment 791ms)
+      Tests  34 passed (34)
+   Start at  00:13:13
+   Duration  705ms (transform 94ms, setup 209ms, import 161ms, tests 81ms, environment 813ms)
 

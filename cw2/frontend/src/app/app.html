@@ -8,9 +8,9 @@
     <a routerLink="/insights" routerLinkActive="active"><app-travel-icon name="journal" />Rating insights</a>
   </nav>
   @if(auth.user()?.role === 'admin') { <a class="manage-link" routerLink="/manage">Destination desk</a> }
-  <a class="account-link" [routerLink]="auth.user() ? '/account' : '/sign-in'"><app-travel-icon name="leaf" />{{ auth.user()?.display_name || 'Sign in' }}</a>
+  <a class="account-link" [routerLink]="auth.user() ? '/account' : '/sign-in'" [queryParams]="auth.user() ? {} : {returnUrl:currentUrl}"><app-travel-icon name="leaf" />{{ auth.user()?.display_name || 'Sign in' }}</a>
 </header>
-@if (auth.notice()) { <div class="notice page-width" role="status">{{ auth.notice() }} <a routerLink="/sign-in">Sign in</a></div> }
+@if (auth.notice()) { <div class="notice page-width" role="status">{{ auth.notice() }} <a routerLink="/sign-in" [queryParams]="{returnUrl:currentUrl}">Sign in</a></div> }
 <main id="main" class="page-width" tabindex="-1"><router-outlet /></main>
 <footer class="site-footer page-width"><div class="footer-brand"><app-travel-icon name="leaf" /><span>Travel Ratings<small>Little places. Lovely possibilities.</small></span></div><span>A little curiosity goes a long way.<br><small>Find your next lovely detour.</small></span></footer>
 <div class="sr-only" aria-live="polite">{{ selection.notice() }}</div>

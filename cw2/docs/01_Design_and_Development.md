@@ -136,3 +136,15 @@ Discovery retains the last successful page together with its query while a repla
 Filter navigation sets Angular's per-navigation scroll option to manual, preserving viewport position without changing normal route and history scrolling. Default-valued query parameters are omitted. Selects and category shortcuts update immediately; typed search is debounced for 300 ms. switchMap cancels obsolete requests, and identical canonical query states do not trigger duplicate loads. Keyed cards retain their DOM nodes when a place remains in the result set.
 
 A delayed-network browser regression verifies the same document, header and first card survive a pending request, the selector keeps focus, the viewport position stays stable, and a newer query wins over an obsolete delayed request.
+
+## Complete discovery and insight journeys
+
+A shared place-filter component drives both global discovery and the city-scoped collection. Every query remains in the URL, including its origin chain. Detail return links restore a bounded in-memory snapshot of scroll position and the selected focusable result link only after router navigation and list rendering complete. Sign-in links retain the full detail URL, so signing in returns to the selected destination with its city and filter context.
+
+Catalog metadata uses a revision stream. Each revision reads every city page, within CW1's page-size limit, together with the aggregate summary; active consumers share the result. Confirmed city/place/review writes invalidate that revision. Errors remain in the stream as recoverable states and an explicit retry starts another revision. This connects administrator changes to public country, category and city options and to real aggregate counts without assuming that 100 cities is a dataset limit.
+
+The image directive renders valid saved photograph URLs and falls back to a local category photograph after a failed load. CW1's inherited static-map image URLs remain scenery covers in this frontend; map access continues through the coordinate link. This preserves the user's photographic visual direction and gives newly saved custom photographs an observable effect on public cards and place details.
+
+The insights overview exposes city/place/review totals, category counts and global star distribution directly from analytics/summary. Each category has an independent trend series when All categories is selected. Period labels distinguish exact days, week start dates, months and quarters, all in UTC. Chart x coordinates use elapsed time rather than evenly spacing unequal time gaps. A semantic table exposes the same category, precise period and values.
+
+Form-level rating/date range checks prevent invalid paired ranges reaching the API. If a saved result page has disappeared after deletion, the service reloads the last available page; a wholly empty result canonicalises to page one. Review and reply drafts block conflicting actions before another workflow destroys their component. All database writes in the verification run use a disposable clone; hashes and counts establish that the live dataset remained unchanged.

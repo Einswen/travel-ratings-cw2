@@ -6,7 +6,16 @@ import { RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable, finalize, forkJoin } from 'rxjs';
 import { ApiService } from '../core/api.service';
-import { Audit, City, CityInput, Page, Place, PlaceInput, User } from '../core/models';
+import {
+  Audit,
+  City,
+  CityInput,
+  DEFAULT_FILTERS,
+  Page,
+  Place,
+  PlaceInput,
+  User,
+} from '../core/models';
 import { errorMessage } from '../core/remote';
 
 @Component({
@@ -79,7 +88,10 @@ export class ManagePage {
       .cities(page)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
-        next: (r) => this.cities.set(r),
+        next: (r) => {
+          if (page > Math.max(1, r.pages)) this.loadCities(Math.max(1, r.pages));
+          else this.cities.set(r);
+        },
         error: (e) => this.error.set(errorMessage(e)),
       });
   }
@@ -94,10 +106,13 @@ export class ManagePage {
     if (!city) return;
     this.placePage.set(page);
     this.api
-      .cityPlaces(city._id, page)
+      .cityPlaces(city._id, { ...DEFAULT_FILTERS, page })
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({
-        next: (r) => this.places.set(r),
+        next: (r) => {
+          if (page > Math.max(1, r.pages)) this.loadPlaces(Math.max(1, r.pages));
+          else this.places.set(r);
+        },
         error: (e) => this.error.set(errorMessage(e)),
       });
   }
@@ -247,6 +262,10 @@ export class ManagePage {
       )
       .subscribe({
         next: () => {
+          if (kind === 'city' && target?.id === this.selectedCity()?._id)
+            this.selectedCity.update((city) =>
+              city ? { ...city, name: f.name.trim(), country: f.country.trim() } : city,
+            );
           this.form.markAsPristine();
           this.cancelEditor(true);
           this.notice.set(kind === 'city' ? 'City saved.' : 'Place saved.');

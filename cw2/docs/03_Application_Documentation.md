@@ -107,8 +107,22 @@ Accounts and Activity show paginated server collections. The desk also displays 
 
 ## Photograph sources
 
-Six photographs are self-hosted under public/photos. SOURCES.json preserves exact Unsplash download URLs, hashes and licence references; LICENSE.md records usage terms. The application makes no runtime request to an image provider. Nunito is self-hosted under its SIL Open Font License.
+Six photographs are self-hosted under public/photos. SOURCES.json preserves exact Unsplash download URLs, hashes and licence references; LICENSE.md records usage terms. The bundled scenic covers need no runtime image-provider request. A saved custom image URL loads from its configured origin and falls back to a local photograph if it fails. Nunito is self-hosted under its SIL Open Font License.
 
 ## Live filtering
 
 Place filtering updates the results in place. Country, category, rating, access and ordering choices apply immediately; search typing waits 300 ms. While new results load, the current cards remain visible with an Updating places indicator. Filtering and pagination keep the viewport position. The URL retains the meaningful query so results remain shareable and recoverable on refresh. Requests superseded by a later filter are cancelled. A failed update retains the previous results and offers Try again.
+
+## Updated photos, metadata and connected navigation
+
+Saving a custom city/place Photo URL updates the public image. The same place photograph appears in global discovery, city results and place details. Unavailable images fall back to a local travel photograph. The inherited CW1 static-map URLs use scenic covers, with coordinates available through the map link.
+
+Country, city and category options refresh after confirmed changes. Every city metadata page is fetched, including cities after the first 100. Filter-option failures have a retry button. City places now support name, category, minimum/maximum rating, access and ordering. Invalid rating pairs display validation without sending the invalid request. Result pages emptied by deletion recover automatically.
+
+City browse filters, city-place filters and insights filters are encoded in URLs. The detail Back link returns to its specific origin; when opened from a result link, it also restores scroll position and focus. Signing in from a destination or reply returns to the same destination and its origin context. If a destination has been deleted, its error panel includes a return link.
+
+The bigger picture shows all-city totals, category counts and overall visitor ratings from the API. Refresh overview reloads the summary. Daily trend rows show full UTC dates; weeks show their starting date; quarters show Q1–Q4 with year. All categories draws separate category charts. Ranking counts accept whole-number ranges supported by CW1. Invalid dates remain editable with a visible validation message.
+
+## Disposable verification
+
+Run `python cw2/scripts/serve_verification_api.py` from the repository root, then preview with `PORT=4201 API_URL=http://127.0.0.1:5003 npm run preview` from frontend. Run each browser suite with `WEB_URL=http://127.0.0.1:4201`: verify:browser, verify:extended and verify:journeys. Stop the verification API normally afterwards; its runner removes only the clone and records original-database preservation in evidence/verification-isolation.json. Normal browsing still uses port 4200 and API 5002.

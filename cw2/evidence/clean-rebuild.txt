@@ -14,34 +14,36 @@ npm run build
 ❯ Building...
 ✔ Building...
 Initial chunk files | Names         |  Raw size | Estimated transfer size
-chunk-5D62ZNL4.js   | -             | 281.27 kB |                76.94 kB
-styles-R7OEZCT3.css | styles        |  37.63 kB |                 7.75 kB
-main-M5MOGZ5N.js    | main          |   4.63 kB |                 1.59 kB
-chunk-FGWDAY4T.js   | -             |   2.12 kB |               879 bytes
-chunk-GKQO3C6Y.js   | -             |   1.36 kB |               620 bytes
-chunk-J76TCHNM.js   | -             | 508 bytes |               508 bytes
+chunk-54U4X2ZW.js   | -             | 281.35 kB |                76.97 kB
+styles-3UXQ2SVU.css | styles        |  38.85 kB |                 7.97 kB
+main-HW3TP3QK.js    | main          |   4.87 kB |                 1.69 kB
+chunk-YJEGEDVV.js   | -             |   2.11 kB |               876 bytes
+chunk-N7GCMFYW.js   | -             |   1.36 kB |               619 bytes
+chunk-7LHTCAIN.js   | -             | 508 bytes |               508 bytes
 
-                    | Initial total | 327.52 kB |                88.29 kB
+                    | Initial total | 329.05 kB |                88.63 kB
 
 Lazy chunk files    | Names         |  Raw size | Estimated transfer size
-chunk-XSAXDSYL.js   | -             |  41.71 kB |                 8.63 kB
-chunk-D7CDQH2X.js   | detail        |  26.53 kB |                 6.84 kB
-chunk-AOV25NMW.js   | manage        |  19.21 kB |                 5.03 kB
-chunk-26SR5TZF.js   | explore       |  14.40 kB |                 4.70 kB
-chunk-72CTLP7S.js   | cities        |  10.96 kB |                 3.40 kB
-chunk-3LOQMECJ.js   | insights      |   8.77 kB |                 3.08 kB
-chunk-2GSU6YTY.js   | compare       |   5.49 kB |                 1.86 kB
-chunk-ZT2WS7NX.js   | -             |   5.00 kB |                 1.31 kB
-chunk-WWHXZHGY.js   | auth-page     |   4.90 kB |                 1.90 kB
-chunk-C764B25C.js   | account       |   4.79 kB |                 1.66 kB
-chunk-ZBMXR4XN.js   | -             |   2.03 kB |               880 bytes
-chunk-M3K3KXB6.js   | -             | 698 bytes |               698 bytes
-chunk-53VSJAIW.js   | not-found     | 581 bytes |               581 bytes
-chunk-JZOK535U.js   | -             | 435 bytes |               435 bytes
+chunk-W5RLS4TJ.js   | -             |  41.71 kB |                 8.63 kB
+chunk-LB556JTK.js   | detail        |  27.95 kB |                 7.29 kB
+chunk-C4VQM5LO.js   | manage        |  19.50 kB |                 5.12 kB
+chunk-SLV7XSZI.js   | cities        |  15.46 kB |                 4.62 kB
+chunk-MEDXHCSV.js   | insights      |  14.49 kB |                 4.88 kB
+chunk-IIBJTB46.js   | explore       |  11.86 kB |                 4.07 kB
+chunk-HWJHXDUT.js   | -             |   6.19 kB |                 1.64 kB
+chunk-G2NVGVVF.js   | compare       |   5.49 kB |                 1.87 kB
+chunk-V6WGAKCU.js   | -             |   5.08 kB |                 1.63 kB
+chunk-K6Z4UOCN.js   | auth-page     |   4.90 kB |                 1.91 kB
+chunk-LWTRIWPH.js   | account       |   4.79 kB |                 1.66 kB
+chunk-S3YBXVX2.js   | -             |   2.42 kB |               895 bytes
+chunk-DT72G2HP.js   | -             |   2.03 kB |               881 bytes
+chunk-P54EQIHK.js   | -             |   1.03 kB |               503 bytes
+chunk-YC2W62TD.js   | -             | 698 bytes |               698 bytes
+...and 2 more lazy chunks files. Use "--verbose" to show all the files.
 
-Application bundle generation complete. [2.527 seconds] - 2026-12-03T08:09:50.889Z
+Application bundle generation complete. [2.004 seconds] - 2026-12-04T16:15:24.882Z
 
-Output location: <project>/cw2/runtime/archive-rebuild-vufiqk4k/Travel_Ratings_Frontend/dist/travel-ratings-web
+Output location: <project>/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend/dist/travel-ratings-web
 
 
 npm run test:ci
@@ -52,24 +54,24 @@ npm run test:ci
 ❯ Building...
 ✔ Building...
 Initial chunk files              | Names                         |  Raw size
-styles.css                       | styles                        |  47.64 kB |
+styles.css                       | styles                        |  49.16 kB |
+spec-app-core-core.js            | spec-app-core-core            |  39.45 kB |
 spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB |
-spec-app-core-core.js            | spec-app-core-core            |  17.22 kB |
-chunk-A7WGWF26.js                | -                             |  10.13 kB |
+chunk-NPLI7ANM.js                | -                             |  12.02 kB |
 chunk-RSTWSNOR.js                | -                             |   4.75 kB |
 init-testbed.js                  | init-testbed                  |   1.21 kB |
 vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes |
 
-                                 | Initial total                 | 102.05 kB
+                                 | Initial total                 | 127.69 kB
 
-Application bundle generation complete. [1.164 seconds] - 2026-12-03T08:09:52.975Z
+Application bundle generation complete. [0.619 seconds] - 2026-12-04T16:15:26.047Z
 
 
- RUN  v4.1.12 <project>/cw2/runtime/archive-rebuild-vufiqk4k/Travel_Ratings_Frontend
+ RUN  v4.1.12 <project>/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend
 
 
  Test Files  2 passed (2)
-      Tests  27 passed (27)
-   Start at  16:09:54
-   Duration  762ms (transform 87ms, setup 298ms, import 132ms, tests 94ms, environment 803ms)
+      Tests  34 passed (34)
+   Start at  00:15:26
+   Duration  487ms (transform 67ms, setup 209ms, import 124ms, tests 81ms, environment 433ms)
 

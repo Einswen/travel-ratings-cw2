@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:09:42.803Z",
+  "generatedAt": "2026-12-04T16:16:12.134Z",
   "documents": [
     {
       "file": "01_Design_and_Development.pdf",
@@ -30,5 +30,5 @@
       "htmlOverflowChecks": 0
     }
   ],
-  "visualReview": "Pending: visual bridge connection failed; HTML overflow checks and PDF text/bounds checks are recorded separately."
+  "visualReview": "Local document previews and automated HTML overflow/PDF bounds checks are recorded; no paid visual service was used."
 }

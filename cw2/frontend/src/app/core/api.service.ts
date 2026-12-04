@@ -1,6 +1,19 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { forkJoin, map, shareReplay } from 'rxjs';
+import {
+  BehaviorSubject,
+  EMPTY,
+  expand,
+  filter,
+  forkJoin,
+  map,
+  reduce,
+  shareReplay,
+  switchMap,
+  tap,
+  of,
+} from 'rxjs';
+import { remote } from './remote';
 import {
   Audit,
   CityInput,
@@ -25,16 +38,58 @@ import {
 export class ApiService {
   private readonly http = inject(HttpClient);
   private readonly base = '/api/v1';
-  readonly catalog$ = forkJoin({
-    cities: this.http.get<Page<City>>(`${this.base}/cities`, { params: { page_size: 100 } }),
-    summary: this.http.get<Summary>(`${this.base}/analytics/summary`),
-  }).pipe(shareReplay({ bufferSize: 1, refCount: false }));
+  private readonly catalogRevision$ = new BehaviorSubject(0);
+  readonly catalogState$ = this.catalogRevision$.pipe(
+    switchMap(() =>
+      remote(
+        forkJoin({
+          cities: this.allCities(),
+          summary: this.http.get<Summary>(`${this.base}/analytics/summary`),
+        }),
+      ),
+    ),
+    shareReplay({ bufferSize: 1, refCount: true }),
+  );
+  readonly catalog$ = this.catalogState$.pipe(
+    filter((state) => state.status === 'ready'),
+    map((state) => state.data),
+  );
+  refreshCatalog() {
+    this.catalogRevision$.next(this.catalogRevision$.value + 1);
+  }
+  private allCities() {
+    const page = (number: number) =>
+      this.http.get<Page<City>>(`${this.base}/cities`, {
+        params: { page: number, page_size: 100 },
+      });
+    return page(1).pipe(
+      expand((result) => (result.page < result.pages ? page(result.page + 1) : EMPTY)),
+      reduce((all, result) => [...all, ...result.data], [] as City[]),
+      map((data) => ({ data, total: data.length, page: 1, pages: 1, page_size: data.length })),
+    );
+  }
+  private placeParams(filters: Filters) {
+    let params = new HttpParams().set('page_size', 12);
+    for (const [key, value] of Object.entries(filters))
+      if (value !== '' && key !== 'country') params = params.set(key, value);
+    return params;
+  }
 
   places(filters: Filters) {
     let params = new HttpParams().set('page_size', 12);
     for (const [key, value] of Object.entries(filters))
       if (value !== '') params = params.set(key, value);
-    return this.http.get<Page<Place>>(`${this.base}/places`, { params });
+    const request = (page: number) =>
+      this.http.get<Page<Place>>(`${this.base}/places`, { params: params.set('page', page) });
+    return request(filters.page).pipe(
+      switchMap((result) =>
+        result.pages === 0 && filters.page > 1
+          ? of({ ...result, page: 1 })
+          : result.pages > 0 && filters.page > result.pages
+            ? request(result.pages)
+            : of(result),
+      ),
+    );
   }
   placePath(cityId: string, placeId: string) {
     return `${this.base}/cities/${encodeURIComponent(cityId)}/places/${encodeURIComponent(placeId)}`;
@@ -79,7 +134,9 @@ export class ApiService {
     );
   }
   addReview(cityId: string, placeId: string, input: ReviewInput) {
-    return this.http.post<Review>(`${this.placePath(cityId, placeId)}/reviews`, input);
+    return this.http
+      .post<Review>(`${this.placePath(cityId, placeId)}/reviews`, input)
+      .pipe(tap(() => this.refreshCatalog()));
   }
   updateReview(
     cityId: string,
@@ -89,17 +146,20 @@ export class ApiService {
     etag: string,
     method: 'PUT' | 'PATCH' = 'PUT',
   ) {
-    return this.http.request<Review>(
-      method,
-      `${this.placePath(cityId, placeId)}/reviews/${encodeURIComponent(reviewId)}`,
-      { body: input, headers: new HttpHeaders({ 'If-Match': etag }) },
-    );
+    return this.http
+      .request<Review>(
+        method,
+        `${this.placePath(cityId, placeId)}/reviews/${encodeURIComponent(reviewId)}`,
+        { body: input, headers: new HttpHeaders({ 'If-Match': etag }) },
+      )
+      .pipe(tap(() => this.refreshCatalog()));
   }
   deleteReview(cityId: string, placeId: string, reviewId: string, etag: string) {
-    return this.http.delete<void>(
-      `${this.placePath(cityId, placeId)}/reviews/${encodeURIComponent(reviewId)}`,
-      { headers: new HttpHeaders({ 'If-Match': etag }) },
-    );
+    return this.http
+      .delete<void>(`${this.placePath(cityId, placeId)}/reviews/${encodeURIComponent(reviewId)}`, {
+        headers: new HttpHeaders({ 'If-Match': etag }),
+      })
+      .pipe(tap(() => this.refreshCatalog()));
   }
   rankings(minReviews: number, category: string, cityId = '', limit = 10) {
     let params = new HttpParams().set('min_reviews', minReviews).set('limit', limit);
@@ -137,10 +197,20 @@ export class ApiService {
       observe: 'response',
     });
   }
-  cityPlaces(id: string, page = 1, q = '') {
-    return this.http.get<Page<Place>>(`${this.base}/cities/${encodeURIComponent(id)}/places`, {
-      params: { page, page_size: 12, ...(q ? { q } : {}) },
-    });
+  cityPlaces(id: string, filters: Filters) {
+    const request = (page: number) =>
+      this.http.get<Page<Place>>(`${this.base}/cities/${encodeURIComponent(id)}/places`, {
+        params: this.placeParams(filters).set('page', page),
+      });
+    return request(filters.page).pipe(
+      switchMap((result) =>
+        result.pages === 0 && filters.page > 1
+          ? of({ ...result, page: 1 })
+          : result.pages > 0 && filters.page > result.pages
+            ? request(result.pages)
+            : of(result),
+      ),
+    );
   }
   nearby(longitude: number, latitude: number, radius_km: number) {
     return this.http.get<{ data: City[] }>(`${this.base}/cities/nearby`, {
@@ -168,24 +238,32 @@ export class ApiService {
       );
   }
   createCity(value: CityInput) {
-    return this.http.post<City>(`${this.base}/cities`, value);
+    return this.http
+      .post<City>(`${this.base}/cities`, value)
+      .pipe(tap(() => this.refreshCatalog()));
   }
   saveCity(id: string, value: Partial<CityInput>, etag: string, method: 'PUT' | 'PATCH') {
-    return this.http.request<City>(method, `${this.base}/cities/${encodeURIComponent(id)}`, {
-      body: value,
-      headers: { 'If-Match': etag },
-    });
+    return this.http
+      .request<City>(method, `${this.base}/cities/${encodeURIComponent(id)}`, {
+        body: value,
+        headers: { 'If-Match': etag },
+      })
+      .pipe(tap(() => this.refreshCatalog()));
   }
   deleteCity(id: string, etag: string) {
-    return this.http.delete<void>(`${this.base}/cities/${encodeURIComponent(id)}`, {
-      headers: { 'If-Match': etag },
-    });
+    return this.http
+      .delete<void>(`${this.base}/cities/${encodeURIComponent(id)}`, {
+        headers: { 'If-Match': etag },
+      })
+      .pipe(tap(() => this.refreshCatalog()));
   }
   placeVersion(city: string, place: string) {
     return this.http.get<Place>(this.placePath(city, place), { observe: 'response' });
   }
   createPlace(city: string, value: PlaceInput) {
-    return this.http.post<Place>(`${this.base}/cities/${encodeURIComponent(city)}/places`, value);
+    return this.http
+      .post<Place>(`${this.base}/cities/${encodeURIComponent(city)}/places`, value)
+      .pipe(tap(() => this.refreshCatalog()));
   }
   savePlace(
     city: string,
@@ -194,13 +272,17 @@ export class ApiService {
     etag: string,
     method: 'PUT' | 'PATCH',
   ) {
-    return this.http.request<Place>(method, this.placePath(city, place), {
-      body: value,
-      headers: { 'If-Match': etag },
-    });
+    return this.http
+      .request<Place>(method, this.placePath(city, place), {
+        body: value,
+        headers: { 'If-Match': etag },
+      })
+      .pipe(tap(() => this.refreshCatalog()));
   }
   deletePlace(city: string, place: string, etag: string) {
-    return this.http.delete<void>(this.placePath(city, place), { headers: { 'If-Match': etag } });
+    return this.http
+      .delete<void>(this.placePath(city, place), { headers: { 'If-Match': etag } })
+      .pipe(tap(() => this.refreshCatalog()));
   }
   replies(city: string, place: string, review: string, page = 1) {
     return this.http

@@ -10,7 +10,8 @@
     "preview": "node tools/serve.mjs",
     "test:ci": "ng test --watch=false",
     "verify:browser": "node tools/verify-browser.mjs",
-    "verify:extended": "node tools/verify-complete-api.mjs"
+    "verify:extended": "node tools/verify-complete-api.mjs",
+    "verify:journeys": "node tools/verify-journeys.mjs"
   },
   "private": true,
   "packageManager": "npm@11.12.1",

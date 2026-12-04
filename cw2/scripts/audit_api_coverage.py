@@ -5,10 +5,10 @@ root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(root))
 from travel_api import create_app
 cw2=root/'cw2'
 observed=set()
-for filename in ['browser-results.json','extended-browser-results.json']:
+for filename in ['browser-results.json','extended-browser-results.json','journey-browser-results.json']:
  report=json.loads((cw2/'evidence'/filename).read_text())
  assert all(x['status']=='passed' for x in report['checks'])
- if filename.startswith('extended'):assert report['passed']
+ if not filename.startswith('browser-results'):assert report['passed']
  observed.update(report.get('endpointCalls',[]))
 normal=lambda path:re.sub(r'<[^>]+>','{id}',path)
 rows=[]

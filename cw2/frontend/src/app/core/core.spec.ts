@@ -5,6 +5,9 @@ import { convertToParamMap } from '@angular/router';
 import { ApiService } from './api.service';
 import { AuthService, authInterceptor, safeReturnUrl } from './auth.service';
 import { DEFAULT_FILTERS, utcTimestamp } from './models';
+import { trendPeriod } from './trend-period';
+import { travelPhoto } from '../shared/travel-photo';
+import { ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from './filters';
 import { readSelections, SelectionService } from './selection.service';
 import { errorMessage, remote } from './remote';
@@ -72,6 +75,33 @@ describe('API contract and authentication', () => {
     const auth=TestBed.inject(AuthService);auth.updateProfile('New name').subscribe(); expect(auth.user()).toBeNull();
     const req=http.expectOne('/api/v1/users/me');expect(req.request.method).toBe('PATCH');req.flush({_id:'u',username:'alice',display_name:'New name',role:'user'});expect(auth.user()?.display_name).toBe('New name');
   });
+  it('loads every catalog page, shares the result, and invalidates it after successful writes', () => {
+    const snapshots: number[]=[]; const subscription=api.catalog$.subscribe(value=>snapshots.push(value.cities.total));
+    const cities=(page:number)=>http.expectOne(r=>r.url==='/api/v1/cities'&&r.params.get('page')===String(page));
+    cities(1).flush({data:[{_id:'first',name:'A',country:'A'}],page:1,pages:2});
+    cities(2).flush({data:[{_id:'last',name:'Z',country:'Z'}],page:2,pages:2});
+    http.expectOne('/api/v1/analytics/summary').flush({cities:2,categories:[],star_distribution:[]});
+    expect(snapshots).toEqual([2]); const other=api.catalog$.subscribe();http.expectNone(r=>r.url==='/api/v1/cities');
+    api.createCity({name:'New',country:'New'}).subscribe();http.expectOne('/api/v1/cities').flush({_id:'new'});
+    cities(1).flush({data:[{_id:'new'}],page:1,pages:1});http.expectOne('/api/v1/analytics/summary').flush({cities:1,categories:[],star_distribution:[]});expect(snapshots).toEqual([2,1]);subscription.unsubscribe();other.unsubscribe();
+  });
+  it('recovers a catalog failure on explicit retry without requiring a page reload', () => {
+    const states:string[]=[];const subscription=api.catalogState$.subscribe(state=>states.push(state.status));
+    http.expectOne(r=>r.url==='/api/v1/cities').flush({}, {status:503,statusText:'Unavailable'});
+    http.match('/api/v1/analytics/summary'); api.refreshCatalog();
+    http.expectOne(r=>r.url==='/api/v1/cities').flush({data:[],page:1,pages:0});
+    http.expectOne('/api/v1/analytics/summary').flush({cities:0,categories:[],star_distribution:[]});
+    expect(states).toEqual(['loading','error','loading','ready']);subscription.unsubscribe();
+  });
+  it('forwards city-scoped filters and recovers an out-of-range results page', () => {
+    let page=0;api.cityPlaces('c',{...DEFAULT_FILTERS,category:'Museum',min_rating:'3',max_rating:'4',accessible:'true',sort:'rating',order:'desc',page:9}).subscribe(result=>page=result.page);
+    const first=http.expectOne(r=>r.url==='/api/v1/cities/c/places'&&r.params.get('page')==='9');expect(first.request.params.get('category')).toBe('Museum');expect(first.request.params.get('max_rating')).toBe('4');expect(first.request.params.has('country')).toBe(false);first.flush({data:[],total:13,page:9,pages:2});
+    http.expectOne(r=>r.params.get('page')==='2').flush({data:[],total:13,page:2,pages:2});expect(page).toBe(2);
+  });
+  it('canonicalizes an empty stale results page without issuing an unnecessary second read', () => {
+    let page=0;api.places({...DEFAULT_FILTERS,page:9}).subscribe(result=>page=result.page);
+    http.expectOne(r=>r.url==='/api/v1/places').flush({data:[],page:9,pages:0,total:0});expect(page).toBe(1);http.expectNone(r=>r.url==='/api/v1/places');
+  });
   it('restores identity from the API rather than trusting a stored user profile', () => {
     sessionStorage.setItem('travel-session', JSON.stringify({ token: 'restored-token', expiresAt: Date.now() + 60000, user: { role: 'admin' } }));
     const auth = TestBed.inject(AuthService);
@@ -135,6 +165,21 @@ describe('deep-link, comparison and error boundaries', () => {
   it('distinguishes a capacity error from a stale edit', () => {
     const error = new HttpErrorResponse({ status: 409, error: { error: { message: 'Place capacity of 200 reviews reached.' } } });
     expect(errorMessage(error)).toBe('Place capacity of 200 reviews reached.');
+  });
+  it('distinguishes daily, weekly, monthly and quarterly periods in UTC', () => {
+    expect(trendPeriod('2026-01-03T00:00:00Z','day')).toBe('03 Jan 2026');
+    expect(trendPeriod('2026-01-05T00:00:00Z','week')).toBe('Week of 05 Jan 2026');
+    expect(trendPeriod('2026-01-01T00:00:00Z','month')).toBe('Jan 2026');
+    expect(trendPeriod('2026-04-01T00:00:00Z','quarter')).toBe('Q2 2026');
+  });
+  it('keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs', () => {
+    expect(travelPhoto('https://example.com/photo.jpg','/photos/park.jpg')).toBe('https://example.com/photo.jpg');
+    expect(travelPhoto('https://staticmap.openstreetmap.de/staticmap.php?zoom=11','/photos/park.jpg')).toBe('/photos/park.jpg');
+    expect(travelPhoto('javascript:alert(1)','/photos/park.jpg')).toBe('/photos/park.jpg');
+  });
+  it('rejects inverted rating ranges without rejecting an open-ended range', () => {
+    expect(ratingRangeError({min_rating:'5',max_rating:'2'})).toContain('Minimum');
+    expect(ratingRangeError({min_rating:'5',max_rating:''})).toBe('');
   });
   it('preserves UTC period boundaries when the API omits a timezone suffix', () => {
     expect(utcTimestamp('2026-01-01T00:00:00')).toBe('2026-01-01T00:00:00Z');

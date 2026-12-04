@@ -8,13 +8,13 @@ Path abbreviations below: `C` is a city ObjectId, `P` a place ObjectId, `R` a re
 
 ## Complete CW1 interface coverage
 
-The Flask route registry declares **41 business method/path combinations**, excluding automatic HEAD and OPTIONS. Every one has a domain-specific frontend control or application request. The combined baseline and extended browser evidence observed **41/41** from the Angular pages. `evidence/api-coverage.json` records each result; `scripts/audit_api_coverage.py` compares the request log against the actual CW1 route map.
+The Flask route registry declares **41 business method/path combinations**, excluding automatic HEAD and OPTIONS. Every one has a domain-specific frontend control or application request. The combined baseline, extended and journey browser evidence observed **41/41** from the Angular pages. `evidence/api-coverage.json` records each result; `scripts/audit_api_coverage.py` compares the request log against the actual CW1 route map.
 
 | Method and path | Frontend use | Parameters / body | Authentication and headers | Browser request |
 |---|---|---|---|---|
 | GET /admin/audit | Administrator activity history | page, page_size | Administrator | Observed |
 | GET /analytics/rankings | Threshold-based rankings | min_reviews, category, city_id, limit | Public | Observed |
-| GET /analytics/summary | Category catalog | None | Public | Observed |
+| GET /analytics/summary | Live overview totals, category counts, global stars and category catalog | None | Public | Observed |
 | GET /analytics/trends | Daily, weekly, monthly or quarterly chart/table | category, city_id, interval, date_from, date_to | Public | Observed |
 | POST /auth/login | Sign-in and session | username, password | Public | Observed |
 | POST /auth/logout | Server-side token revocation | Empty JSON object | Authenticated | Observed |
@@ -25,8 +25,8 @@ The Flask route registry declares **41 business method/path combinations**, excl
 | GET /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
 | PATCH /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
 | PUT /cities/<city_id> | City context; versioned city editing and deletion | name, country, description, location, image_url | GET public; mutation administrator; If-Match | Observed |
-| GET /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q; POST place fields | GET public; POST administrator | Observed |
-| POST /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q; POST place fields | GET public; POST administrator | Observed |
+| GET /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q, category, min_rating, max_rating, accessible, sort, order; POST place fields | GET public; POST administrator | Observed |
+| POST /cities/<city_id>/places | City-specific collection and add-place form | page, page_size, q, category, min_rating, max_rating, accessible, sort, order; POST place fields | GET public; POST administrator | Observed |
 | DELETE /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
 | GET /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
 | PATCH /cities/<city_id>/places/<place_id> | Place detail/comparison; versioned place editing and deletion | name, category, address, description, location, image_url, accessible, price_level | GET public; mutation administrator; If-Match | Observed |
@@ -78,8 +78,12 @@ Individual review GET responses expose a strong ETag. PUT and DELETE use the ori
 | Unsplash photography | Unsplash License | Six local travel photographs; exact source URLs and hashes in public/photos/SOURCES.json, terms in LICENSE.md |
 | Original local icons | Project SVG sprite | Navigation and task icons; no third-party game assets |
 
-No Auth0, weather, embedded map-image, lorem ipsum or AG Grid service is used. The interface does not require a frontend API key. Seed data includes map-image URLs inherited from CW1, but this frontend does not fetch or display those images.
+No Auth0, weather, embedded map-image, lorem ipsum or AG Grid service is used. The interface does not require a frontend API key. Seed data includes map-image URLs inherited from CW1. Scenic photographs remain the cover for those legacy URLs; custom saved city/place photo URLs are rendered with an error fallback. No upload endpoint was added.
 
 ## Error presentation
 
 400 shows the API validation explanation; 401 requests sign-in; 403 explains the ownership/permission failure; 404 offers a return to discovery; a version conflict preserves edit intent; network and 5xx errors provide an explicit retry action. A failed write never updates the displayed aggregate as though it succeeded.
+
+## Metadata and result recovery
+
+City metadata is fetched with page_size=100 across every page; this is a request-size bound, not a city-count bound. Successful city/place/review mutations invalidate the shared catalog and analytical summary. A failed catalog load exposes a retry action. City-scoped search uses the same supported filter and order parameters as global discovery. The frontend rejects inverted rating/date ranges locally and recovers an out-of-range collection page after concurrent deletion. No CW1 endpoint implementation changed in this revision.

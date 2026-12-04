@@ -1,27 +1,232 @@
-<a class="back-link" [routerLink]="backLink">← Back to {{ returnUrl === '/compare' ? 'comparison' : returnUrl === '/insights' ? 'insights' : 'places' }}</a>
+<a class="back-link" [href]="returnUrl" [appReturnTo]="returnUrl">← Back to {{ backLabel }}</a>
 @let result = state();
-@if (result.status === 'loading') { <app-loading /> }
-@if (result.status === 'error') { <section class="empty" role="alert"><h1>This place could not be loaded</h1><p>{{ result.message }}</p><button (click)="refresh()">Try again</button></section> }
+@if (result.status === 'loading') {
+  <app-loading />
+}
+@if (result.status === 'error') {
+  <section class="empty" role="alert">
+    <h1>This place could not be loaded</h1>
+    <p>{{ result.message }}</p>
+    <div class="actions">
+      <button (click)="refresh()">Try again</button
+      ><a class="button secondary" [href]="returnUrl" [appReturnTo]="returnUrl"
+        >Return to {{ backLabel }}</a
+      >
+    </div>
+  </section>
+}
 @if (result.status === 'ready') {
   @let place = result.data.place;
-  <section class="detail-heading"><div><p class="section-label">{{ place.city_name }}, {{ place.country }} · {{ place.category }}</p><h1>{{ place.name }}</h1><app-rating [value]="place.average_rating" [count]="place.review_count" /></div><button class="secondary" (click)="selection.toggle(place)" [attr.aria-pressed]="selection.has(place._id)">{{ selection.has(place._id) ? '✓ In comparison' : '+ Compare place' }}</button></section>
-  <div class="detail-layout"><div>
-    <section class="about-place"><h2>Good to know</h2><p>{{ place.description }}</p><dl class="facts-grid"><div><dt>Address</dt><dd>{{ place.address }}</dd></div><div><dt>Access</dt><dd>{{ place.accessible === undefined ? 'Not listed' : place.accessible ? 'Step-free access available' : 'Limited step-free access' }}</dd></div><div><dt>Price</dt><dd>{{ place.price_level === 0 ? 'Free' : place.price_level === undefined ? 'Not listed' : 'Level ' + place.price_level + ' of 4' }}</dd></div></dl>
-    @if (place.location; as location) { <a class="text-link" [href]="'https://www.openstreetmap.org/?mlat=' + location.coordinates[1] + '&mlon=' + location.coordinates[0] + '#map=15/' + location.coordinates[1] + '/' + location.coordinates[0]" target="_blank" rel="noopener noreferrer">View the listed coordinates on OpenStreetMap ↗</a> }</section>
-    <section aria-labelledby="reviews-title"><div class="results-heading"><h2 id="reviews-title">Visitor reviews</h2>@if (auth.user()) { <button (click)="openEditor()" [disabled]="showEditor()">Write a review</button> } @else { <a class="button" routerLink="/sign-in" [queryParams]="{returnUrl: currentUrl}">Sign in to review</a> }</div>
-    @if (feedback()) { <p class="notice" role="status">{{ feedback() }}</p> } @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-    @if (showEditor()) { <app-review-editor [cityId]="cityId" [placeId]="placeId" [review]="editing()" (saved)="saved()" (cancelled)="showEditor.set(false)" /> }
-    <div class="review-sort"><label for="review-sort">Sort reviews</label><select id="review-sort" [value]="sort()" [disabled]="showEditor()" (change)="refresh(1, $any($event.target).value)"><option value="date">Most recent</option><option value="rating">Highest rating</option></select></div>
-    @if (!result.data.reviews.data.length) { <div class="empty"><h3>Be the first to share a visit</h3><p>A useful review helps others decide what matters for their trip.</p></div> }
-    @for (review of result.data.reviews.data; track review._id) {
-      <article class="review"><div class="review-header"><strong>{{ author(review.user_id) }}</strong><span>{{ review.rating }} / 5 <span aria-hidden="true">★</span></span></div><time [attr.datetime]="review.created_at">{{ review.created_at | date:'mediumDate' }}</time>@if (review.updated_at) { <span class="hint"> · Edited</span> }<p class="review-comment">{{ review.comment }}</p>
-      <app-review-conversation [cityId]="cityId" [placeId]="placeId" [review]="review" />
-      @if (canEdit(review)) { <div class="actions"><button class="text-button" [disabled]="showEditor() || busy()" (click)="openEditor(review)">Edit review</button><button class="text-button danger-text" [disabled]="busy()" (click)="prepareDelete(review)">Delete review</button></div> }
-      @if (deleting()?.review?._id === review._id) { <div class="delete-confirm"><p>Delete this review and its replies? This cannot be undone.</p><div class="actions"><button class="danger" [disabled]="busy()" (click)="deleteReview()">{{ busy() ? 'Deleting…' : 'Confirm delete' }}</button><button class="secondary" [disabled]="busy()" (click)="deleting.set(null)">Keep review</button></div></div> }
-      </article>
-    }
-    @if (result.data.reviews.pages > 1) { <nav class="pagination" aria-label="Review pages"><button class="secondary" [disabled]="page() <= 1 || showEditor()" (click)="refresh(page() - 1)">Previous reviews</button><span>{{ page() }} / {{ result.data.reviews.pages }}</span><button class="secondary" [disabled]="page() >= result.data.reviews.pages || showEditor()" (click)="refresh(page() + 1)">Next reviews</button></nav> }
-    </section></div>
-    <aside class="rating-panel"><h2>Behind the rating</h2><p class="rating-big">{{ place.average_rating === null ? '—' : (place.average_rating | number:'1.1-1') }}<span>/ 5</span></p><p class="muted">{{ place.review_count }} reviews</p><div class="distribution">@for (star of [5,4,3,2,1]; track star) { <div class="distribution-row"><span>{{ star }} <span aria-hidden="true">★</span></span><meter min="0" [max]="place.review_count || 1" [value]="place.star_distribution['' + star] || 0" [attr.aria-label]="star + ' stars: ' + (place.star_distribution['' + star] || 0) + ' reviews'"></meter><span>{{ place.star_distribution['' + star] || 0 }}</span></div> }</div><p class="hint">An average is easier to judge alongside its review count and distribution.</p><a routerLink="/compare">Open your comparison ↗</a></aside>
+  <section class="detail-heading">
+    <div>
+      <p class="section-label">{{ place.city_name }}, {{ place.country }} · {{ place.category }}</p>
+      <h1>{{ place.name }}</h1>
+      <app-rating [value]="place.average_rating" [count]="place.review_count" />
+    </div>
+    <button
+      class="secondary"
+      (click)="selection.toggle(place)"
+      [attr.aria-pressed]="selection.has(place._id)"
+    >
+      {{ selection.has(place._id) ? '✓ In comparison' : '+ Compare place' }}
+    </button>
+  </section>
+  <img
+    class="detail-photo"
+    [appTravelPhoto]="place.image_url"
+    [fallbackPhoto]="photo(place.category)"
+    alt=""
+    width="1160"
+    height="420"
+  />
+  <div class="detail-layout">
+    <div>
+      <section class="about-place">
+        <h2>Good to know</h2>
+        <p>{{ place.description }}</p>
+        <dl class="facts-grid">
+          <div>
+            <dt>Address</dt>
+            <dd>{{ place.address }}</dd>
+          </div>
+          <div>
+            <dt>Access</dt>
+            <dd>
+              {{
+                place.accessible === undefined
+                  ? 'Not listed'
+                  : place.accessible
+                    ? 'Step-free access available'
+                    : 'Limited step-free access'
+              }}
+            </dd>
+          </div>
+          <div>
+            <dt>Price</dt>
+            <dd>
+              {{
+                place.price_level === 0
+                  ? 'Free'
+                  : place.price_level === undefined
+                    ? 'Not listed'
+                    : 'Level ' + place.price_level + ' of 4'
+              }}
+            </dd>
+          </div>
+        </dl>
+        @if (place.location; as location) {
+          <a
+            class="text-link"
+            [href]="
+              'https://www.openstreetmap.org/?mlat=' +
+              location.coordinates[1] +
+              '&mlon=' +
+              location.coordinates[0] +
+              '#map=15/' +
+              location.coordinates[1] +
+              '/' +
+              location.coordinates[0]
+            "
+            target="_blank"
+            rel="noopener noreferrer"
+            >View the listed coordinates on OpenStreetMap ↗</a
+          >
+        }
+      </section>
+      <section aria-labelledby="reviews-title">
+        <div class="results-heading">
+          <h2 id="reviews-title">Visitor reviews</h2>
+          @if (auth.user()) {
+            <button (click)="openEditor()" [disabled]="showEditor()">Write a review</button>
+          } @else {
+            <a class="button" routerLink="/sign-in" [queryParams]="{ returnUrl: currentUrl }"
+              >Sign in to review</a
+            >
+          }
+        </div>
+        @if (feedback()) {
+          <p class="notice" role="status">{{ feedback() }}</p>
+        }
+        @if (error()) {
+          <p class="error" role="alert">{{ error() }}</p>
+        }
+        @if (showEditor()) {
+          <app-review-editor
+            [cityId]="cityId"
+            [placeId]="placeId"
+            [review]="editing()"
+            (saved)="saved()"
+            (cancelled)="showEditor.set(false)"
+          />
+        }
+        <div class="review-sort">
+          <label for="review-sort">Sort reviews</label
+          ><select
+            id="review-sort"
+            [value]="sort()"
+            [disabled]="showEditor()"
+            (change)="refresh(1, $any($event.target).value)"
+          >
+            <option value="date">Most recent</option>
+            <option value="rating">Highest rating</option>
+          </select>
+        </div>
+        @if (!result.data.reviews.data.length) {
+          <div class="empty">
+            <h3>Be the first to share a visit</h3>
+            <p>A useful review helps others decide what matters for their trip.</p>
+          </div>
+        }
+        @for (review of result.data.reviews.data; track review._id) {
+          <article class="review">
+            <div class="review-header">
+              <strong>{{ author(review.user_id) }}</strong
+              ><span>{{ review.rating }} / 5 <span aria-hidden="true">★</span></span>
+            </div>
+            <time [attr.datetime]="review.created_at">{{
+              review.created_at | date: 'mediumDate'
+            }}</time>
+            @if (review.updated_at) {
+              <span class="hint"> · Edited</span>
+            }
+            <p class="review-comment">{{ review.comment }}</p>
+            <app-review-conversation [cityId]="cityId" [placeId]="placeId" [review]="review" />
+            @if (canEdit(review)) {
+              <div class="actions">
+                <button
+                  class="text-button"
+                  [disabled]="showEditor() || busy()"
+                  (click)="openEditor(review)"
+                >
+                  Edit review</button
+                ><button
+                  class="text-button danger-text"
+                  [disabled]="busy()"
+                  (click)="prepareDelete(review)"
+                >
+                  Delete review
+                </button>
+              </div>
+            }
+            @if (deleting()?.review?._id === review._id) {
+              <div class="delete-confirm">
+                <p>Delete this review and its replies? This cannot be undone.</p>
+                <div class="actions">
+                  <button class="danger" [disabled]="busy()" (click)="deleteReview()">
+                    {{ busy() ? 'Deleting…' : 'Confirm delete' }}</button
+                  ><button class="secondary" [disabled]="busy()" (click)="deleting.set(null)">
+                    Keep review
+                  </button>
+                </div>
+              </div>
+            }
+          </article>
+        }
+        @if (result.data.reviews.pages > 1) {
+          <nav class="pagination" aria-label="Review pages">
+            <button
+              class="secondary"
+              [disabled]="page() <= 1 || showEditor()"
+              (click)="refresh(page() - 1)"
+            >
+              Previous reviews</button
+            ><span>{{ page() }} / {{ result.data.reviews.pages }}</span
+            ><button
+              class="secondary"
+              [disabled]="page() >= result.data.reviews.pages || showEditor()"
+              (click)="refresh(page() + 1)"
+            >
+              Next reviews
+            </button>
+          </nav>
+        }
+      </section>
+    </div>
+    <aside class="rating-panel">
+      <h2>Behind the rating</h2>
+      <p class="rating-big">
+        {{ place.average_rating === null ? '—' : (place.average_rating | number: '1.1-1')
+        }}<span>/ 5</span>
+      </p>
+      <p class="muted">{{ place.review_count }} reviews</p>
+      <div class="distribution">
+        @for (star of [5, 4, 3, 2, 1]; track star) {
+          <div class="distribution-row">
+            <span>{{ star }} <span aria-hidden="true">★</span></span
+            ><meter
+              min="0"
+              [max]="place.review_count || 1"
+              [value]="place.star_distribution['' + star] || 0"
+              [attr.aria-label]="
+                star + ' stars: ' + (place.star_distribution['' + star] || 0) + ' reviews'
+              "
+            ></meter
+            ><span>{{ place.star_distribution['' + star] || 0 }}</span>
+          </div>
+        }
+      </div>
+      <p class="hint">An average is easier to judge alongside its review count and distribution.</p>
+      <a routerLink="/compare">Open your comparison ↗</a>
+    </aside>
   </div>
 }

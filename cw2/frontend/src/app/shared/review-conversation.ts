@@ -1,7 +1,7 @@
-import { Component, DestroyRef, OnInit, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { finalize, switchMap } from 'rxjs';
 import { ApiService } from '../core/api.service';
@@ -136,7 +136,9 @@ import { errorMessage, isVersionConflict } from '../core/remote';
             </div>
           </form>
         } @else {
-          <a routerLink="/sign-in">Sign in to reply or mark a review helpful</a>
+          <a routerLink="/sign-in" [queryParams]="{ returnUrl: returnUrl }"
+            >Sign in to reply or mark a review helpful</a
+          >
         }
         <button class="text-button" [disabled]="loading() || busy()" (click)="loadReplies(page())">
           Refresh replies
@@ -153,7 +155,12 @@ export class ReviewConversation implements OnInit {
   readonly auth = inject(AuthService);
   private readonly destroy = inject(DestroyRef);
   readonly conflict = signal(false);
-  readonly liked = signal(false);
+  private readonly ownLike = signal<string | null>(null);
+  readonly liked = computed(() => this.ownLike() === this.auth.user()?._id && !!this.auth.user());
+  private readonly router = inject(Router);
+  get returnUrl() {
+    return this.router.url;
+  }
   readonly likeCount = signal(0);
   readonly replyCount = signal(0);
   readonly expanded = signal(false);
@@ -172,7 +179,9 @@ export class ReviewConversation implements OnInit {
   ngOnInit() {
     this.likeCount.set(this.review().likes.length);
     this.replyCount.set(this.review().replies.length);
-    this.liked.set(this.review().likes.some((x) => x.user_id === this.auth.user()?._id));
+    this.ownLike.set(
+      this.review().likes.find((x) => x.user_id === this.auth.user()?._id)?.user_id || null,
+    );
   }
   hasDraft() {
     return this.form.dirty;
@@ -213,6 +222,10 @@ export class ReviewConversation implements OnInit {
       )
       .subscribe({
         next: (value) => {
+          if (page > Math.max(1, value.pages)) {
+            this.loadReplies(Math.max(1, value.pages));
+            return;
+          }
           this.replies.set(value);
           this.replyCount.set(value.total);
         },
@@ -240,7 +253,7 @@ export class ReviewConversation implements OnInit {
       )
       .subscribe({
         next: () => {
-          this.liked.set(nextLiked);
+          this.ownLike.set(nextLiked ? this.auth.user()!._id : null);
           this.likeCount.set(count);
         },
         error: (e) => this.error.set(errorMessage(e)),

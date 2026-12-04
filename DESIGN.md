@@ -21,3 +21,5 @@ Use named forms and inline editing with loading, pending, empty, error and succe
 Mobile layouts stack filters and panels. Wide semantic tables scroll inside labelled regions. Keyboard skip navigation, focus outlines, labelled controls and reduced-motion support remain part of the shared system.
 
 Discovery filtering retains the current cards and viewport while fetching a new result. A small progress status and a brief opacity transition communicate pending state. Select controls react immediately; text search uses a 300 ms debounce. Requests superseded by a newer query are cancelled.
+
+Saved custom city/place photographs render on public cards/details with local scenic fallback. Global and city-scoped discovery share labelled filters. A revision-based catalog fetches every metadata page and refreshes after mutations. Return navigation restores list scroll and focus; sign-in retains the detail origin chain. Insights expose real aggregate summaries, precise UTC period labels and separate category series.

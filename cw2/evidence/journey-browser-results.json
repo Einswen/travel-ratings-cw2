@@ -1,0 +1,128 @@
+{
+  "generatedAt": "2026-12-04T16:12:04.546Z",
+  "base": "http://127.0.0.1:4201",
+  "browser": "159.0.8154.6",
+  "checks": [
+    {
+      "name": "A new city invalidates the catalog and cities beyond page one stay selectable",
+      "status": "passed",
+      "milliseconds": 337
+    },
+    {
+      "name": "Saved place and city photographs render publicly and new categories appear immediately",
+      "status": "passed",
+      "milliseconds": 408
+    },
+    {
+      "name": "City filters, detail navigation and sign-in return preserve the complete journey",
+      "status": "passed",
+      "milliseconds": 1249
+    },
+    {
+      "name": "City filtering rejects inverted ratings locally and recovers without clearing context",
+      "status": "passed",
+      "milliseconds": 142
+    },
+    {
+      "name": "A failed saved image falls back to a real local travel photograph",
+      "status": "passed",
+      "milliseconds": 109
+    },
+    {
+      "name": "Daily, weekly and quarterly trends expose precise periods and all-category series stay separate",
+      "status": "passed",
+      "milliseconds": 1828
+    },
+    {
+      "name": "Overview totals match the API and inverted dates show actionable validation",
+      "status": "passed",
+      "milliseconds": 28
+    },
+    {
+      "name": "A deleted last item on a city page recovers to the last available page",
+      "status": "passed",
+      "milliseconds": 51
+    },
+    {
+      "name": "Deleted destinations provide a clear return path and recoverable catalog failures offer retry",
+      "status": "passed",
+      "milliseconds": 595
+    },
+    {
+      "name": "New overview and city filters fit mobile and tablet widths",
+      "status": "passed",
+      "milliseconds": 649
+    }
+  ],
+  "errors": [],
+  "accessibility": [
+    {
+      "page": "All-category rating insights",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 49
+        }
+      ]
+    },
+    {
+      "page": "Discovery after catalog recovery",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 155
+        }
+      ]
+    },
+    {
+      "page": "City filters phone",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "nodes": 80
+        }
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "page": "All-category rating insights",
+      "checked": 292,
+      "minimum": 4.59,
+      "failures": []
+    },
+    {
+      "page": "Discovery after catalog recovery",
+      "checked": 186,
+      "minimum": 3.07,
+      "failures": []
+    },
+    {
+      "page": "City filters phone",
+      "checked": 98,
+      "minimum": 4.59,
+      "failures": []
+    }
+  ],
+  "endpointCalls": [
+    "GET /api/v1/analytics/rankings",
+    "GET /api/v1/analytics/summary",
+    "GET /api/v1/analytics/trends",
+    "GET /api/v1/cities",
+    "GET /api/v1/cities/{id}",
+    "GET /api/v1/cities/{id}/places",
+    "GET /api/v1/cities/{id}/places/{id}",
+    "GET /api/v1/cities/{id}/places/{id}/reviews",
+    "GET /api/v1/health",
+    "GET /api/v1/places",
+    "GET /api/v1/users/me",
+    "POST /api/v1/auth/login",
+    "POST /api/v1/auth/logout",
+    "POST /api/v1/cities",
+    "POST /api/v1/cities/{id}/places"
+  ],
+  "passed": true
+}

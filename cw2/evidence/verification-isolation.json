@@ -1,0 +1,32 @@
+{
+  "source_unchanged": true,
+  "before": {
+    "cities": {
+      "count": 100,
+      "sha256": "7ee4675eef66722f1995ebde5aa3cc6aa1164329df5243264a7ae382b3a28090"
+    },
+    "users": {
+      "count": 59,
+      "sha256": "1ff70350002d8806b0719e3d5d183c67cf5a940f0ebb961dd693909f06e52943"
+    },
+    "audit_log": {
+      "count": 119,
+      "sha256": "eaa815a44184834e513e9793a0112fe1b3528f878659cc304cbaa7426bf06ad1"
+    }
+  },
+  "after": {
+    "cities": {
+      "count": 100,
+      "sha256": "7ee4675eef66722f1995ebde5aa3cc6aa1164329df5243264a7ae382b3a28090"
+    },
+    "users": {
+      "count": 59,
+      "sha256": "1ff70350002d8806b0719e3d5d183c67cf5a940f0ebb961dd693909f06e52943"
+    },
+    "audit_log": {
+      "count": 119,
+      "sha256": "eaa815a44184834e513e9793a0112fe1b3528f878659cc304cbaa7426bf06ad1"
+    }
+  },
+  "temporary_database_removed": true
+}

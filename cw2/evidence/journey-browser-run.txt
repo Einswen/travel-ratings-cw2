@@ -1,0 +1,14 @@
+
+> travel-ratings-web@1.0.0 verify:journeys
+> node tools/verify-journeys.mjs
+
+PASS A new city invalidates the catalog and cities beyond page one stay selectable
+PASS Saved place and city photographs render publicly and new categories appear immediately
+PASS City filters, detail navigation and sign-in return preserve the complete journey
+PASS City filtering rejects inverted ratings locally and recovers without clearing context
+PASS A failed saved image falls back to a real local travel photograph
+PASS Daily, weekly and quarterly trends expose precise periods and all-category series stay separate
+PASS Overview totals match the API and inverted dates show actionable validation
+PASS A deleted last item on a city page recovers to the last available page
+PASS Deleted destinations provide a clear return path and recoverable catalog failures offer retry
+PASS New overview and city filters fit mobile and tablet widths
