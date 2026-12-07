@@ -3,7 +3,7 @@
   "before": {
     "cities": {
       "count": 100,
-      "sha256": "7ee4675eef66722f1995ebde5aa3cc6aa1164329df5243264a7ae382b3a28090"
+      "sha256": "f33ba7f42bbb8a68fdaab85d0f1600a9bcd7f0589c6f84203ead0b0459970aaf"
     },
     "users": {
       "count": 59,
@@ -17,7 +17,7 @@
   "after": {
     "cities": {
       "count": 100,
-      "sha256": "7ee4675eef66722f1995ebde5aa3cc6aa1164329df5243264a7ae382b3a28090"
+      "sha256": "f33ba7f42bbb8a68fdaab85d0f1600a9bcd7f0589c6f84203ead0b0459970aaf"
     },
     "users": {
       "count": 59,

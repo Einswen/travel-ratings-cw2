@@ -2,13 +2,13 @@
 
 ## Result and purpose
 
-Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **41 browser acceptance scenarios** and **34 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
+Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **41 browser acceptance scenarios** and **35 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
 
 The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.
 
 ## Environment and commands
 
-- Baseline recorded at 2026-12-04T16:09:05.169Z; extended run 2026-12-04T16:09:14.983Z; journey regressions 2026-12-04T16:12:04.546Z (all UTC), Asia/Shanghai browser timezone.
+- Baseline recorded at 2026-12-07T06:51:23.757Z; extended run 2026-12-07T06:51:38.542Z; journey regressions 2026-12-07T06:51:48.917Z (all UTC), Asia/Shanghai browser timezone.
 - Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.
 - Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.
 - Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.
