@@ -91,9 +91,9 @@ cd cw2/frontend && npm run build && npm run preview
 
 ## 四之二、代码讲解段的录制方式
 
-代码部分不录 VS Code 屏幕，改为播放 [video/Code_Walkthrough_Slides.pptx](video/Code_Walkthrough_Slides.pptx)：
+代码部分不录 VS Code 屏幕，改为播放 [video/CW2_Video_Deck.pptx](video/CW2_Video_Deck.pptx)：
 
-1. 打开 PPT，进入"演示者视图"。
+1. 打开 [CW2_Video_Deck.pptx](video/CW2_Video_Deck.pptx)，进入"演示者视图"；前 5 页是文字稿（界面、演示一/二/三），第 6–15 页是代码，末两页是证据与检查。
 2. 每页备注里是本页旁白，照读即可；幻灯片本身只放代码截图与标题。
 3. 第 2–11 页对应脚本 2:40–4:30；封面页停留 3–4 秒。
 4. 截图来自真实 VS Code（16px 等宽字体、已关闭语法校验，避免红色报错线），每张的标题、首行、末行都用 OCR 核对过，没有截断。

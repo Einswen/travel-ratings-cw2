@@ -1,5 +1,7 @@
 /** Photograph bound to each fixture place by id. */
 export const PLACE_PHOTO_BY_ID: Record<string, string> = {
+  '72f348d8ee3424ed55552008': '/photos/places/aalborg/cafe-1-interior.jpg',
+  '7ccc0f6429ca2de145866aad': '/photos/places/aalborg/cafe-2-coffee.jpg',
   '0037ffa212314b772e00cec9': '/photos/places/madrid/restaurant-1.jpg',
   '003afea6e2d6652336d4ca0b': '/photos/places/innsbruck/museum-1.jpg',
   '0069dbb3871291b98c3248ee': '/photos/places/seville/attraction-1.jpg',

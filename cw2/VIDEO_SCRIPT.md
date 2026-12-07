@@ -62,7 +62,7 @@
 
 ## 2:45–4:35 代码走查（播放 PPT，旁白在备注里）
 
-代码段不录 VS Code 屏幕，播放 [Code_Walkthrough_Slides.pptx](video/Code_Walkthrough_Slides.pptx)（1 页封面 + 10 页代码）。每页备注就是这一页要说的话，录制时用"演示者视图"照读。
+代码段不录 VS Code 屏幕，播放 [CW2_Video_Deck.pptx](video/CW2_Video_Deck.pptx)（17 页：前 5 页纯文字，其后 10 页代码，末 2 页证据与检查）。每页备注就是这一页要说的话，录制时用"演示者视图"照读。
 
 | 页 | 文件 |
 |---:|---|

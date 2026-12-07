@@ -10554,6 +10554,36 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/31190896@N08/6197926449"
+    },
+    {
+      "city": "Aalborg",
+      "country": "Denmark",
+      "category": "Cafe",
+      "file": "/photos/places/aalborg/cafe-1-interior.jpg",
+      "title": "Cafe interior with seating and plants",
+      "creator": "",
+      "license": "Unsplash License",
+      "license_url": "https://unsplash.com/license",
+      "source": "https://images.unsplash.com/photo-1554118811-1e0d58224f24",
+      "download_url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=85",
+      "matching": "Category illustration; not a photograph verified as Aalborg",
+      "sha256": "bfbab60dcd0fdae6a7b12586c5138465cd425c27690a32d950602e5014ff4d65",
+      "modifications": "Resized and re-encoded as JPEG."
+    },
+    {
+      "city": "Aalborg",
+      "country": "Denmark",
+      "category": "Cafe",
+      "file": "/photos/places/aalborg/cafe-2-coffee.jpg",
+      "title": "Pour-over coffee preparation",
+      "creator": "",
+      "license": "Unsplash License",
+      "license_url": "https://unsplash.com/license",
+      "source": "https://images.unsplash.com/photo-1442512595331-e89e73853f31",
+      "download_url": "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=85",
+      "matching": "Category illustration; not a photograph verified as Aalborg",
+      "sha256": "716c5a812fcb8b2b91ff35c3b6db4015fb1c3d86d5ffe4c2aa42e24dffe1fdc3",
+      "modifications": "Resized and re-encoded as JPEG."
     }
   ]
 }
