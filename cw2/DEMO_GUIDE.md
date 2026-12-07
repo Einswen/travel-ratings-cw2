@@ -1,6 +1,6 @@
 # CW2 演示说明（2026-12-07 版）
 
-面向：录制 5 分钟视频、以及提交前自查。应用现在有三层真实照片：每个城市一张（`public/photos/cities/`），每个城市×分类最多两张、共 943 张，按地点 ID 绑定（`public/photos/places/`）；授权、作者与来源分别记录在两处的 SOURCES.json。
+面向：录制 5 分钟视频、以及提交前自查。应用现在有三层真实照片：每个城市一张（`public/photos/cities/`），每个城市×分类两张、共 1,000 张，按地点 ID 绑定（`public/photos/places/`）；授权、作者与来源分别记录在两处的 SOURCES.json。
 
 ## 一、启动
 

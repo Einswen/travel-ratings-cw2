@@ -107,7 +107,7 @@ Accounts and Activity show paginated server collections. The desk also displays 
 
 ## Photograph sources
 
-Category covers, destination photographs and place photographs are self-hosted under `public/photos`. `SOURCES.json` carries the Unsplash URLs, hashes and licence for the six covers; `cities/SOURCES.json` carries the author, licence and Commons file page for each destination; `places/SOURCES.json` carries the title, creator, licence and source page for each of the 943 place photographs, which cover 98 cities and bind to 954 of the 1,000 places. The bundled images need no runtime image-provider request. A saved custom image URL loads from its configured origin and falls back to the place photograph, then the destination photograph, then the local cover. Nunito is self-hosted under its SIL Open Font License.
+Category covers, destination photographs and place photographs are self-hosted under `public/photos`. `SOURCES.json` carries the Unsplash URLs, hashes and licence for the six covers; `cities/SOURCES.json` carries the author, licence and Commons file page for each destination; `places/SOURCES.json` carries the title, creator, licence and source page for each of the 1,000 place photographs, which cover every city and bind to every place. The bundled images need no runtime image-provider request. A saved custom image URL loads from its configured origin and falls back to the place photograph, then the destination photograph, then the local cover. Nunito is self-hosted under its SIL Open Font License.
 
 ## Live filtering
 
