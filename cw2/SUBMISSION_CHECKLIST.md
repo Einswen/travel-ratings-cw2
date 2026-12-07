@@ -9,8 +9,8 @@
 | 1 | B01089110_Bowen_LAI_CW2_Frontend_Code.zip | 前端代码 ZIP（无 node_modules，含 package.json） | 就绪 |
 | 2 | B01089110_Bowen_LAI_CW2_Video.mp4 | 5 分钟视频（领域介绍 + 演示 + 代码走查） | **待录制**，脚本见 `cw2/VIDEO_SCRIPT.md` |
 | 3 | B01089110_Bowen_LAI_CW2_Code_Listing.pdf | 开发/修改文件代码清单 | 就绪（156 页，47 个文件） |
-| 4 | B01089110_Bowen_LAI_CW2_API_Endpoints_Summary.pdf | 端点摘要 + 自 CW1 的改动 | 就绪（41/41，未改端点） |
-| 5 | B01089110_Bowen_LAI_CW2_Testing_Summary.pdf | 测试总结 | 就绪（41 场景 + 35 单测 + 无障碍） |
+| 4 | B01089110_Bowen_LAI_CW2_API_Endpoints_Summary.pdf | 端点摘要 + 自 CW1 的改动 | 就绪（42/42：41 个 CW1 端点 + 1 个管理员账户更新） |
+| 5 | B01089110_Bowen_LAI_CW2_Testing_Summary.pdf | 测试总结 | 就绪（42 场景 + 37 单测 + 无障碍） |
 | 6 | B01089110_Bowen_LAI_CW2_Application_Documentation.pdf | 应用文档 | 就绪 |
 | 7 | B01089110_Bowen_LAI_CW2_Self_Assessment.xlsx | 填写的官方自评表 | 就绪（合计 93.5） |
 | 8 | B01089110_Bowen_LAI_CW2_Design_and_Development.pdf | 设计开发文档（算法、选择理由、替代方案） | 就绪 |
