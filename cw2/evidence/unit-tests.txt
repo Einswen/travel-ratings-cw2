@@ -5,26 +5,26 @@
 ❯ Building...
 ✔ Building...
 Initial chunk files              | Names                         |  Raw size
-spec-app-core-core.js            | spec-app-core-core            | 111.69 kB | 
+spec-app-core-core.js            | spec-app-core-core            | 115.23 kB | 
 styles.css                       | styles                        |  49.16 kB | 
 spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB | 
-chunk-NPLI7ANM.js                | -                             |  12.02 kB | 
+chunk-OO7EWUDP.js                | -                             |  12.11 kB | 
 chunk-RSTWSNOR.js                | -                             |   4.75 kB | 
 init-testbed.js                  | init-testbed                  |   1.21 kB | 
 vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes | 
 
-                                 | Initial total                 | 199.94 kB
+                                 | Initial total                 | 203.57 kB
 
-Application bundle generation complete. [0.786 seconds] - 2026-12-07T07:46:57.816Z
+Application bundle generation complete. [0.719 seconds] - 2026-12-07T10:14:15.606Z
 
 
  RUN  v4.1.12 /Users/einswen/Documents/全栈/cw2/frontend
 
- ✓ |travel-ratings-web| src/app/shared/review-editor.spec.ts (6 tests) 55ms
- ✓ |travel-ratings-web| src/app/core/core.spec.ts (30 tests) 38ms
+ ✓ |travel-ratings-web| src/app/core/core.spec.ts (31 tests) 33ms
+ ✓ |travel-ratings-web| src/app/shared/review-editor.spec.ts (6 tests) 47ms
 
  Test Files  2 passed (2)
-      Tests  36 passed (36)
-   Start at  15:46:57
-   Duration  765ms (transform 95ms, setup 253ms, import 165ms, tests 93ms, environment 868ms)
+      Tests  37 passed (37)
+   Start at  18:14:15
+   Duration  679ms (transform 88ms, setup 213ms, import 142ms, tests 80ms, environment 783ms)
 

@@ -76,6 +76,57 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 <p>The account route has a navigation guard. Review buttons follow the current user identity and administrator role, while the backend performs the authoritative ownership check on every write. A protected 401 clears local identity and credentials. Logout calls the server revocation endpoint before clearing the local session; when revocation fails, the error is displayed and the session stays active.</p>
 <p>The post-login destination is restricted to an internal path. Protocol-relative, external and backslash-containing destinations are rejected. The interface supports public discovery while protecting contribution, so authentication is placed at the point where a user needs it.</p>
 <p>The storage choice supports the existing Bearer-token API and tab-scoped sessions. An HttpOnly cookie design would reduce JavaScript access to credentials but would require a different server authentication and CSRF arrangement. Angular text binding carries contribution content; review HTML never runs through <code>innerHTML</code>.</p>
+<h2>Authentication architecture</h2>
+<table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Implementation</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bearer token</td>
+<td>JWT signed with HS256, one hour, issued at login; the interceptor attaches the header only to <code>/api/v1</code></td>
+<td>core/auth.service.ts, core/api.service.ts</td>
+</tr>
+<tr>
+<td>Registration</td>
+<td><code>POST /auth/register</code> with a unique username and a 10-128 character password; the new account is signed in</td>
+<td>pages/auth-page.ts</td>
+</tr>
+<tr>
+<td>Login</td>
+<td><code>POST /auth/login</code>, then a redirect to a validated internal path</td>
+<td>pages/auth-page.ts, core/auth.service.ts</td>
+</tr>
+<tr>
+<td>Logout</td>
+<td><code>POST /auth/logout</code> revokes the token identifier server-side before local state clears</td>
+<td>core/auth.service.ts</td>
+</tr>
+<tr>
+<td>User management</td>
+<td>The account page edits the display name and deactivates the account. Administrators list accounts, change a role and deactivate or reactivate a member through <code>PATCH /users/{user_id}</code>; the server refuses self-change and removal of the last active administrator</td>
+<td>pages/account.ts, pages/manage.ts, travel_api/auth.py</td>
+</tr>
+<tr>
+<td>CRUD permission control</td>
+<td>Every write is checked for role and ownership on the server; the interface hides actions the current identity cannot perform</td>
+<td>travel_api/auth.py, common.py, resources.py</td>
+</tr>
+<tr>
+<td>Shared state</td>
+<td>Angular signals in services replace a store such as Pinia: AuthService holds the user and session notice, SelectionService holds the shortlist, and the catalog is a shared replayed request</td>
+<td>core/auth.service.ts, core/selection.service.ts, core/api.service.ts</td>
+</tr>
+<tr>
+<td>Route guards</td>
+<td><code>accountGuard</code> and <code>adminGuard</code> protect account and destination routes; a deactivate guard protects unsaved editors</td>
+<td>app.routes.ts, core/auth.service.ts</td>
+</tr>
+</tbody></table>
+<p>Session restore calls <code>GET /users/me</code>; a failed restore or a protected 401 clears the local identity and token.</p>
 <h2>Version-aware review editing</h2>
 <p>An edit begins by fetching the individual review with its ETag. The editor stores that ETag alongside the representation loaded into the form. PUT sends the original ETag as <code>If-Match</code>, which keeps the write pinned to the version the user read instead of whatever the server holds at save time.</p>
 <p>On a 412 or an explicit concurrent-change 409, the draft stays in the form and saving is blocked. Loading the latest version is an explicit action with a discard warning. This separates recovering the server state from overwriting either the user&#39;s draft or another writer&#39;s contribution. A capacity 409 is shown as a capacity message.</p>

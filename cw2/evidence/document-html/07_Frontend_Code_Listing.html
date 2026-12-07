@@ -419,6 +419,9 @@ export class ApiService {
       params: { page, page_size: 20 },
     });
   }
+  updateUser(id: string, patch: { display_name?: string; role?: 'user' | 'admin'; active?: boolean }) {
+    return this.http.patch&lt;User &amp; { active: boolean }&gt;(`${this.base}/users/${id}`, patch);
+  }
   audit(page = 1) {
     return this.http
       .get&lt;Page&lt;Audit&gt;&gt;(`${this.base}/admin/audit`, {
@@ -641,6 +644,13 @@ describe('API contract and authentication', () =&gt; {
     api.addReview('city', 'place', { rating: 5, comment: 'A useful visit.' }).subscribe();
     const req = http.expectOne('/api/v1/cities/city/places/place/reviews');
     expect(req.request.method).toBe('POST'); expect(req.request.body.rating).toBe(5); req.flush({});
+  });
+  it('sends an administrator account update with PATCH', () =&gt; {
+    api.updateUser('507f1f77bcf86cd799439011', { role: 'admin' }).subscribe();
+    const req = http.expectOne('/api/v1/users/507f1f77bcf86cd799439011');
+    expect(req.request.method).toBe('PATCH');
+    expect(req.request.body).toEqual({ role: 'admin' });
+    req.flush({});
   });
   it('sends PUT with the version read by the editor', () =&gt; {
     api.updateReview('city', 'place', 'review', { rating: 3, comment: 'Revised.' }, '&quot;12&quot;').subscribe();
@@ -3383,6 +3393,7 @@ export class InsightsPage {
             &lt;th scope=&quot;col&quot;&gt;Display name&lt;/th&gt;
             &lt;th scope=&quot;col&quot;&gt;Role&lt;/th&gt;
             &lt;th scope=&quot;col&quot;&gt;Status&lt;/th&gt;
+            &lt;th scope=&quot;col&quot;&gt;Actions&lt;/th&gt;
           &lt;/tr&gt;
         &lt;/thead&gt;
         &lt;tbody&gt;
@@ -3392,6 +3403,20 @@ export class InsightsPage {
               &lt;td&gt;{{ user.display_name }}&lt;/td&gt;
               &lt;td&gt;{{ user.role }}&lt;/td&gt;
               &lt;td&gt;{{ user.active ? 'Active' : 'Deactivated' }}&lt;/td&gt;
+              &lt;td class=&quot;user-actions&quot;&gt;
+                &lt;select
+                  [value]=&quot;user.role&quot;
+                  [attr.aria-label]=&quot;'Role for ' + user.username&quot;
+                  [disabled]=&quot;busy()&quot;
+                  (change)=&quot;setRole(user, $any($event.target).value)&quot;
+                &gt;
+                  &lt;option value=&quot;user&quot;&gt;user&lt;/option&gt;
+                  &lt;option value=&quot;admin&quot;&gt;admin&lt;/option&gt;
+                &lt;/select&gt;
+                &lt;button class=&quot;secondary&quot; [disabled]=&quot;busy()&quot; (click)=&quot;toggleActive(user)&quot;&gt;
+                  {{ user.active ? 'Deactivate' : 'Reactivate' }}
+                &lt;/button&gt;
+              &lt;/td&gt;
             &lt;/tr&gt;
           }
         &lt;/tbody&gt;
@@ -3580,6 +3605,36 @@ export class ManagePage {
       .users(page)
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({ next: (r) =&gt; this.users.set(r), error: (e) =&gt; this.error.set(errorMessage(e)) });
+  }
+  setRole(user: User &amp; { active: boolean }, role: 'user' | 'admin') {
+    if (user.role === role) return;
+    this.changeUser(user, { role }, `Role changed to ${role}.`);
+  }
+  toggleActive(user: User &amp; { active: boolean }) {
+    const next = !user.active;
+    if (!confirm(`${next ? 'Reactivate' : 'Deactivate'} ${user.username}?`)) return;
+    this.changeUser(user, { active: next }, next ? 'Account reactivated.' : 'Account deactivated.');
+  }
+  private changeUser(
+    user: User &amp; { active: boolean },
+    patch: { role?: 'user' | 'admin'; active?: boolean },
+    message: string,
+  ) {
+    this.busy.set(true);
+    this.error.set('');
+    this.api
+      .updateUser(user._id, patch)
+      .pipe(
+        finalize(() =&gt; this.busy.set(false)),
+        takeUntilDestroyed(this.destroy),
+      )
+      .subscribe({
+        next: () =&gt; {
+          this.notice.set(message);
+          this.loadUsers();
+        },
+        error: (e) =&gt; this.error.set(errorMessage(e)),
+      });
   }
   loadAudit(page = this.auditPage()) {
     this.auditPage.set(page);
@@ -6562,6 +6617,22 @@ try {
  });
  await check('Administrator account lists and paginated audit logs show server data',async()=&gt;{
   await page.getByRole('button',{name:'Accounts',exact:true}).click();await page.getByRole('rowheader',{name:'admin',exact:true}).waitFor();await a11y('Administrator accounts');await page.getByRole('button',{name:'Activity',exact:true}).click();await page.getByRole('rowheader',{name:'city.update',exact:true}).first().waitFor();await screenshot('10-activity-log.png');await a11y('Administrator activity');
+ });
+ await check('Administrators change a member role and account status',async()=&gt;{
+  const member='cw2_role_'+Date.now();
+  const created=await context.request.post(base+'/api/v1/auth/register',{data:{username:member,password:'RoleCheck!2026',display_name:'Role Check'}});
+  assert.equal(created.status(),201);
+  await page.getByRole('button',{name:'Accounts',exact:true}).click();
+  await page.getByRole('rowheader',{name:'admin',exact:true}).waitFor();
+  for(let i=0;i&lt;8;i++){if(await page.getByRole('rowheader',{name:member,exact:true}).count())break;const next=page.getByRole('button',{name:'Next accounts',exact:true});if(await next.isDisabled())break;await next.click();await page.waitForTimeout(300);}
+  await page.getByLabel('Role for '+member,{exact:true}).selectOption('admin');
+  await page.getByText('Role changed to admin.',{exact:true}).waitFor();
+  await page.getByLabel('Role for '+member,{exact:true}).selectOption('user');
+  await page.getByText('Role changed to user.',{exact:true}).waitFor();
+  await page.getByRole('row',{name:new RegExp(member)}).getByRole('button',{name:'Deactivate',exact:true}).click();
+  await page.getByText('Account deactivated.',{exact:true}).waitFor();
+  await page.getByRole('row',{name:new RegExp(member)}).getByRole('button',{name:'Reactivate',exact:true}).click();
+  await page.getByText('Account reactivated.',{exact:true}).waitFor();
  });
  await check('Administrative deletion removes the selected place and city',async()=&gt;{
   await page.getByRole('button',{name:'Destinations',exact:true}).click();await page.getByRole('button',{name:'Delete '+placeName,exact:true}).click();await page.getByText('Place deleted.',{exact:true}).waitFor();await page.getByRole('link',{name:placeName,exact:true}).waitFor({state:'hidden'});await page.getByRole('button',{name:'Delete '+cityName,exact:true}).click();await page.getByText('City deleted.',{exact:true}).waitFor();assert.equal((await context.request.get(base+'/api/v1/cities/'+cityId)).status(),404);cityId='';

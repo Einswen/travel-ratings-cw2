@@ -8,7 +8,7 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 </style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>API Endpoints Summary</h1>
 <h2>Purpose and scope</h2>
 <p>The Travel Ratings frontend is an Angular application served from <code>http://127.0.0.1:4200</code>. It calls the CW1 Flask and MongoDB API through the same-origin prefix <code>/api/v1</code>, which the development server and the production preview proxy to <code>http://127.0.0.1:5002</code>. Keeping the API on the frontend origin removes the need for broad CORS permissions on the existing backend.</p>
-<p>The frontend exercises <strong>41 business method/path combinations</strong>. Each one is reached by a user action in the application and observed in the browser request log.</p>
+<p>The frontend exercises <strong>42 business method/path combinations</strong>: the 41 CW1 endpoints plus one administrator account update added for CW2. Each one is reached by a user action in the application and observed in the browser request log.</p>
 <h2>Changes since CW1</h2>
 <table>
 <thead>
@@ -20,8 +20,8 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 </thead>
 <tbody><tr>
 <td>Added</td>
-<td>None</td>
-<td>No endpoint was added for CW2</td>
+<td><code>PATCH /users/{user_id}</code></td>
+<td>Administrators change a display name, role or account status</td>
 </tr>
 <tr>
 <td>Modified</td>
@@ -85,6 +85,12 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 <td>GET</td>
 <td><code>/users</code></td>
 <td>Paginated account directory</td>
+<td>Administrator</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/users/{user_id}</code></td>
+<td>Change a display name, role or account status</td>
 <td>Administrator</td>
 </tr>
 <tr>
@@ -536,7 +542,7 @@ interface Login { access_token: string; expires_in: number; user: User; }
 <li><strong>Administration.</strong> The destination desk lists cities and the selected city&#39;s places, and sends <code>PATCH</code> for changed fields or <code>PUT</code> for a full replacement. Every editor captures its ETag when it opens, keeps the draft after a stale response, and offers a reload. The account directory and audit log read <code>GET /users</code> and <code>GET /admin/audit</code>.</li>
 </ol>
 <h2>Coverage evidence</h2>
-<p>All 41 combinations were observed from Angular pages across three recorded browser suites (baseline, extended and journey). <code>evidence/api-coverage.json</code> records the method, path and observation for each; <code>scripts/audit_api_coverage.py</code> compares the browser request logs against the CW1 route map and reports 41/41.</p>
+<p>All 42 combinations were observed from Angular pages across three recorded browser suites (baseline, extended and journey). <code>evidence/api-coverage.json</code> records the method, path and observation for each; <code>scripts/audit_api_coverage.py</code> compares the browser request logs against the CW1 route map and reports 42/42.</p>
 <table>
 <thead>
 <tr>

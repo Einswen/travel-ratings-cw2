@@ -7,11 +7,11 @@ table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin
 code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
 </style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>Application Testing Summary</h1>
 <h2>Result and purpose</h2>
-<p>Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed <strong>41 browser acceptance scenarios</strong> and <strong>36 unit/component tests</strong>. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.</p>
+<p>Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed <strong>42 browser acceptance scenarios</strong> and <strong>37 unit/component tests</strong>. The browser request logs cover all 42/42 CW1 business method/path combinations. No browser runtime errors were recorded.</p>
 <p>The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.</p>
 <h2>Environment and commands</h2>
 <ul>
-<li>Baseline recorded at 2026-12-07T07:41:56.810Z; extended run 2026-12-07T07:42:10.886Z; journey regressions 2026-12-07T07:42:20.925Z (all UTC), Asia/Shanghai browser timezone.</li>
+<li>Baseline recorded at 2026-12-07T10:13:40.498Z; extended run 2026-12-07T10:13:54.622Z; journey regressions 2026-12-07T10:14:03.906Z (all UTC), Asia/Shanghai browser timezone.</li>
 <li>Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.</li>
 <li>Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.</li>
 <li>Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.</li>
@@ -170,66 +170,71 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 </tr>
 <tr>
 <td>B29</td>
-<td>Administrative deletion removes the selected place and city</td>
+<td>Administrators change a member role and account status</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B30</td>
-<td>New public, account and management routes fit phone and tablet widths</td>
+<td>Administrative deletion removes the selected place and city</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B31</td>
-<td>Discovery loads local photographs and contains no coursework banners</td>
+<td>New public, account and management routes fit phone and tablet widths</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B32</td>
-<td>A new city invalidates the catalog and cities beyond page one stay selectable</td>
+<td>Discovery loads local photographs and contains no coursework banners</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B33</td>
-<td>Saved place and city photographs render publicly and new categories appear immediately</td>
+<td>A new city invalidates the catalog and cities beyond page one stay selectable</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B34</td>
-<td>City filters, detail navigation and sign-in return preserve the complete journey</td>
+<td>Saved place and city photographs render publicly and new categories appear immediately</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B35</td>
-<td>City filtering rejects inverted ratings locally and recovers without clearing context</td>
+<td>City filters, detail navigation and sign-in return preserve the complete journey</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B36</td>
-<td>A failed saved image falls back to a real local travel photograph</td>
+<td>City filtering rejects inverted ratings locally and recovers without clearing context</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B37</td>
-<td>Daily, weekly and quarterly trends expose precise periods and all-category series stay separate</td>
+<td>A failed saved image falls back to a real local travel photograph</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B38</td>
-<td>Overview totals match the API and inverted dates show actionable validation</td>
+<td>Daily, weekly and quarterly trends expose precise periods and all-category series stay separate</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B39</td>
-<td>A deleted last item on a city page recovers to the last available page</td>
+<td>Overview totals match the API and inverted dates show actionable validation</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B40</td>
-<td>Deleted destinations provide a clear return path and recoverable catalog failures offer retry</td>
+<td>A deleted last item on a city page recovers to the last available page</td>
 <td>Passed</td>
 </tr>
 <tr>
 <td>B41</td>
+<td>Deleted destinations provide a clear return path and recoverable catalog failures offer retry</td>
+<td>Passed</td>
+</tr>
+<tr>
+<td>B42</td>
 <td>New overview and city filters fit mobile and tablet widths</td>
 <td>Passed</td>
 </tr>
@@ -259,171 +264,176 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 </tr>
 <tr>
 <td>U03</td>
-<td>sends PUT with the version read by the editor</td>
+<td>sends an administrator account update with PATCH</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U04</td>
-<td>protects DELETE with an If-Match header</td>
+<td>sends PUT with the version read by the editor</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U05</td>
-<td>normalizes reply and audit timestamps before local date formatting</td>
+<td>protects DELETE with an If-Match header</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U06</td>
-<td>preserves reply versions and distinguishes partial from replacement updates</td>
+<td>normalizes reply and audit timestamps before local date formatting</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U07</td>
-<td>protects likes with the version read immediately before the operation</td>
+<td>preserves reply versions and distinguishes partial from replacement updates</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U08</td>
-<td>keeps a partial city update separate from a full replacement</td>
+<td>protects likes with the version read immediately before the operation</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U09</td>
-<td>updates profile identity only after a successful response</td>
+<td>keeps a partial city update separate from a full replacement</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U10</td>
-<td>loads every catalog page, shares the result, and invalidates it after successful writes</td>
+<td>updates profile identity only after a successful response</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U11</td>
-<td>recovers a catalog failure on explicit retry without requiring a page reload</td>
+<td>loads every catalog page, shares the result, and invalidates it after successful writes</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U12</td>
-<td>forwards city-scoped filters and recovers an out-of-range results page</td>
+<td>recovers a catalog failure on explicit retry without requiring a page reload</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U13</td>
-<td>canonicalizes an empty stale results page without issuing an unnecessary second read</td>
+<td>forwards city-scoped filters and recovers an out-of-range results page</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U14</td>
-<td>restores identity from the API rather than trusting a stored user profile</td>
+<td>canonicalizes an empty stale results page without issuing an unnecessary second read</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U15</td>
-<td>clears identity and the stored token after a protected 401</td>
+<td>restores identity from the API rather than trusting a stored user profile</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U16</td>
-<td>does not restore expired credentials</td>
+<td>clears identity and the stored token after a protected 401</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U17</td>
-<td>normalizes invalid query parameters instead of forwarding them</td>
+<td>does not restore expired credentials</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U18</td>
-<td>preserves valid combined search and pagination</td>
+<td>normalizes invalid query parameters instead of forwarding them</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U19</td>
-<td>prevents external and protocol-relative post-login redirects</td>
+<td>preserves valid combined search and pagination</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U20</td>
-<td>drops corrupted, duplicated and excessive saved comparison records</td>
+<td>prevents external and protocol-relative post-login redirects</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U21</td>
-<td>enforces the three-place limit without silently replacing a selection</td>
+<td>drops corrupted, duplicated and excessive saved comparison records</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U22</td>
-<td>turns request errors into visible recoverable remote states</td>
+<td>enforces the three-place limit without silently replacing a selection</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U23</td>
-<td>emits loading before the ready payload</td>
+<td>turns request errors into visible recoverable remote states</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U24</td>
-<td>distinguishes a capacity error from a stale edit</td>
+<td>emits loading before the ready payload</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U25</td>
-<td>distinguishes daily, weekly, monthly and quarterly periods in UTC</td>
+<td>distinguishes a capacity error from a stale edit</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U26</td>
-<td>keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs</td>
+<td>distinguishes daily, weekly, monthly and quarterly periods in UTC</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U27</td>
-<td>prefers the place photograph and falls back through city to category</td>
+<td>keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U28</td>
-<td>prefers the destination photograph over the category cover</td>
+<td>prefers the place photograph and falls back through city to category</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U29</td>
-<td>rejects inverted rating ranges without rejecting an open-ended range</td>
+<td>prefers the destination photograph over the category cover</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U30</td>
-<td>preserves UTC period boundaries when the API omits a timezone suffix</td>
+<td>rejects inverted rating ranges without rejecting an open-ended range</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U31</td>
+<td>preserves UTC period boundaries when the API omits a timezone suffix</td>
+<td>core/core.spec.ts</td>
+</tr>
+<tr>
+<td>U32</td>
 <td>blocks an empty or whitespace-only review</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U32</td>
+<td>U33</td>
 <td>trims a valid contribution and emits success after the server response</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U33</td>
+<td>U34</td>
 <td>prevents a repeated click from creating two contributions</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U34</td>
+<td>U35</td>
 <td>loads an existing representation and sends its original ETag</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U35</td>
+<td>U36</td>
 <td>retains the draft on 412 and blocks blind overwrite attempts</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U36</td>
+<td>U37</td>
 <td>preserves input on a network failure and allows an explicit retry</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
@@ -496,7 +506,7 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 <tr>
 <td>Administrator accounts</td>
 <td align="right">0</td>
-<td align="right">111</td>
+<td align="right">132</td>
 <td align="right">4.85:1</td>
 </tr>
 <tr>

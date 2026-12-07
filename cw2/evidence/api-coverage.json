@@ -1,6 +1,6 @@
 {
-  "business_method_path_count": 41,
-  "browser_observed_count": 41,
+  "business_method_path_count": 42,
+  "browser_observed_count": 42,
   "rows": [
     {
       "method": "GET",
@@ -190,6 +190,11 @@
     {
       "method": "GET",
       "path": "/api/v1/users",
+      "browser_request_observed": true
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/<user_id>",
       "browser_request_observed": true
     },
     {

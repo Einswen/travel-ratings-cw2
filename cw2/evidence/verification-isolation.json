@@ -6,12 +6,12 @@
       "sha256": "f33ba7f42bbb8a68fdaab85d0f1600a9bcd7f0589c6f84203ead0b0459970aaf"
     },
     "users": {
-      "count": 59,
-      "sha256": "1ff70350002d8806b0719e3d5d183c67cf5a940f0ebb961dd693909f06e52943"
+      "count": 43,
+      "sha256": "f97fba8845aeacb15bafdef2c5185751dab5fa129998f42b4c24f4d54c72539d"
     },
     "audit_log": {
-      "count": 119,
-      "sha256": "eaa815a44184834e513e9793a0112fe1b3528f878659cc304cbaa7426bf06ad1"
+      "count": 100,
+      "sha256": "793d38aa856a8e06f75c57ba5bd74b6d9eae24dd8204c9805f460b0b4a47f666"
     }
   },
   "after": {
@@ -20,12 +20,12 @@
       "sha256": "f33ba7f42bbb8a68fdaab85d0f1600a9bcd7f0589c6f84203ead0b0459970aaf"
     },
     "users": {
-      "count": 59,
-      "sha256": "1ff70350002d8806b0719e3d5d183c67cf5a940f0ebb961dd693909f06e52943"
+      "count": 43,
+      "sha256": "f97fba8845aeacb15bafdef2c5185751dab5fa129998f42b4c24f4d54c72539d"
     },
     "audit_log": {
-      "count": 119,
-      "sha256": "eaa815a44184834e513e9793a0112fe1b3528f878659cc304cbaa7426bf06ad1"
+      "count": 100,
+      "sha256": "793d38aa856a8e06f75c57ba5bd74b6d9eae24dd8204c9805f460b0b4a47f666"
     }
   },
   "temporary_database_removed": true
