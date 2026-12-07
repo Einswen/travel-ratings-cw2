@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>05_Self_Assessment_Draft</title><style>
+@page { size: A4; margin: 19mm 16mm 19mm; }
+*{box-sizing:border-box}body{font:10.4pt/1.52 Arial,'PingFang SC',sans-serif;color:#182131;margin:0;background:#fff}
+h1{font-size:25pt;line-height:1.12;letter-spacing:-.5pt;margin:0 0 16pt;color:#243a78}h2{font-size:15pt;line-height:1.22;margin:22pt 0 9pt;break-after:avoid}h3{font-size:11.5pt;margin:15pt 0 6pt;break-after:avoid}
+p{margin:0 0 9pt;orphans:3;widows:3}ul,ol{padding-left:18pt;margin:8pt 0 12pt}li{margin-bottom:5pt}a{color:#243a78;text-decoration:none;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin:12pt 0 17pt;table-layout:fixed}th,td{border:1px solid #cdd3df;padding:6pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf0f8;text-align:left;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}
+code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
+</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>Self-assessment rationale</h1>
+<p>The completed workbook is <code>CW2_Self_Assessment_COMPLETED.xlsx</code>, built on the supplied CW2 Assessment Grid. Each criterion carries one representative mark out of ten in column J (the 80+ band) with its justification in the row above, following the grid&#39;s own layout. The weighted total from the workbook formula is 93.5.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th align="right">Weight</th>
+<th align="right">Mark</th>
+<th>Justification</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Use of Angular</td>
+<td align="right">20%</td>
+<td align="right">9.5</td>
+<td>Standalone components, built-in control flow, typed reactive forms, signals bridged to RxJS, dependency injection and lazy routes. The strongest evidence is the link between URL state, the 300 ms debounce, switchMap cancellation and rendered results.</td>
+</tr>
+<tr>
+<td>Application Structure</td>
+<td align="right">20%</td>
+<td align="right">9.5</td>
+<td>API, authentication, URL parsing, comparison storage and remote-state handling sit in separate services; pages coordinate them through a shared version-aware editor. Route guards cover the account area and unsaved drafts.</td>
+</tr>
+<tr>
+<td>Communication with Back-End</td>
+<td align="right">30%</td>
+<td align="right">9.5</td>
+<td>All 41 CW1 business method/path combinations driven from the UI and recorded in <code>evidence/api-coverage.json</code>, with combined query parameters, Bearer tokens, If-Match versions and JSON bodies across GET, POST, PUT, PATCH and DELETE.</td>
+</tr>
+<tr>
+<td>Usability</td>
+<td align="right">20%</td>
+<td align="right">9.0</td>
+<td>The discovery-to-contribution workflow completes without developer guidance. Loading, empty, error and pending states are implemented, validation text is field-attached, and axe reports zero violations across fifteen recorded states.</td>
+</tr>
+<tr>
+<td>Submission package</td>
+<td align="right">10%</td>
+<td align="right">9.0</td>
+<td>Frontend ZIP, source listing, endpoint summary, application documentation, testing summary, design and AI record, and the completed workbook. A clean-directory npm ci, build and unit run return exit code zero.</td>
+</tr>
+</tbody></table>
+<h2>Evidence</h2>
+<p>The workbook marks correspond to the mechanisms and results recorded in the Testing Summary: <code>evidence/browser-results.json</code> for the acceptance scenarios, <code>evidence/extended-browser-results.json</code> and <code>evidence/journey-browser-results.json</code> for the later journeys, <code>evidence/unit-tests.txt</code> for the component and service assertions, and <code>evidence/accessibility-*.json</code> for the axe and contrast runs. Screenshots for the main states sit in <code>evidence/</code>.</p>
+<h2>Marks held below the maximum</h2>
+<p>Two criteria carry 9.0. Usability: the automated accessibility run covers Chromium at three widths, and no screen-reader session was recorded. Submission package: the application runs as a local preview; a hosted deployment would add operational evidence. The three criteria at 9.5 carry complete feature and evidence coverage; a small residue sits in the city-level ETag inherited from CW1 and in page classes that still hold more logic than a smaller component split would.</p>
+</body></html>

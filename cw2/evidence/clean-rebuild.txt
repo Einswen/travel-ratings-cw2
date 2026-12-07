@@ -43,7 +43,7 @@ chunk-YC2W62TD.js   | -             | 698 bytes |               698 bytes
 
 Application bundle generation complete. [2.004 seconds] - 2026-12-04T16:15:24.882Z
 
-Output location: <project>/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend/dist/travel-ratings-web
+Output location: /Users/einswen/Documents/全栈/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend/dist/travel-ratings-web
 
 
 npm run test:ci
@@ -54,20 +54,20 @@ npm run test:ci
 ❯ Building...
 ✔ Building...
 Initial chunk files              | Names                         |  Raw size
-styles.css                       | styles                        |  49.16 kB |
-spec-app-core-core.js            | spec-app-core-core            |  39.45 kB |
-spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB |
-chunk-NPLI7ANM.js                | -                             |  12.02 kB |
-chunk-RSTWSNOR.js                | -                             |   4.75 kB |
-init-testbed.js                  | init-testbed                  |   1.21 kB |
-vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes |
+styles.css                       | styles                        |  49.16 kB | 
+spec-app-core-core.js            | spec-app-core-core            |  39.45 kB | 
+spec-app-shared-review-editor.js | spec-app-shared-review-editor |  20.13 kB | 
+chunk-NPLI7ANM.js                | -                             |  12.02 kB | 
+chunk-RSTWSNOR.js                | -                             |   4.75 kB | 
+init-testbed.js                  | init-testbed                  |   1.21 kB | 
+vitest-mock-patch.js             | vitest-mock-patch             | 974 bytes | 
 
                                  | Initial total                 | 127.69 kB
 
 Application bundle generation complete. [0.619 seconds] - 2026-12-04T16:15:26.047Z
 
 
- RUN  v4.1.12 <project>/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend
+ RUN  v4.1.12 /Users/einswen/Documents/全栈/cw2/runtime/archive-rebuild-ip67da1k/Travel_Ratings_Frontend
 
 
  Test Files  2 passed (2)

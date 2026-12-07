@@ -34,5 +34,5 @@ chunk-YC2W62TD.js   | -             | 698 bytes |               698 bytes
 
 Application bundle generation complete. [1.489 seconds] - 2026-12-04T16:11:37.658Z
 
-Output location: <project>/cw2/frontend/dist/travel-ratings-web
+Output location: /Users/einswen/Documents/全栈/cw2/frontend/dist/travel-ratings-web
 

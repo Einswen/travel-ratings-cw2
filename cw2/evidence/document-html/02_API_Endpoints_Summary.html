@@ -1,0 +1,621 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>02_API_Endpoints_Summary</title><style>
+@page { size: A4; margin: 19mm 16mm 19mm; }
+*{box-sizing:border-box}body{font:10.4pt/1.52 Arial,'PingFang SC',sans-serif;color:#182131;margin:0;background:#fff}
+h1{font-size:25pt;line-height:1.12;letter-spacing:-.5pt;margin:0 0 16pt;color:#243a78}h2{font-size:15pt;line-height:1.22;margin:22pt 0 9pt;break-after:avoid}h3{font-size:11.5pt;margin:15pt 0 6pt;break-after:avoid}
+p{margin:0 0 9pt;orphans:3;widows:3}ul,ol{padding-left:18pt;margin:8pt 0 12pt}li{margin-bottom:5pt}a{color:#243a78;text-decoration:none;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin:12pt 0 17pt;table-layout:fixed}th,td{border:1px solid #cdd3df;padding:6pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf0f8;text-align:left;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}
+code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
+</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>API Endpoints Summary</h1>
+<h2>Purpose and scope</h2>
+<p>The Travel Ratings frontend is an Angular application served from <code>http://127.0.0.1:4200</code>. It calls the CW1 Flask and MongoDB API through the same-origin prefix <code>/api/v1</code>, which the development server and the production preview proxy to <code>http://127.0.0.1:5002</code>. Keeping the API on the frontend origin removes the need for broad CORS permissions on the existing backend.</p>
+<p>The frontend exercises <strong>41 business method/path combinations</strong>. Each one is reached by a user action in the application and observed in the browser request log.</p>
+<h2>Changes since CW1</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Endpoints</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Added</td>
+<td>None</td>
+<td>No endpoint was added for CW2</td>
+</tr>
+<tr>
+<td>Modified</td>
+<td>None</td>
+<td>No endpoint was changed for CW2</td>
+</tr>
+<tr>
+<td>Reused</td>
+<td>41 method/path combinations</td>
+<td>Every CW1 business endpoint is used by the interface</td>
+</tr>
+</tbody></table>
+<p>Backend source: <code>Travel_Ratings_Runtime_Support.zip</code>.</p>
+<h2>Endpoint index</h2>
+<h3>Service and authentication</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/health</code></td>
+<td>Service and database availability</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/register</code></td>
+<td>Create an account and return it</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/login</code></td>
+<td>Verify credentials and issue an expiring JWT</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/auth/logout</code></td>
+<td>Revoke the current token server-side</td>
+<td>Authenticated</td>
+</tr>
+</tbody></table>
+<h3>Accounts</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/users</code></td>
+<td>Paginated account directory</td>
+<td>Administrator</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/users/me</code></td>
+<td>Restore the current identity</td>
+<td>Authenticated</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/users/me</code></td>
+<td>Update the display name</td>
+<td>Authenticated</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/users/me</code></td>
+<td>Deactivate the account and end its sessions</td>
+<td>Authenticated; administrator self-deactivation refused</td>
+</tr>
+</tbody></table>
+<h3>Cities</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/cities</code></td>
+<td>Paginated city list with name and country filters</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/cities</code></td>
+<td>Create a city</td>
+<td>Administrator</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/cities/{city_id}</code></td>
+<td>City with its embedded places</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/cities/{city_id}</code></td>
+<td>Partial update of an existing city</td>
+<td>Administrator; If-Match</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/cities/{city_id}</code></td>
+<td>Replace the editable city fields, keeping nested places</td>
+<td>Administrator; If-Match</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/cities/{city_id}</code></td>
+<td>Delete the city and its nested records</td>
+<td>Administrator; If-Match</td>
+</tr>
+</tbody></table>
+<h3>Places</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/cities/{city_id}/places</code></td>
+<td>City-scoped place list with filters</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/cities/{city_id}/places</code></td>
+<td>Create a place inside a city</td>
+<td>Administrator</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/cities/{city_id}/places/{place_id}</code></td>
+<td>Place detail with rating summary</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>/cities/{city_id}/places/{place_id}</code></td>
+<td>Partial update of a place</td>
+<td>Administrator; If-Match</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/cities/{city_id}/places/{place_id}</code></td>
+<td>Replace the editable place fields</td>
+<td>Administrator; If-Match</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/cities/{city_id}/places/{place_id}</code></td>
+<td>Delete a place and its reviews</td>
+<td>Administrator; If-Match</td>
+</tr>
+</tbody></table>
+<h3>Reviews</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>.../places/{place_id}/reviews</code></td>
+<td>Paginated reviews with date or rating ordering</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>.../places/{place_id}/reviews</code></td>
+<td>Publish a review</td>
+<td>Authenticated</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>.../reviews/{review_id}</code></td>
+<td>Single review with its version</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>.../reviews/{review_id}</code></td>
+<td>Partial update of rating or comment</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>.../reviews/{review_id}</code></td>
+<td>Replace rating and comment</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>.../reviews/{review_id}</code></td>
+<td>Delete a review and its replies and likes</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+</tbody></table>
+<h3>Replies and helpful votes</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>.../reviews/{review_id}/replies</code></td>
+<td>Paginated discussion</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>.../reviews/{review_id}/replies</code></td>
+<td>Add a reply</td>
+<td>Authenticated</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>.../replies/{reply_id}</code></td>
+<td>Single reply with its version</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PATCH</td>
+<td><code>.../replies/{reply_id}</code></td>
+<td>Partial update of reply text</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>.../replies/{reply_id}</code></td>
+<td>Replace reply text</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>.../replies/{reply_id}</code></td>
+<td>Delete a reply</td>
+<td>Author or administrator; If-Match</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>.../reviews/{review_id}/likes</code></td>
+<td>Helpful-vote collection</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>.../reviews/{review_id}/likes/me</code></td>
+<td>Mark helpful; repeated calls return the existing vote</td>
+<td>Authenticated; If-Match</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>.../reviews/{review_id}/likes/me</code></td>
+<td>Remove the helpful vote; repeated calls stay successful</td>
+<td>Authenticated; If-Match</td>
+</tr>
+</tbody></table>
+<h3>Discovery and analytics</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Purpose</th>
+<th>Access</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GET</td>
+<td><code>/places</code></td>
+<td>Cross-city place search with combined filters, sorting and pagination</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/cities/nearby</code></td>
+<td>Cities within a radius, with measured distance</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/analytics/rankings</code></td>
+<td>Mean rating above a review threshold</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/analytics/summary</code></td>
+<td>Totals, category counts and the global star distribution</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/analytics/trends</code></td>
+<td>Period averages, rolling mean and cumulative count</td>
+<td>Public</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/admin/audit</code></td>
+<td>Paginated mutation history</td>
+<td>Administrator</td>
+</tr>
+</tbody></table>
+<p><code>...</code> expands to <code>/api/v1/cities/{city_id}/places/{place_id}</code>.</p>
+<h2>Request and response conventions</h2>
+<h3>Pagination</h3>
+<p>List endpoints return the same envelope:</p>
+<pre><code class="language-json">{ &quot;data&quot;: [], &quot;page&quot;: 1, &quot;page_size&quot;: 10, &quot;total&quot;: 100, &quot;pages&quot;: 10 }
+</code></pre>
+<p><code>page</code> starts at 1 and is bounded at 1,000,000; <code>page_size</code> is bounded at 1–100. The city catalog asks for <code>page_size=100</code> and walks every page, so a dataset larger than one page stays selectable.</p>
+<h3>Filtering and ordering</h3>
+<p><code>GET /places</code> accepts <code>q</code>, <code>country</code>, <code>category</code>, <code>min_rating</code>, <code>max_rating</code>, <code>accessible</code>, <code>sort</code>, <code>order</code>, <code>page</code> and <code>page_size</code>. <code>sort</code> accepts <code>name</code>, <code>rating</code> or <code>review_count</code>; <code>order</code> accepts <code>asc</code> or <code>desc</code>. An inverted <code>min_rating</code>/<code>max_rating</code> pair is rejected with 400 before the request leaves the browser. <code>GET /cities</code> accepts <code>name</code>, <code>country</code>, <code>sort</code> (<code>name</code> or <code>country</code>), <code>order</code>, <code>page</code> and <code>page_size</code>.</p>
+<h3>Authentication</h3>
+<p>Protected requests carry <code>Authorization: Bearer &lt;token&gt;</code>. The interceptor attaches the header only to the application&#39;s own <code>/api/v1/</code> prefix. Tokens expire after one hour; logout adds the token identifier to a revocation collection, and a protected 401 clears the local session.</p>
+<h3>Conditional requests</h3>
+<p>A resource response carries a strong ETag derived from the parent city&#39;s <code>version</code>. Mutations send the version the user read:</p>
+<pre><code>PATCH /api/v1/cities/{city_id}/places/{place_id}/reviews/{review_id}
+If-Match: &quot;3&quot;
+Content-Type: application/json
+
+{&quot;rating&quot;: 5}
+</code></pre>
+<ul>
+<li>A stale <code>If-Match</code> returns <strong>412</strong> before any change.</li>
+<li>A concurrent replacement of the same city document returns <strong>409</strong>.</li>
+<li>A successful mutation returns the new ETag and increments the version.</li>
+</ul>
+<p>Because the ETag belongs to the city document, a change elsewhere in the same city can also reject a review edit. The interface treats that case as a version conflict: the draft stays in the form and the user reloads the saved representation explicitly.</p>
+<h3>Errors</h3>
+<p>Error responses use one shape:</p>
+<pre><code class="language-json">{&quot;error&quot;: {&quot;status&quot;: 400, &quot;message&quot;: &quot;page must be an integer from 1 to 1000000.&quot;}}
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>400</td>
+<td>Invalid field, type, range, unknown field or malformed JSON</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing, malformed, expired or revoked token</td>
+</tr>
+<tr>
+<td>403</td>
+<td>Role or ownership refusal</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Unknown identifier, including a child requested under the wrong parent</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Capacity limit or concurrent document replacement</td>
+</tr>
+<tr>
+<td>412</td>
+<td><code>If-Match</code> does not match the current version</td>
+</tr>
+<tr>
+<td>413</td>
+<td>City document exceeds the 15 MiB application limit</td>
+</tr>
+<tr>
+<td>415</td>
+<td>Request body is not JSON</td>
+</tr>
+<tr>
+<td>503</td>
+<td>MongoDB unavailable</td>
+</tr>
+</tbody></table>
+<p>The interface maps these to user-facing states: 400 shows the API message next to the form, 401 opens sign-in, 403 explains the permission, 404 offers a return path, 409 and 412 preserve the draft, and network or 5xx errors offer an explicit retry.</p>
+<h2>Representative exchanges</h2>
+<p>Captured from the running application and API. Identifiers and timings differ between runs.</p>
+<p><strong>Combined search</strong> <code>GET /api/v1/places?country=Japan&amp;category=Museum&amp;q=Museum&amp;min_rating=1&amp;max_rating=5&amp;sort=rating&amp;order=desc&amp;page_size=1</code></p>
+<pre><code class="language-json">{
+  &quot;data&quot;: [{
+    &quot;_id&quot;: &quot;080b13b3ffac961636614f36&quot;,
+    &quot;name&quot;: &quot;Kyoto Art and Memory Museum&quot;,
+    &quot;city_id&quot;: &quot;a284c9dc5cf9a4933816e721&quot;,
+    &quot;city_name&quot;: &quot;Kyoto&quot;,
+    &quot;country&quot;: &quot;Japan&quot;,
+    &quot;category&quot;: &quot;Museum&quot;,
+    &quot;average_rating&quot;: 3.0,
+    &quot;review_count&quot;: 4,
+    &quot;star_distribution&quot;: {&quot;1&quot;: 0, &quot;2&quot;: 2, &quot;3&quot;: 1, &quot;4&quot;: 0, &quot;5&quot;: 1},
+    &quot;accessible&quot;: true,
+    &quot;price_level&quot;: 2
+  }],
+  &quot;page&quot;: 1, &quot;page_size&quot;: 1, &quot;total&quot;: 2, &quot;pages&quot;: 2
+}
+</code></pre>
+<p><code>average_rating</code>, <code>review_count</code> and <code>star_distribution</code> are computed by the aggregation pipeline, so the client displays values the server currently holds.</p>
+<p><strong>Nearby cities</strong> <code>GET /api/v1/cities/nearby?longitude=-0.1276&amp;latitude=51.5072&amp;radius_km=1</code></p>
+<pre><code class="language-json">{
+  &quot;data&quot;: [{
+    &quot;_id&quot;: &quot;5f549ce696b8f77ff0f3f6a9&quot;,
+    &quot;name&quot;: &quot;London&quot;,
+    &quot;country&quot;: &quot;United Kingdom&quot;,
+    &quot;distance_metres&quot;: 29.674974115038708
+  }]
+}
+</code></pre>
+<p><code>distance_metres</code> comes from <code>$geoNear</code>; the interface converts it to kilometres for display and keeps the coordinate link for the map.</p>
+<p><strong>Rating trend</strong> <code>GET /api/v1/analytics/trends?category=Museum&amp;interval=month</code></p>
+<pre><code class="language-json">{
+  &quot;data&quot;: [
+    {&quot;category&quot;: &quot;Museum&quot;, &quot;period&quot;: &quot;2026-01-01T00:00:00&quot;, &quot;review_count&quot;: 85,
+     &quot;average_rating&quot;: 3.329, &quot;rolling_average_rating&quot;: 3.329, &quot;cumulative_reviews&quot;: 85},
+    {&quot;category&quot;: &quot;Museum&quot;, &quot;period&quot;: &quot;2026-02-01T00:00:00&quot;, &quot;review_count&quot;: 70,
+     &quot;average_rating&quot;: 3.2, &quot;rolling_average_rating&quot;: 3.265, &quot;cumulative_reviews&quot;: 155}
+  ]
+}
+</code></pre>
+<p><strong>Sign in</strong> <code>POST /api/v1/auth/login</code></p>
+<pre><code class="language-json">{&quot;username&quot;: &quot;alice&quot;, &quot;password&quot;: &quot;CourseworkAlice!2026&quot;}
+</code></pre>
+<pre><code class="language-json">{
+  &quot;access_token&quot;: &quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…&quot;,
+  &quot;token_type&quot;: &quot;Bearer&quot;,
+  &quot;expires_in&quot;: 3600,
+  &quot;user&quot;: {&quot;_id&quot;: &quot;dabd1db8d35ab13106274f61&quot;, &quot;username&quot;: &quot;alice&quot;, &quot;display_name&quot;: &quot;Alice&quot;, &quot;role&quot;: &quot;user&quot;}
+}
+</code></pre>
+<p><strong>Publish a review</strong> <code>POST /api/v1/cities/{city_id}/places/{place_id}/reviews</code></p>
+<pre><code class="language-json">{&quot;rating&quot;: 4, &quot;comment&quot;: &quot;Quiet galleries and a good café on the ground floor.&quot;}
+</code></pre>
+<p>Response <code>201 Created</code> with <code>Location: /api/v1/cities/{city_id}/places/{place_id}/reviews/{review_id}</code> and <code>ETag: &quot;1&quot;</code>.</p>
+<p><strong>Stale edit</strong> <code>PATCH /api/v1/cities/{city_id}/places/{place_id}/reviews/{review_id}</code> with <code>If-Match: &quot;0&quot;</code> while the resource is at version 1:</p>
+<pre><code class="language-json">{&quot;error&quot;: {&quot;message&quot;: &quot;If-Match does not match the current resource version.&quot;, &quot;status&quot;: 412}}
+</code></pre>
+<p>The same request with <code>If-Match: &quot;1&quot;</code> returns <code>200 OK</code>, the updated review and <code>ETag: &quot;2&quot;</code>.</p>
+<p><strong>Validation refusal</strong> <code>GET /api/v1/cities?page=0</code></p>
+<pre><code class="language-json">{&quot;error&quot;: {&quot;message&quot;: &quot;page must be an integer from 1 to 1000000.&quot;, &quot;status&quot;: 400}}
+</code></pre>
+<p><strong>Missing credentials</strong> <code>GET /api/v1/users/me</code> without a token</p>
+<pre><code class="language-json">{&quot;error&quot;: {&quot;message&quot;: &quot;Supply an Authorization: Bearer token.&quot;, &quot;status&quot;: 401}}
+</code></pre>
+<h2>Data models</h2>
+<p>The frontend types every response. Identifiers and timestamps stay strings at the HTTP boundary; <code>utcTimestamp</code> marks the API&#39;s zone-less UTC datetimes before browser formatting.</p>
+<pre><code class="language-ts">interface Page&lt;T&gt; { data: T[]; page: number; page_size: number; total: number; pages: number; }
+
+interface City {
+  _id: string; name: string; country: string; description?: string;
+  location?: { type: &#39;Point&#39;; coordinates: [number, number] };
+  image_url?: string; version: number; places?: Place[]; distance_metres?: number;
+}
+
+interface Place {
+  _id: string; city_id: string; city_name: string; country: string;
+  name: string; category: string; address: string; description: string;
+  image_url?: string; accessible?: boolean; price_level?: number;
+  average_rating: number | null; review_count: number;
+  star_distribution: Record&lt;string, number&gt;;
+  location?: { type: &#39;Point&#39;; coordinates: [number, number] };
+}
+
+interface Review {
+  _id: string; user_id: string; rating: number; comment: string;
+  created_at: string; updated_at?: string; replies: Reply[]; likes: { user_id: string }[];
+}
+
+interface Reply { _id: string; user_id: string; text: string; created_at: string; }
+
+interface Login { access_token: string; expires_in: number; user: User; }
+</code></pre>
+<p>Place summaries and place details share one type; the detail route adds <code>reviews</code>.</p>
+<h2>Integration guide</h2>
+<ol>
+<li><strong>Session.</strong> <code>GET /users/me</code> on startup restores identity from the token; a failed restore clears the local session. Login stores the token and its expiry in <code>sessionStorage</code> for the tab. Logout calls <code>POST /auth/logout</code> before clearing local state.</li>
+<li><strong>Discovery.</strong> The URL holds the query. <code>parseFilters</code> validates it, the debounced form writes back to the URL, and <code>switchMap</code> cancels the previous request. The card list keeps its last successful page while a new one loads, and pagination writes the page into the same state so the detail return link can restore it.</li>
+<li><strong>Contribution.</strong> A review write loads the individual review and its ETag, then sends <code>If-Match</code>. 412 and 409 keep the draft and offer an explicit reload; a successful write refreshes both the review list and the place summary, so the average and count come from the server.</li>
+<li><strong>Administration.</strong> The destination desk lists cities and the selected city&#39;s places, and sends <code>PATCH</code> for changed fields or <code>PUT</code> for a full replacement. Every editor captures its ETag when it opens, keeps the draft after a stale response, and offers a reload. The account directory and audit log read <code>GET /users</code> and <code>GET /admin/audit</code>.</li>
+</ol>
+<h2>Coverage evidence</h2>
+<p>All 41 combinations were observed from Angular pages across three recorded browser suites (baseline, extended and journey). <code>evidence/api-coverage.json</code> records the method, path and observation for each; <code>scripts/audit_api_coverage.py</code> compares the browser request logs against the CW1 route map and reports 41/41.</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Baseline</td>
+<td>Discovery, detail, review create/edit/delete, ownership, conditional requests, insights, layout and keyboard</td>
+</tr>
+<tr>
+<td>Extended</td>
+<td>Cities, nearby, replies, helpful votes, profile lifecycle, administrator city/place/account/audit</td>
+</tr>
+<tr>
+<td>Journeys</td>
+<td>Catalog pagination, photograph fallback, period labels, range validation, empty-page recovery, return navigation</td>
+</tr>
+</tbody></table>
+<h2>External resources and packages</h2>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Owner or package</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Angular</td>
+<td>@angular/*</td>
+<td>Framework, forms, HTTP, dependency injection, router</td>
+</tr>
+<tr>
+<td>RxJS</td>
+<td>rxjs</td>
+<td>Request composition, cancellation, shared catalog</td>
+</tr>
+<tr>
+<td>Vitest and jsdom</td>
+<td>vitest, jsdom, @angular/build</td>
+<td>Component and HTTP-contract tests</td>
+</tr>
+<tr>
+<td>Playwright</td>
+<td>playwright</td>
+<td>Browser acceptance automation</td>
+</tr>
+<tr>
+<td>axe-core</td>
+<td>@axe-core/playwright</td>
+<td>Accessibility checks on recorded states</td>
+</tr>
+<tr>
+<td>Nunito</td>
+<td>Vernon Adams, Cyreal, Jacques Le Bailly; SIL Open Font License</td>
+<td>Self-hosted rounded typography</td>
+</tr>
+<tr>
+<td>Unsplash photography</td>
+<td>Unsplash License</td>
+<td>Six category covers; source URLs and hashes in <code>public/photos/SOURCES.json</code></td>
+</tr>
+<tr>
+<td>Wikimedia Commons photography</td>
+<td>Wikimedia contributors</td>
+<td>One licensed photograph per fixture city; author, licence and file page per image in <code>public/photos/cities/SOURCES.json</code></td>
+</tr>
+<tr>
+<td>OpenStreetMap</td>
+<td>OpenStreetMap contributors</td>
+<td>Coordinate link opened in a separate tab</td>
+</tr>
+<tr>
+<td>Project SVG sprite</td>
+<td>Original work</td>
+<td>Navigation and task icons</td>
+</tr>
+</tbody></table>
+<p>Runtime dependencies are Angular, RxJS, Vitest, Playwright and axe-core; the interface runs without an API key. Seed data carries map-image URLs inherited from CW1; scenic photographs cover those legacy URLs, and custom saved photo URLs render with a local fallback when the image fails.</p>
+</body></html>

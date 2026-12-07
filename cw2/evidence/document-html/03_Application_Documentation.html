@@ -1,0 +1,152 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>03_Application_Documentation</title><style>
+@page { size: A4; margin: 19mm 16mm 19mm; }
+*{box-sizing:border-box}body{font:10.4pt/1.52 Arial,'PingFang SC',sans-serif;color:#182131;margin:0;background:#fff}
+h1{font-size:25pt;line-height:1.12;letter-spacing:-.5pt;margin:0 0 16pt;color:#243a78}h2{font-size:15pt;line-height:1.22;margin:22pt 0 9pt;break-after:avoid}h3{font-size:11.5pt;margin:15pt 0 6pt;break-after:avoid}
+p{margin:0 0 9pt;orphans:3;widows:3}ul,ol{padding-left:18pt;margin:8pt 0 12pt}li{margin-bottom:5pt}a{color:#243a78;text-decoration:none;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin:12pt 0 17pt;table-layout:fixed}th,td{border:1px solid #cdd3df;padding:6pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf0f8;text-align:left;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}
+code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
+</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>Application Documentation</h1>
+<h2>Main workflow</h2>
+<p>Travel Ratings lets a traveller narrow a synthetic place directory, compare a shortlist and contribute a review through an authenticated account. Public browsing remains available before login. The navigation contains Explore, Compare and Rating insights; account access is always visible.</p>
+<h2>Explore</h2>
+<p>Search matches place names, which include their city in the supplied fixtures. Country, category, minimum rating and step-free access can be combined. Sorting is available by name, mean rating or review count, in either direction. Filters take effect after a short typing delay and reset pagination to page one.</p>
+<p>The URL records the active filters. It can be bookmarked or shared, and the detail page&#39;s return link reconstructs the same state. Reset filters removes the query state. An empty result offers recovery actions. Pagination uses server totals.</p>
+<p>Each place shows category, country, city, name, rating evidence, address, access and price level. The comparison button toggles selection and announces the outcome. A full shortlist retains existing choices and asks the user to remove one before adding another.</p>
+<p>The storybook interface presents each listing as a photographic postcard. Photographs provide travel scenery and category covers. Quick choices such as A cosy café and A breath of fresh air select the corresponding category through the same URL-based search state. The photographs and icon sprite are stored locally under public/photos and public/art, and the rounded Nunito font is self-hosted with its SIL Open Font License.</p>
+<h2>Compare</h2>
+<p>Up to three selections persist in browser local storage. The saved values identify records; opening or refreshing the comparison requests their current data. The table compares location, category, average and count, access, price and address. On narrow screens, the labelled table region scrolls horizontally without forcing the whole page to overflow.</p>
+<p>An unavailable record is shown individually and can be removed. Clear comparison removes the shortlist. The comparison is a factual juxtaposition, not an invented score or automatically selected winner.</p>
+<h2>Place details and reviews</h2>
+<p>The detail route is <code>/places/{cityId}/{placeId}</code>. It presents the description, practical facts, an optional external coordinates link, review distribution and paginated reviews. Contributors are shown as the current user or a stable shortened traveller identifier because the API does not expose public display names in review responses.</p>
+<p>Read-only replies are available through native disclosure controls. Review ordering can switch between newest and highest rating. Write a review opens an inline form; signed-out visitors are directed to sign in and returned to the place after authentication.</p>
+<p>The review form accepts an integer from one to five and non-empty text up to 2,000 characters. Pending controls prevent duplicate clicks. Editing loads the current representation and version. The server rejects a stale version, and the editor retains the draft with an explicit recovery action. Cancelling a dirty editor or leaving its route asks before discarding changes.</p>
+<p>The author or an administrator can delete a review. Inline confirmation identifies that the review and its replies will be removed. The server verifies permission and version. A successful creation, edit or deletion refreshes the review list and place rating summary.</p>
+<h2>Rating insights</h2>
+<p>Select a category, minimum review count and monthly or quarterly trend interval. Rankings show the mean together with the review count and link to the place. A threshold can remove all rankings; the empty state explains how to broaden it.</p>
+<p>The chart compares observed-period averages with a three-observed-period rolling average. Missing periods stay absent from the series. The API computes these values; the UI maps them to a fixed one-to-five rating scale. Read the trend data exposes the exact period, review count, mean and rolling mean. Period labels and interval boundaries use UTC.</p>
+<h2>Accounts</h2>
+<p>Registration needs a display name, a username of 3-40 lowercase letters/numbers/underscores and a password of 10-128 characters. Registration creates the account and signs in. Login returns to a validated internal destination. No password is stored by the frontend.</p>
+<p>The tab stores its token and expiry in session storage and validates a restored session with the server. The Account route displays verified profile details and signs out through server-side token revocation. Another user&#39;s token cannot authorise modification of a contribution whose ID it knows.</p>
+<h2>Developer reference</h2>
+<table>
+<thead>
+<tr>
+<th>File / class</th>
+<th>Public operations and purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ApiService</td>
+<td>places(filters), place(cityId,placeId), reviews(...), review(...), addReview(...), updateReview(...,etag), deleteReview(...,etag), rankings(...), trends(...). Each returns a finite typed Observable. catalog$ shares catalog metadata.</td>
+</tr>
+<tr>
+<td>AuthService</td>
+<td>restore(), login(), register(), logout(), clear(), token(). Signals expose verified user and session notice.</td>
+</tr>
+<tr>
+<td>authInterceptor</td>
+<td>Restricts credential attachment to the local API and handles protected 401 responses.</td>
+</tr>
+<tr>
+<td>accountGuard</td>
+<td>Redirects an anonymous account-route visit to sign-in with a safe return destination.</td>
+</tr>
+<tr>
+<td>parseFilters</td>
+<td>Converts untrusted route parameters to a bounded typed Filters object.</td>
+</tr>
+<tr>
+<td>remote</td>
+<td>Emits loading, then a ready value or a recoverable error state.</td>
+</tr>
+<tr>
+<td>errorMessage / isVersionConflict</td>
+<td>Translate known HTTP states while distinguishing capacity and version conflicts.</td>
+</tr>
+<tr>
+<td>SelectionService</td>
+<td>has(), toggle(), remove(), clear(); signals expose the ordered bounded shortlist and feedback.</td>
+</tr>
+<tr>
+<td>ReviewEditor</td>
+<td>load(), save(), requestCancel(), hasDraft(); inputs identify the place and optional review; saved/cancelled outputs notify the page.</td>
+</tr>
+<tr>
+<td>DetailPage</td>
+<td>refresh(), canEdit(), openEditor(), prepareDelete(), deleteReview(), canLeave(); coordinates page state and mutation feedback.</td>
+</tr>
+<tr>
+<td>ExplorePage</td>
+<td>URL/form synchronisation, combined query requests, retry, reset and pagination.</td>
+</tr>
+<tr>
+<td>ComparePage</td>
+<td>Per-record fresh reads, selection changes and refresh.</td>
+</tr>
+<tr>
+<td>InsightsPage</td>
+<td>Category/threshold/interval request bundle and chart geometry.</td>
+</tr>
+</tbody></table>
+<p><code>models.ts</code> documents the public representations. <code>theme.css</code> owns shared colour, spacing, type, state and responsive styles. <code>app.routes.ts</code> owns titles, lazy routes and guards. Standalone imports make each page&#39;s template dependencies explicit.</p>
+<h2>Runtime and reproducibility</h2>
+<p>See the project README for exact commands. The API runner and seed use database <code>travel_ratings_cw2</code> at MongoDB port 27019. The API is on port 5002 and the frontend on 4200. The CW1 database on port 27018 stays separate. To use a different environment, configure the runner and proxy deliberately and keep the <code>/api/v1</code> path contract.</p>
+<p>The frontend requires Node.js 24 and its lockfile dependencies. <code>npm ci</code>, <code>npm run build</code>, <code>npm run test:ci</code> and <code>npm run verify:browser</code> provide the repeatable workflow. The production preview is a local Node HTTP server, not a hosted deployment. A public deployment would need a production API process, HTTPS, managed secrets and persistent database operations.</p>
+<h2>Accessibility and current scope</h2>
+<p>The implementation provides native labelled forms, field-associated validation, visible focus, a skip link, status feedback, native disclosures, semantic table headers and an exact text equivalent for the chart. The testing summary lists the routes and viewports checked.</p>
+<p>The interface covers review contributions, replies, helpful votes, profile editing and account deactivation, plus the administrator destination desk, account directory and audit view. The application runs as a local preview over the CW1 API.</p>
+<h2>Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Service unavailable</td>
+<td>Start MongoDB, then the API runner; confirm <code>/api/v1/health</code> on port 5002.</td>
+</tr>
+<tr>
+<td>Empty directory on first start</td>
+<td>Run the non-destructive seed script against the CW2 database.</td>
+</tr>
+<tr>
+<td>Sign-in fails after API restart</td>
+<td>Sign in again; without a configured stable secret, existing tokens expire across restarts.</td>
+</tr>
+<tr>
+<td>A review changed since opening</td>
+<td>Copy the draft if needed, load the latest version explicitly, then apply the intended change.</td>
+</tr>
+<tr>
+<td>Browser automation lacks Chromium</td>
+<td>Run <code>npx playwright install chromium</code> from frontend/.</td>
+</tr>
+<tr>
+<td>Port 4200 is occupied</td>
+<td>Run either development server or production preview, not both.</td>
+</tr>
+</tbody></table>
+<p>AI contribution is documented in the Design and Development document and its conversation appendix.</p>
+<h2>City journeys and nearby search</h2>
+<p>Open Cities to search by city name or country, select ordering, and page through destinations. A city opens its own paginated place collection. Nearby search accepts latitude, longitude and radius, then displays cities with kilometre distances and links to their places.</p>
+<h2>Discussions and helpful reviews</h2>
+<p>Open Replies below a review to load its discussion and paginate the replies. Sign in to post a reply or mark a review helpful. Reply owners and administrators can edit or delete replies. The save method chooses a partial update or full text replacement. Review editing also supports both methods. A changed version preserves input and requires reloading the saved representation before retrying. Navigation warns about unsaved reply drafts.</p>
+<h2>Profile and account lifecycle</h2>
+<p>Your account offers an editable display name, sign-out and, for ordinary accounts, deactivation. Deactivation signs out the account and keeps contributions attached to a stable deactivated identity. Administrators have a Destination desk link and cannot deactivate their own administrator account through the existing API.</p>
+<h2>Administrator destination desk</h2>
+<p>Destinations lists cities and the selected city&#39;s places. Add or edit with named form fields for names, country/category, description, address, coordinates, image URL, access and price. Save changed fields uses PATCH; replace editable details uses PUT and removes optional fields left blank. Updates retain nested children according to CW1&#39;s contract. Delete actions explain cascading removal and require confirmation. Version conflicts retain the form draft and offer Reload saved details.</p>
+<p>Accounts and Activity show paginated server collections. The desk also displays the current service connection. Server authorization protects these capabilities independently of route guards.</p>
+<h2>Photograph sources</h2>
+<p>Category covers and destination photographs are self-hosted under <code>public/photos</code>. <code>SOURCES.json</code> carries the Unsplash URLs, hashes and licence for the six covers; <code>cities/SOURCES.json</code> carries the author, licence and Commons file page for each destination photograph. The bundled images need no runtime image-provider request. A saved custom image URL loads from its configured origin and falls back to the destination or category photograph, then to the local cover. Nunito is self-hosted under its SIL Open Font License.</p>
+<h2>Live filtering</h2>
+<p>Place filtering updates the results in place. Country, category, rating, access and ordering choices apply immediately; search typing waits 300 ms. While new results load, the current cards remain visible with an Updating places indicator. Filtering and pagination keep the viewport position. The URL retains the meaningful query so results remain shareable and recoverable on refresh. Requests superseded by a later filter are cancelled. A failed update retains the previous results and offers Try again.</p>
+<h2>Updated photos, metadata and connected navigation</h2>
+<p>Saving a custom city/place Photo URL updates the public image. The same place photograph appears in global discovery, city results and place details. Unavailable images fall back to a local travel photograph. The inherited CW1 static-map URLs use scenic covers, with coordinates available through the map link.</p>
+<p>Country, city and category options refresh after confirmed changes. Every city metadata page is fetched, including cities after the first 100. Filter-option failures have a retry button. City places now support name, category, minimum/maximum rating, access and ordering. Invalid rating pairs display validation without sending the invalid request. Result pages emptied by deletion recover automatically.</p>
+<p>City browse filters, city-place filters and insights filters are encoded in URLs. The detail Back link returns to its specific origin; when opened from a result link, it also restores scroll position and focus. Signing in from a destination or reply returns to the same destination and its origin context. If a destination has been deleted, its error panel includes a return link.</p>
+<p>The bigger picture shows all-city totals, category counts and overall visitor ratings from the API. Refresh overview reloads the summary. Daily trend rows show full UTC dates; weeks show their starting date; quarters show Q1–Q4 with year. All categories draws separate category charts. Ranking counts accept whole-number ranges supported by CW1. Invalid dates remain editable with a visible validation message.</p>
+<h2>Disposable verification</h2>
+<p>Run <code>python cw2/scripts/serve_verification_api.py</code> from the repository root, then preview with <code>PORT=4201 API_URL=http://127.0.0.1:5003 npm run preview</code> from frontend. Run each browser suite with <code>WEB_URL=http://127.0.0.1:4201</code>: verify:browser, verify:extended and verify:journeys. Stop the verification API normally afterwards; its runner removes only the clone and records original-database preservation in evidence/verification-isolation.json. Normal browsing still uses port 4200 and API 5002.</p>
+</body></html>
