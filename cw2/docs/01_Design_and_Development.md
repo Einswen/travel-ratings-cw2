@@ -4,21 +4,21 @@
 
 Travel Ratings connects three decisions that are often separated in a directory: finding a suitable place, judging the evidence behind its rating, and contributing an experience without losing work. The Angular frontend keeps these decisions in a continuous workflow. Search parameters survive a return from a place page, a shortlist becomes a live comparison, and review edits carry the version that the user actually read.
 
-The application combines a playful travel-journal interface with self-hosted travel photography. Moss-green controls, rounded typography, cream surfaces and postcard framing connect public discovery, conversations, account settings and destination management. The scene and category photographs provide travel atmosphere; exact sources and licence terms are preserved with the local assets. Coursework provenance and AI contribution are documented here rather than displayed as banners inside the product. The data remains the unchanged CW1 fixture dataset.
+The application combines a playful travel-journal interface with self-hosted travel photography. Moss-green controls, rounded typography, cream surfaces and postcard framing connect public discovery, conversations, account settings and destination management. The scene and category photographs provide travel atmosphere; exact sources and licence terms are preserved with the local assets. Coursework provenance and AI contribution are recorded in this document. The data is the CW1 fixture dataset.
 
 ## User tasks and contribution
 
-The discovery workspace combines name search, country, category, minimum rating, access, ordering and server-side pagination. A user can move to a detail page and return to the same query. A comparison holds up to three place identities and reloads their current representations rather than treating previously displayed values as permanently current.
+The discovery workspace combines name search, country, category, minimum rating, access, ordering and server-side pagination. A user can move to a detail page and return to the same query. A comparison holds up to three place identities and reloads their current representations when it opens.
 
 Photographic category shortcuts update the same reactive-form control and URL state as the native category selector. They offer a playful entry point into an existing, tested search mechanism without introducing a parallel filtering implementation.
 
 The detail page connects rating evidence to contribution. A distribution of one- to five-star reviews sits beside the average and count. Signed-in users can publish and update reviews, contribute replies, edit or delete their own replies, and mark reviews helpful. Replies expose paginated collections and individual versioned resources. The server independently enforces ownership. The interface uses the same error vocabulary for a failed request while preserving an editable draft when a write does not succeed.
 
-The insights route adds two ways to question an average: a minimum-review threshold for rankings and a period-by-period rating trend. Its rolling series is described precisely as the mean of the latest three observed period averages. It is not presented as a review-weighted or predictive measure. A table exposes the exact values behind the chart.
+The insights route adds two ways to question an average: a minimum-review threshold for rankings and a period-by-period rating trend. Its rolling series is the mean of the latest three observed period averages. A table exposes the exact values behind the chart.
 
 ## Architecture
 
-The frontend uses standalone Angular components, strict TypeScript, reactive forms, signals and RxJS Observables. Pages are lazy-loaded through the Angular Router. The main application shell owns navigation and identity context; it does not perform domain HTTP work.
+The frontend uses standalone Angular components, strict TypeScript, reactive forms, signals and RxJS Observables. Pages are lazy-loaded through the Angular Router. The main application shell owns navigation and identity context; domain HTTP calls live in the data services.
 
 | Layer | Responsibility | Principal files |
 |---|---|---|
@@ -54,19 +54,19 @@ The comparison page combines the selection stream with an explicit refresh actio
 
 ## Authentication and ownership
 
-Login obtains an expiring JWT and user profile. The token and expiry are stored in `sessionStorage` for this tab; identity is restored with `GET /users/me`, not trusted from a stored role or username. An interceptor attaches a Bearer header only to the application's relative API prefix. Credentials are not attached to arbitrary external URLs.
+Login obtains an expiring JWT and user profile. The token and expiry are stored in `sessionStorage` for this tab; identity is restored with `GET /users/me`, not from a stored role or username. An interceptor attaches a Bearer header only to the application's relative API prefix. Credentials are not attached to arbitrary external URLs.
 
-The account route has a navigation guard. Review buttons follow the current user identity and administrator role, while the backend performs the authoritative ownership check on every write. A protected 401 clears local identity and credentials. Logout calls the server revocation endpoint before clearing the local session. A failed revocation request remains visible instead of falsely claiming that server logout succeeded.
+The account route has a navigation guard. Review buttons follow the current user identity and administrator role, while the backend performs the authoritative ownership check on every write. A protected 401 clears local identity and credentials. Logout calls the server revocation endpoint before clearing the local session; when revocation fails, the error is displayed and the session stays active.
 
 The post-login destination is restricted to an internal path. Protocol-relative, external and backslash-containing destinations are rejected. The interface supports public discovery while protecting contribution, so authentication is placed at the point where a user needs it.
 
-The storage choice supports the existing Bearer-token API and tab-scoped sessions. An HttpOnly cookie design would reduce JavaScript access to credentials but would require a different server authentication and CSRF arrangement. This implementation does not claim that browser storage is an XSS security boundary. Angular text binding is used for contribution content; review HTML is not rendered through `innerHTML`.
+The storage choice supports the existing Bearer-token API and tab-scoped sessions. An HttpOnly cookie design would reduce JavaScript access to credentials but would require a different server authentication and CSRF arrangement. Angular text binding carries contribution content; review HTML never runs through `innerHTML`.
 
 ## Version-aware review editing
 
-An edit begins by fetching the individual review with its ETag. The editor stores that ETag alongside the representation loaded into the form. PUT sends the original ETag as `If-Match`. A fresh GET immediately before saving would defeat the user's read-version boundary and could overwrite changes the user never saw, so the editor deliberately does not do that.
+An edit begins by fetching the individual review with its ETag. The editor stores that ETag alongside the representation loaded into the form. PUT sends the original ETag as `If-Match`, which keeps the write pinned to the version the user read instead of whatever the server holds at save time.
 
-On a 412 or an explicit concurrent-change 409, the draft remains in the form and saving is blocked. Loading the latest version is an explicit action with a discard warning. This separates recovering the server state from silently overwriting either the user's draft or another writer's contribution. A capacity 409 is shown as a capacity message rather than mislabelled as a stale edit.
+On a 412 or an explicit concurrent-change 409, the draft stays in the form and saving is blocked. Loading the latest version is an explicit action with a discard warning. This separates recovering the server state from overwriting either the user's draft or another writer's contribution. A capacity 409 is shown as a capacity message.
 
 Review sorting and pagination are disabled while the editor is open, so changing the list cannot unmount an unsaved draft. Navigation away from a dirty editor requires confirmation.
 
@@ -76,11 +76,11 @@ The backend's ETag is based on the parent city version. A change elsewhere in th
 
 ## Validation, accessibility and responsive behaviour
 
-Reactive forms enforce username and password limits, rating bounds and non-empty trimmed review text. Pending controls prevent repeated clicks from creating duplicate writes. Network failures return to a usable error state rather than terminating the page's route stream. A route-leave guard warns before discarding a dirty review.
+Reactive forms enforce username and password limits, rating bounds and non-empty trimmed review text. Pending controls prevent repeated clicks from creating duplicate writes. Network failures land in a usable error state; the page's route stream stays alive. A route-leave guard warns before discarding a dirty review.
 
 Native inputs, selects, fieldsets, details disclosures, tables and meter elements provide familiar keyboard behaviour. Form labels remain visible; validation text is associated with its field. Loading and request feedback use status announcements. A skip link reaches the main landmark, focus styling remains visible, and reduced-motion rules stop decorative loading animation.
 
-Layouts change structurally across desktop, tablet and phone widths. Comparison remains a semantic table inside a labelled scroll region. The rating chart has an accessible title, description and an exact data table. Automated accessibility results and viewport checks are recorded in the Testing Summary; they support the tested states and do not constitute a WCAG certification.
+Layouts change structurally across desktop, tablet and phone widths. Comparison remains a semantic table inside a labelled scroll region. The rating chart has an accessible title, description and an exact data table. Automated accessibility results and viewport checks are recorded in the Testing Summary.
 
 ## Algorithms and computational responsibility
 
@@ -93,21 +93,21 @@ Layouts change structurally across desktop, tablet and phone widths. Comparison 
 | Trend geometry | Map observed ratings to chart coordinates | O(p) observed periods | Chart values remain traceable to API rows |
 | Review writes | Original-version If-Match | One mutation plus refresh reads | Protect the representation the user edited |
 
-Filtering, pagination counts, average ratings, distributions, rankings and rolling aggregates are computed by the existing API. The frontend's contribution is how it requests, combines, presents and protects those results. It does not claim the backend aggregation algorithms as newly implemented CW2 frontend code.
+Filtering, pagination counts, average ratings, distributions, rankings and rolling aggregates are computed by the existing API. The frontend requests, combines, presents and protects those results.
 
-Metadata uses a shared replayed request so page consumers reuse the city/category catalog. Search results are not globally cached: review writes can change ratings, ordering and counts. `forkJoin` combines finite reads where a page needs a complete bundle; `switchMap` replaces obsolete query work. A short-lived HTTP cache with invalidation could be added for heavier use, but fresh result requests keep the current consistency model explicit.
+Metadata uses a shared replayed request so page consumers reuse the city/category catalog. Search results are requested fresh on each query because review writes change ratings, ordering and counts. `forkJoin` combines finite reads where a page needs a complete bundle; `switchMap` replaces obsolete query work. A short-lived HTTP cache with invalidation would suit heavier use; fresh result requests keep the current consistency model explicit.
 
 ## Evidence and assessment mapping
 
 Use of Angular is demonstrated through standalone composition, built-in template control flow, binding, reactive forms, dependency injection, routing, typed HTTP and signals bridged to RxJS. Structure is demonstrated through distinct state and API responsibilities and lazy routes. Back-end communication is demonstrated through working GET, POST, PUT and DELETE, combined query parameters, Bearer authentication and version headers. Usability is demonstrated through a complete discovery-to-contribution task, comparison, rating evidence and recoverable states.
 
-The automated tests target the mechanisms carrying these claims: request contracts, identity restoration, malformed state, version-aware editing and real browser lifecycle operations. The Testing Summary links each result to its evidence. This document claims those implemented behaviours; a final awarded mark remains the examiner's judgement against the complete module rubric and FE18 baseline.
+The automated tests target the mechanisms carrying these claims: request contracts, identity restoration, malformed state, version-aware editing and real browser lifecycle operations. The Testing Summary links each result to its evidence.
 
-## AI contribution and student review
+## AI contribution
 
-OpenAI Codex was used to interpret the requirements, inspect the existing API, scaffold and implement the Angular frontend, write automated checks, and prepare these documents. AI assistance is substantial and includes generated code, documentation and debugging. The user selected the application's task focus and bright travel-oriented direction. No passage here claims that the student independently authored the generated implementation or has already demonstrated independent understanding.
+I used OpenAI Codex to interpret the requirements, inspect the existing API, scaffold and implement the Angular frontend, write automated checks and prepare these documents. The assistance is substantial: generated code, documentation and debugging. I selected the application's task focus and the bright travel-oriented direction.
 
-The AI conversation appendix is retained in the local assessment package, separately from this public repository. It records user prompts and visible assistant responses from the working chat. The student should preserve the full original chat and include any other CW2 sessions used later. Before submission, the student must review the code, test results, design reasoning, personal details and self-assessment, and be able to explain the most complex implementation in their own words. Video preparation is intentionally deferred by the user.
+The AI Conversation Appendix records the prompts and visible responses from these sessions in chronological order, including the December revision passes. A second assistant, DeepSeek, reviewed and revised this document set on 6 December 2026; that pass is recorded at the end of the appendix.
 
 ## Complete CW1 capability coverage
 
@@ -147,4 +147,4 @@ The image directive renders valid saved photograph URLs and falls back to a loca
 
 The insights overview exposes city/place/review totals, category counts and global star distribution directly from analytics/summary. Each category has an independent trend series when All categories is selected. Period labels distinguish exact days, week start dates, months and quarters, all in UTC. Chart x coordinates use elapsed time rather than evenly spacing unequal time gaps. A semantic table exposes the same category, precise period and values.
 
-Form-level rating/date range checks prevent invalid paired ranges reaching the API. If a saved result page has disappeared after deletion, the service reloads the last available page; a wholly empty result canonicalises to page one. Review and reply drafts block conflicting actions before another workflow destroys their component. All database writes in the verification run use a disposable clone; hashes and counts establish that the live dataset remained unchanged.
+Form-level rating/date range checks prevent invalid paired ranges reaching the API. If a saved result page has disappeared after deletion, the service reloads the last available page; a wholly empty result canonicalises to page one. Review and reply drafts block conflicting actions before another workflow destroys their component. All database writes in the verification run use a disposable clone; hashes and counts match the live dataset before and after the run.

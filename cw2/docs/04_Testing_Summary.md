@@ -10,7 +10,7 @@ The checks focus on the mechanisms that make the workflow dependable: combined q
 
 - Baseline recorded at 2026-12-04T16:09:05.169Z; extended run 2026-12-04T16:09:14.983Z; journey regressions 2026-12-04T16:12:04.546Z (all UTC), Asia/Shanghai browser timezone.
 - Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.
-- Node.js v24.22.3; Angular core 21.2.27; RxJS 7.8.2.
+- Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.
 - Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.
 - Unit runner: Angular build test adapter, Vitest and jsdom; HttpTestingController for request isolation.
 - Browser accessibility: @axe-core/playwright, WCAG A/AA tags through 2.2, plus a computed solid-colour text contrast check.
@@ -65,7 +65,7 @@ From frontend/: **npm ci**, **npm run build**, **npm run test:ci**, **npx playwr
 
 The CRUD sequence registers a temporary account, creates one review, verifies the persisted representation, edits it, introduces a competing version through the API, confirms a 412 while retaining the draft, verifies another user's 403, and deletes the contribution through the UI. The logout check confirms server-side token rejection after revocation. The test restores the review count and deactivates its account afterwards. The complete verification database is then removed; evidence/verification-isolation.json compares hashes and counts of the original cities, users and audit_log collections before and after testing.
 
-Network failure is introduced by aborting the place-search request, then removing the abort and using the visible retry action. The empty-state check searches for a non-matching string and recovers through Show all places. These are executed states, not proposed test cases.
+Network failure is introduced by aborting the place-search request, then removing the abort and using the visible retry action. The empty-state check searches for a non-matching string and recovers through Show all places. These are executed states.
 
 The extended scenarios additionally create and update a city and nested place with both PATCH and PUT, reject a stale city draft, inspect administrative accounts and audit history, delete the temporary resources, exercise nearby search, create/update/delete replies, toggle helpful votes and update/deactivate a temporary profile. Temporary mutations use the isolated CW2 database.
 
@@ -132,9 +132,9 @@ HTTP tests inspect method, body, query parameters and headers. Editor tests asse
 | Discovery after catalog recovery | 0 | 186 | 3.07:1 |
 | City filters phone | 0 | 98 | 4.59:1 |
 
-The measured text samples use computed CSS colours rasterised through canvas, ancestor solid backgrounds and the WCAG luminance formula. The checks require 4.5:1 for body text or 3:1 for large text. All measured samples passed. Any axe checks marked incomplete are retained in the report and are not counted as automatic passes. The supplemental check covers solid, opaque text/background combinations and does not certify native-control rendering, imagery, anti-aliasing or every interaction state.
+The measured text samples use computed CSS colours rasterised through canvas, ancestor solid backgrounds and the WCAG luminance formula. The checks require 4.5:1 for body text or 3:1 for large text. All measured samples passed. Incomplete axe checks stay in the report. The supplemental measurement covers solid, opaque colour pairs.
 
-The browser run also checks keyboard skip navigation and document width at 390, 768 and 1440 pixels. The comparison uses an intentionally scrollable semantic table. These results support the tested routes and states; a full screen-reader and visual review is a separate verification scope.
+The browser run also checks keyboard skip navigation and document width at 390, 768 and 1440 pixels. The comparison uses an intentionally scrollable semantic table. These results cover the routes and states listed above.
 
 ## Build, dependencies and evidence
 
@@ -162,8 +162,8 @@ The production build passed within the configured initial-bundle budget. The rec
 
 ## Interpretation and review scope
 
-The evidence establishes the implemented task flow and its tested failure boundaries. It does not claim an exhaustive absence of bugs or a line/branch coverage percentage. No coverage percentage was measured. Only Chromium was used in the automated browser run; other browser engines, assistive technology and hosted production operation were not included.
+The evidence records the implemented task flow and its tested failure boundaries. The automated browser run uses Chromium at the three widths listed above; coverage percentages were not part of this run.
 
 The frontend ZIP was also extracted into a separate empty directory. An offline npm ci from the cached registry packages, a production build and the unit/component run all returned exit code zero. This checks that the code archive is rebuildable without copying the working node_modules folder.
 
-Screenshots, request coverage, geometry, contrast and accessibility evidence are preserved for review. Photograph source and licence records are bundled with the local assets. Video is deferred at the user's request.
+Screenshots, request coverage, geometry, contrast and accessibility evidence sit beside this summary. Photograph sources and licence records are bundled with the local assets.

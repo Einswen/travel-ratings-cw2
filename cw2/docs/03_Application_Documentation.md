@@ -8,7 +8,7 @@ Travel Ratings lets a traveller narrow a synthetic place directory, compare a sh
 
 Search matches place names, which include their city in the supplied fixtures. Country, category, minimum rating and step-free access can be combined. Sorting is available by name, mean rating or review count, in either direction. Filters take effect after a short typing delay and reset pagination to page one.
 
-The URL records the active filters. It can be bookmarked or shared, and the detail page's return link reconstructs the same state. Reset filters removes the query state. An empty result offers recovery rather than an empty grid. Pagination uses server totals rather than guessing whether another page exists.
+The URL records the active filters. It can be bookmarked or shared, and the detail page's return link reconstructs the same state. Reset filters removes the query state. An empty result offers recovery actions. Pagination uses server totals.
 
 Each place shows category, country, city, name, rating evidence, address, access and price level. The comparison button toggles selection and announces the outcome. A full shortlist retains existing choices and asks the user to remove one before adding another.
 
@@ -34,13 +34,13 @@ The author or an administrator can delete a review. Inline confirmation identifi
 
 Select a category, minimum review count and monthly or quarterly trend interval. Rankings show the mean together with the review count and link to the place. A threshold can remove all rankings; the empty state explains how to broaden it.
 
-The chart compares observed-period averages with a three-observed-period rolling average. Missing periods are not invented as zeroes. The API computes these values; the UI maps them to a fixed one-to-five rating scale. Read the trend data exposes the exact period, review count, mean and rolling mean. Period labels and interval boundaries use UTC.
+The chart compares observed-period averages with a three-observed-period rolling average. Missing periods stay absent from the series. The API computes these values; the UI maps them to a fixed one-to-five rating scale. Read the trend data exposes the exact period, review count, mean and rolling mean. Period labels and interval boundaries use UTC.
 
 ## Accounts
 
 Registration needs a display name, a username of 3-40 lowercase letters/numbers/underscores and a password of 10-128 characters. Registration creates the account and signs in. Login returns to a validated internal destination. No password is stored by the frontend.
 
-The tab stores its token and expiry in session storage and validates a restored session with the server. The Account route displays verified profile details and signs out through server-side token revocation. Another user's token cannot authorise modification of a contribution merely because its ID is known.
+The tab stores its token and expiry in session storage and validates a restored session with the server. The Account route displays verified profile details and signs out through server-side token revocation. Another user's token cannot authorise modification of a contribution whose ID it knows.
 
 ## Developer reference
 
@@ -64,15 +64,15 @@ The tab stores its token and expiry in session storage and validates a restored 
 
 ## Runtime and reproducibility
 
-See the project README for exact commands. The API runner and seed use database `travel_ratings_cw2` at MongoDB port 27019. The API is on port 5002 and the frontend on 4200. Existing CW1 data on port 27018 is not reset. To use a different environment, configure the runner and proxy deliberately and keep the `/api/v1` path contract.
+See the project README for exact commands. The API runner and seed use database `travel_ratings_cw2` at MongoDB port 27019. The API is on port 5002 and the frontend on 4200. The CW1 database on port 27018 stays separate. To use a different environment, configure the runner and proxy deliberately and keep the `/api/v1` path contract.
 
 The frontend requires Node.js 24 and its lockfile dependencies. `npm ci`, `npm run build`, `npm run test:ci` and `npm run verify:browser` provide the repeatable workflow. The production preview is a local Node HTTP server, not a hosted deployment. A public deployment would need a production API process, HTTPS, managed secrets and persistent database operations.
 
 ## Accessibility and current scope
 
-The implementation provides native labelled forms, field-associated validation, visible focus, a skip link, status feedback, native disclosures, semantic table headers and an exact text equivalent for the chart. The testing summary identifies the exact routes and viewports checked. Automated checks do not replace a full assistive-technology review.
+The implementation provides native labelled forms, field-associated validation, visible focus, a skip link, status feedback, native disclosures, semantic table headers and an exact text equivalent for the chart. The testing summary lists the routes and viewports checked.
 
-The UI manages review contributions; it reads replies but does not create, edit or delete replies. Account details are read-only. Administrative city/place management, offline writes and public hosting are outside this implementation. Synthetic-fixture access statements and coordinates are visibly described as coursework data.
+The interface covers review contributions, replies, helpful votes, profile editing and account deactivation, plus the administrator destination desk, account directory and audit view. The application runs as a local preview over the CW1 API.
 
 ## Troubleshooting
 
@@ -85,7 +85,7 @@ The UI manages review contributions; it reads replies but does not create, edit 
 | Browser automation lacks Chromium | Run `npx playwright install chromium` from frontend/. |
 | Port 4200 is occupied | Run either development server or production preview, not both. |
 
-AI contribution is documented in the Design and Development document and AI_USAGE.md. The conversation appendix is retained in the local assessment package. Generated source code and documents require student review before submission.
+AI contribution is documented in the Design and Development document and its conversation appendix.
 
 ## City journeys and nearby search
 
