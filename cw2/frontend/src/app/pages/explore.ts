@@ -17,7 +17,7 @@ import {
 import { ApiService } from '../core/api.service';
 import { DEFAULT_FILTERS, Filters, Page, Place } from '../core/models';
 import { RememberPosition, ListReady } from '../shared/list-position';
-import { TravelPhoto } from '../shared/travel-photo';
+import { TravelPhoto, photoFallback } from '../shared/travel-photo';
 import { PlaceFilters, validRatingRange, ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from '../core/filters';
 import { Remote, remote } from '../core/remote';
@@ -165,13 +165,7 @@ export class ExplorePage {
   chooseCategory(category: string) {
     this.form.controls.category.setValue(category);
   }
-  categoryArt(category: string) {
-    return (
-      '/photos/' +
-      (['Park', 'Museum', 'Cafe', 'Restaurant', 'Attraction'].includes(category)
-        ? category.toLowerCase()
-        : 'attraction') +
-      '.jpg'
-    );
+  categoryArt(category: string, city?: string) {
+    return photoFallback(city, category);
   }
 }

@@ -1,4 +1,5 @@
 import { Directive, ElementRef, HostListener, OnChanges, inject, input } from '@angular/core';
+import { cityPhoto } from './city-photos';
 
 export function travelPhoto(source: string | undefined, fallback: string): string {
   if (!source) return fallback;
@@ -21,6 +22,10 @@ export function categoryPhoto(category: string): string {
       : 'attraction') +
     '.jpg'
   );
+}
+/** City photograph for a fixture destination, falling back to its category cover. */
+export function photoFallback(city: string | undefined, category: string): string {
+  return cityPhoto(city) || categoryPhoto(category);
 }
 @Directive({ selector: 'img[appTravelPhoto]' })
 export class TravelPhoto implements OnChanges {

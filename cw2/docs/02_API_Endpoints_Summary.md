@@ -315,7 +315,8 @@ All 41 combinations were observed from Angular pages across three recorded brows
 | Playwright | playwright | Browser acceptance automation |
 | axe-core | @axe-core/playwright | Accessibility checks on recorded states |
 | Nunito | Vernon Adams, Cyreal, Jacques Le Bailly; SIL Open Font License | Self-hosted rounded typography |
-| Unsplash photography | Unsplash License | Six local travel photographs; sources and hashes in `public/photos/SOURCES.json` |
+| Unsplash photography | Unsplash License | Six category covers; source URLs and hashes in `public/photos/SOURCES.json` |
+| Wikimedia Commons photography | Wikimedia contributors | One licensed photograph per fixture city; author, licence and file page per image in `public/photos/cities/SOURCES.json` |
 | OpenStreetMap | OpenStreetMap contributors | Coordinate link opened in a separate tab |
 | Project SVG sprite | Original work | Navigation and task icons |
 

@@ -21,7 +21,7 @@ import {
 } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { RememberPosition, ReturnTo, ListReady } from '../shared/list-position';
-import { TravelPhoto, categoryPhoto } from '../shared/travel-photo';
+import { TravelPhoto, photoFallback } from '../shared/travel-photo';
 import { PlaceFilters, validRatingRange, ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from '../core/filters';
 import { DEFAULT_FILTERS, Filters, Page, Place, City } from '../core/models';
@@ -88,7 +88,14 @@ import { Rating } from '../shared/rating';
       <div class="city-grid" [appListReady]="true">
         @for (city of result.data.data; track city._id) {
           <article class="city-card">
-            <img [appTravelPhoto]="city.image_url" alt="" loading="lazy" width="800" height="450" />
+            <img
+              [appTravelPhoto]="city.image_url"
+              [fallbackPhoto]="photo('Attraction', city.name)"
+              alt=""
+              loading="lazy"
+              width="800"
+              height="450"
+            />
             <div>
               <p>{{ city.country }}</p>
               <h3>
@@ -197,6 +204,9 @@ export class CitiesPage {
   private readonly router = inject(Router);
   get currentUrl() {
     return this.router.url;
+  }
+  photo(category: string, city?: string) {
+    return photoFallback(city, category);
   }
   private readonly reload$ = new Subject<void>();
   readonly page = signal(1);
@@ -365,7 +375,7 @@ export class CitiesPage {
                   aria-hidden="true"
                   ><img
                     [appTravelPhoto]="place.image_url"
-                    [fallbackPhoto]="photo(place.category)"
+                    [fallbackPhoto]="photo(place.category, place.city_name)"
                     alt=""
                     loading="lazy"
                     width="800"
@@ -533,7 +543,7 @@ export class CityPage {
   retry() {
     this.reload$.next();
   }
-  photo(category: string) {
-    return categoryPhoto(category);
+  photo(category: string, city?: string) {
+    return photoFallback(city, category);
   }
 }

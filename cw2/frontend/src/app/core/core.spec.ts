@@ -6,7 +6,7 @@ import { ApiService } from './api.service';
 import { AuthService, authInterceptor, safeReturnUrl } from './auth.service';
 import { DEFAULT_FILTERS, utcTimestamp } from './models';
 import { trendPeriod } from './trend-period';
-import { travelPhoto } from '../shared/travel-photo';
+import { travelPhoto, photoFallback } from '../shared/travel-photo';
 import { ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from './filters';
 import { readSelections, SelectionService } from './selection.service';
@@ -176,6 +176,11 @@ describe('deep-link, comparison and error boundaries', () => {
     expect(travelPhoto('https://example.com/photo.jpg','/photos/park.jpg')).toBe('https://example.com/photo.jpg');
     expect(travelPhoto('https://staticmap.openstreetmap.de/staticmap.php?zoom=11','/photos/park.jpg')).toBe('/photos/park.jpg');
     expect(travelPhoto('javascript:alert(1)','/photos/park.jpg')).toBe('/photos/park.jpg');
+  });
+  it('prefers the destination photograph over the category cover', () => {
+    expect(photoFallback('Aalborg', 'Park')).toBe('/photos/cities/aalborg.jpg');
+    expect(photoFallback('Nowhere', 'Park')).toBe('/photos/park.jpg');
+    expect(photoFallback(undefined, 'Museum')).toBe('/photos/museum.jpg');
   });
   it('rejects inverted rating ranges without rejecting an open-ended range', () => {
     expect(ratingRangeError({min_rating:'5',max_rating:'2'})).toContain('Minimum');

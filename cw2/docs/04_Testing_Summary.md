@@ -101,14 +101,15 @@ The journey regressions cover the former audit gaps: catalog pagination beyond 1
 | U24 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
 | U25 | distinguishes daily, weekly, monthly and quarterly periods in UTC | core/core.spec.ts |
 | U26 | keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs | core/core.spec.ts |
-| U27 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
-| U28 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
-| U29 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
-| U30 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
-| U31 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
-| U32 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
-| U33 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
-| U34 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
+| U27 | prefers the destination photograph over the category cover | core/core.spec.ts |
+| U28 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
+| U29 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
+| U30 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
+| U31 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
+| U32 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
+| U33 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
+| U34 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
+| U35 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
 
 HTTP tests inspect method, body, query parameters and headers. Editor tests assert pending-state deduplication, original ETag use, whitespace validation, retained input after failure and conflict blocking. The UTC boundary test ensures a timezone-less UTC period from PyMongo is explicitly suffixed before browser date formatting.
 

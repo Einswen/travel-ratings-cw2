@@ -6,7 +6,7 @@ import { BehaviorSubject, combineLatest, forkJoin, switchMap, tap } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { AuthService, safeReturnUrl } from '../core/auth.service';
 import { ReturnTo } from '../shared/list-position';
-import { TravelPhoto, categoryPhoto } from '../shared/travel-photo';
+import { TravelPhoto, photoFallback } from '../shared/travel-photo';
 import { Review } from '../core/models';
 import { errorMessage, isVersionConflict, remote } from '../core/remote';
 import { SelectionService } from '../core/selection.service';
@@ -100,8 +100,8 @@ export class DetailPage {
               ? 'destination desk'
               : 'places';
   }
-  photo(category: string) {
-    return categoryPhoto(category);
+  photo(category: string, city?: string) {
+    return photoFallback(city, category);
   }
   get backLink() {
     return this.router.parseUrl(this.returnUrl);
