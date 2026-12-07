@@ -51,12 +51,15 @@
       "city": "Aalborg",
       "country": "Denmark",
       "category": "Park",
-      "file": "/photos/places/aalborg/park-1.jpg",
-      "title": "Parkeringsautomat, Aalborg DK 087 ubt",
-      "creator": "Tomasz Sienicki [user: tsca, mail: tomasz.sienicki at gmail.com]",
-      "license": "BY 3.0",
-      "license_url": "https://creativecommons.org/licenses/by/3.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=6242463"
+      "file": "/photos/places/aalborg/park-1-garden.jpg",
+      "title": "Kildeparken Aalborg 2022-08-16 03.jpg",
+      "creator": "Leonhard Lenz",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Kildeparken_Aalborg_2022-08-16_03.jpg",
+      "matching": "Aalborg Kildeparken; city and park matched",
+      "sha256": "08e11babe869f49a595d3fd8d4a3eb219e10bef665cd0c0d50afbc0736d35a63",
+      "modifications": "Resized and re-encoded as JPEG."
     },
     {
       "city": "Aalborg",

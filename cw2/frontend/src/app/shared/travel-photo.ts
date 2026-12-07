@@ -57,19 +57,28 @@ export class TravelPhoto implements OnChanges {
   readonly appTravelPhoto = input<string | undefined>();
   readonly photoChain = input<string[]>([]);
   private readonly element = inject<ElementRef<HTMLImageElement>>(ElementRef);
+  private signature = '';
+  private candidates: string[] = [];
+  private candidateIndex = 0;
   private chain(): string[] {
     const list = this.photoChain().filter(Boolean);
     return list.length ? list : ['/photos/attraction.jpg'];
   }
   ngOnChanges() {
-    this.element.nativeElement.src = travelPhoto(this.appTravelPhoto(), this.chain()[0]);
+    const chain = this.chain();
+    const candidates = [...new Set([travelPhoto(this.appTravelPhoto(), chain[0]), ...chain])];
+    const signature = JSON.stringify(candidates);
+    // Template methods can return a new array with the same URLs on every change detection.
+    // Keep the current fallback until the actual source or candidate URLs change.
+    if (signature === this.signature) return;
+    this.signature = signature;
+    this.candidates = candidates;
+    this.candidateIndex = 0;
+    this.element.nativeElement.src = candidates[0];
   }
   /** Step down one level on each failed load: place, city, category cover. */
   @HostListener('error') fallback() {
-    const image = this.element.nativeElement;
-    const chain = this.chain();
-    const current = image.getAttribute('src') || '';
-    const next = chain[chain.indexOf(current) + 1] || (current === chain[0] ? '/photos/attraction.jpg' : '');
-    if (next && next !== current) image.src = next;
+    if (this.candidateIndex + 1 >= this.candidates.length) return;
+    this.element.nativeElement.src = this.candidates[++this.candidateIndex];
   }
 }

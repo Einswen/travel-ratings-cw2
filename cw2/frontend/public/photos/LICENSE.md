@@ -10,8 +10,8 @@ The six category covers (attraction, cafe, journey, museum, park, restaurant) co
 
 ## Place photographs
 
-`places/` holds two photographs for each city and place category, collected through the Openverse API and resized to 500 pixels wide. `places/SOURCES.json` records the title, creator, licence, licence URL and source page for every file. The set accepts only licences that allow reuse with attribution and modification: CC BY, CC BY-SA, CC0 and public-domain marks. Files under share-alike licences stay under the same licence.
+`places/` holds two photographs for each city and place category, collected through Openverse, Wikimedia Commons and Unsplash and resized locally. `places/SOURCES.json` records the title, creator, licence, licence URL and source page for every file. The set accepts only licences that allow reuse with attribution and modification: CC BY, CC BY-SA, CC0 and public-domain marks. Files under share-alike licences stay under the same licence. The two replacement Aalborg cafe covers use the Unsplash License; their source URLs and category-only matching are recorded per file.
 
 ## Use
 
-Photography provides travel atmosphere and destination covers. A photograph is not a verified depiction of an individual listing; place records in the fixture dataset are synthetic, and the photographs are matched by city and category. Image selection was made by the project; where a source records no photographer name, `SOURCES.json` leaves the creator field empty rather than asserting one.
+Photography provides travel atmosphere and destination covers. A photograph is not a verified depiction of an individual listing; place records in the fixture dataset are synthetic, and the photographs are matched by city and category where available; category-only covers are identified in the per-file source records. Image selection was made by the project; where a source records no photographer name, `SOURCES.json` leaves the creator field empty rather than asserting one.

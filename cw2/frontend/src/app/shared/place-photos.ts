@@ -570,7 +570,7 @@ export const PLACE_PHOTO_BY_ID: Record<string, string> = {
   '9573dac7b4b185e09f720b8e': '/photos/places/basel/attraction-2.jpg',
   '96594b541cde88b0c2014554': '/photos/places/geneva/museum-2.jpg',
   '9683890b1a2c3fb71c86a9c4': '/photos/places/nice/attraction-1.jpg',
-  '96f87d19a1336f1eb1b93df8': '/photos/places/aalborg/park-1.jpg',
+  '96f87d19a1336f1eb1b93df8': '/photos/places/aalborg/park-1-garden.jpg',
   '96fd8a4555891fc9333b0c87': '/photos/places/marseille/cafe-1.jpg',
   '970f279d43f50f1bcab93054': '/photos/places/tokyo/cafe-1.jpg',
   '974589af015cbaa99066b693': '/photos/places/fukuoka/restaurant-2.jpg',
