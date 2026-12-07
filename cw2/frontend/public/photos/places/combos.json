@@ -1,0 +1,2502 @@
+[
+ {
+  "city": "Aalborg",
+  "country": "Denmark",
+  "category": "Attraction"
+ },
+ {
+  "city": "Aalborg",
+  "country": "Denmark",
+  "category": "Cafe"
+ },
+ {
+  "city": "Aalborg",
+  "country": "Denmark",
+  "category": "Museum"
+ },
+ {
+  "city": "Aalborg",
+  "country": "Denmark",
+  "category": "Park"
+ },
+ {
+  "city": "Aalborg",
+  "country": "Denmark",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Aarhus",
+  "country": "Denmark",
+  "category": "Attraction"
+ },
+ {
+  "city": "Aarhus",
+  "country": "Denmark",
+  "category": "Cafe"
+ },
+ {
+  "city": "Aarhus",
+  "country": "Denmark",
+  "category": "Museum"
+ },
+ {
+  "city": "Aarhus",
+  "country": "Denmark",
+  "category": "Park"
+ },
+ {
+  "city": "Aarhus",
+  "country": "Denmark",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Adelaide",
+  "country": "Australia",
+  "category": "Attraction"
+ },
+ {
+  "city": "Adelaide",
+  "country": "Australia",
+  "category": "Cafe"
+ },
+ {
+  "city": "Adelaide",
+  "country": "Australia",
+  "category": "Museum"
+ },
+ {
+  "city": "Adelaide",
+  "country": "Australia",
+  "category": "Park"
+ },
+ {
+  "city": "Adelaide",
+  "country": "Australia",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Attraction"
+ },
+ {
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Cafe"
+ },
+ {
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Museum"
+ },
+ {
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Park"
+ },
+ {
+  "city": "Amsterdam",
+  "country": "Netherlands",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Antwerp",
+  "country": "Belgium",
+  "category": "Attraction"
+ },
+ {
+  "city": "Antwerp",
+  "country": "Belgium",
+  "category": "Cafe"
+ },
+ {
+  "city": "Antwerp",
+  "country": "Belgium",
+  "category": "Museum"
+ },
+ {
+  "city": "Antwerp",
+  "country": "Belgium",
+  "category": "Park"
+ },
+ {
+  "city": "Antwerp",
+  "country": "Belgium",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Auckland",
+  "country": "New Zealand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Auckland",
+  "country": "New Zealand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Auckland",
+  "country": "New Zealand",
+  "category": "Museum"
+ },
+ {
+  "city": "Auckland",
+  "country": "New Zealand",
+  "category": "Park"
+ },
+ {
+  "city": "Auckland",
+  "country": "New Zealand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Ayutthaya",
+  "country": "Thailand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Ayutthaya",
+  "country": "Thailand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Ayutthaya",
+  "country": "Thailand",
+  "category": "Museum"
+ },
+ {
+  "city": "Ayutthaya",
+  "country": "Thailand",
+  "category": "Park"
+ },
+ {
+  "city": "Ayutthaya",
+  "country": "Thailand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bangkok",
+  "country": "Thailand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bangkok",
+  "country": "Thailand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bangkok",
+  "country": "Thailand",
+  "category": "Museum"
+ },
+ {
+  "city": "Bangkok",
+  "country": "Thailand",
+  "category": "Park"
+ },
+ {
+  "city": "Bangkok",
+  "country": "Thailand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Attraction"
+ },
+ {
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Cafe"
+ },
+ {
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Museum"
+ },
+ {
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Park"
+ },
+ {
+  "city": "Barcelona",
+  "country": "Spain",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Basel",
+  "country": "Switzerland",
+  "category": "Attraction"
+ },
+ {
+  "city": "Basel",
+  "country": "Switzerland",
+  "category": "Cafe"
+ },
+ {
+  "city": "Basel",
+  "country": "Switzerland",
+  "category": "Museum"
+ },
+ {
+  "city": "Basel",
+  "country": "Switzerland",
+  "category": "Park"
+ },
+ {
+  "city": "Basel",
+  "country": "Switzerland",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Beijing",
+  "country": "China",
+  "category": "Attraction"
+ },
+ {
+  "city": "Beijing",
+  "country": "China",
+  "category": "Cafe"
+ },
+ {
+  "city": "Beijing",
+  "country": "China",
+  "category": "Museum"
+ },
+ {
+  "city": "Beijing",
+  "country": "China",
+  "category": "Park"
+ },
+ {
+  "city": "Beijing",
+  "country": "China",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "category": "Attraction"
+ },
+ {
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "category": "Cafe"
+ },
+ {
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "category": "Museum"
+ },
+ {
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "category": "Park"
+ },
+ {
+  "city": "Belfast",
+  "country": "United Kingdom",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Berlin",
+  "country": "Germany",
+  "category": "Attraction"
+ },
+ {
+  "city": "Berlin",
+  "country": "Germany",
+  "category": "Cafe"
+ },
+ {
+  "city": "Berlin",
+  "country": "Germany",
+  "category": "Museum"
+ },
+ {
+  "city": "Berlin",
+  "country": "Germany",
+  "category": "Park"
+ },
+ {
+  "city": "Berlin",
+  "country": "Germany",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bern",
+  "country": "Switzerland",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bern",
+  "country": "Switzerland",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bern",
+  "country": "Switzerland",
+  "category": "Museum"
+ },
+ {
+  "city": "Bern",
+  "country": "Switzerland",
+  "category": "Park"
+ },
+ {
+  "city": "Bern",
+  "country": "Switzerland",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bilbao",
+  "country": "Spain",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bilbao",
+  "country": "Spain",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bilbao",
+  "country": "Spain",
+  "category": "Museum"
+ },
+ {
+  "city": "Bilbao",
+  "country": "Spain",
+  "category": "Park"
+ },
+ {
+  "city": "Bilbao",
+  "country": "Spain",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bordeaux",
+  "country": "France",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bordeaux",
+  "country": "France",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bordeaux",
+  "country": "France",
+  "category": "Museum"
+ },
+ {
+  "city": "Bordeaux",
+  "country": "France",
+  "category": "Park"
+ },
+ {
+  "city": "Bordeaux",
+  "country": "France",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Boston",
+  "country": "United States",
+  "category": "Attraction"
+ },
+ {
+  "city": "Boston",
+  "country": "United States",
+  "category": "Cafe"
+ },
+ {
+  "city": "Boston",
+  "country": "United States",
+  "category": "Museum"
+ },
+ {
+  "city": "Boston",
+  "country": "United States",
+  "category": "Park"
+ },
+ {
+  "city": "Boston",
+  "country": "United States",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Braga",
+  "country": "Portugal",
+  "category": "Attraction"
+ },
+ {
+  "city": "Braga",
+  "country": "Portugal",
+  "category": "Cafe"
+ },
+ {
+  "city": "Braga",
+  "country": "Portugal",
+  "category": "Museum"
+ },
+ {
+  "city": "Braga",
+  "country": "Portugal",
+  "category": "Park"
+ },
+ {
+  "city": "Braga",
+  "country": "Portugal",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Brisbane",
+  "country": "Australia",
+  "category": "Attraction"
+ },
+ {
+  "city": "Brisbane",
+  "country": "Australia",
+  "category": "Cafe"
+ },
+ {
+  "city": "Brisbane",
+  "country": "Australia",
+  "category": "Museum"
+ },
+ {
+  "city": "Brisbane",
+  "country": "Australia",
+  "category": "Park"
+ },
+ {
+  "city": "Brisbane",
+  "country": "Australia",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bristol",
+  "country": "United Kingdom",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bristol",
+  "country": "United Kingdom",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bristol",
+  "country": "United Kingdom",
+  "category": "Museum"
+ },
+ {
+  "city": "Bristol",
+  "country": "United Kingdom",
+  "category": "Park"
+ },
+ {
+  "city": "Bristol",
+  "country": "United Kingdom",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Bruges",
+  "country": "Belgium",
+  "category": "Attraction"
+ },
+ {
+  "city": "Bruges",
+  "country": "Belgium",
+  "category": "Cafe"
+ },
+ {
+  "city": "Bruges",
+  "country": "Belgium",
+  "category": "Museum"
+ },
+ {
+  "city": "Bruges",
+  "country": "Belgium",
+  "category": "Park"
+ },
+ {
+  "city": "Bruges",
+  "country": "Belgium",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Brussels",
+  "country": "Belgium",
+  "category": "Attraction"
+ },
+ {
+  "city": "Brussels",
+  "country": "Belgium",
+  "category": "Cafe"
+ },
+ {
+  "city": "Brussels",
+  "country": "Belgium",
+  "category": "Museum"
+ },
+ {
+  "city": "Brussels",
+  "country": "Belgium",
+  "category": "Park"
+ },
+ {
+  "city": "Brussels",
+  "country": "Belgium",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Busan",
+  "country": "South Korea",
+  "category": "Attraction"
+ },
+ {
+  "city": "Busan",
+  "country": "South Korea",
+  "category": "Cafe"
+ },
+ {
+  "city": "Busan",
+  "country": "South Korea",
+  "category": "Museum"
+ },
+ {
+  "city": "Busan",
+  "country": "South Korea",
+  "category": "Park"
+ },
+ {
+  "city": "Busan",
+  "country": "South Korea",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Chengdu",
+  "country": "China",
+  "category": "Attraction"
+ },
+ {
+  "city": "Chengdu",
+  "country": "China",
+  "category": "Cafe"
+ },
+ {
+  "city": "Chengdu",
+  "country": "China",
+  "category": "Museum"
+ },
+ {
+  "city": "Chengdu",
+  "country": "China",
+  "category": "Park"
+ },
+ {
+  "city": "Chengdu",
+  "country": "China",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Chiang Mai",
+  "country": "Thailand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Chiang Mai",
+  "country": "Thailand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Chiang Mai",
+  "country": "Thailand",
+  "category": "Museum"
+ },
+ {
+  "city": "Chiang Mai",
+  "country": "Thailand",
+  "category": "Park"
+ },
+ {
+  "city": "Chiang Mai",
+  "country": "Thailand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Chicago",
+  "country": "United States",
+  "category": "Attraction"
+ },
+ {
+  "city": "Chicago",
+  "country": "United States",
+  "category": "Cafe"
+ },
+ {
+  "city": "Chicago",
+  "country": "United States",
+  "category": "Museum"
+ },
+ {
+  "city": "Chicago",
+  "country": "United States",
+  "category": "Park"
+ },
+ {
+  "city": "Chicago",
+  "country": "United States",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Christchurch",
+  "country": "New Zealand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Christchurch",
+  "country": "New Zealand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Christchurch",
+  "country": "New Zealand",
+  "category": "Museum"
+ },
+ {
+  "city": "Christchurch",
+  "country": "New Zealand",
+  "category": "Park"
+ },
+ {
+  "city": "Christchurch",
+  "country": "New Zealand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Coimbra",
+  "country": "Portugal",
+  "category": "Attraction"
+ },
+ {
+  "city": "Coimbra",
+  "country": "Portugal",
+  "category": "Cafe"
+ },
+ {
+  "city": "Coimbra",
+  "country": "Portugal",
+  "category": "Museum"
+ },
+ {
+  "city": "Coimbra",
+  "country": "Portugal",
+  "category": "Park"
+ },
+ {
+  "city": "Coimbra",
+  "country": "Portugal",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Cologne",
+  "country": "Germany",
+  "category": "Attraction"
+ },
+ {
+  "city": "Cologne",
+  "country": "Germany",
+  "category": "Cafe"
+ },
+ {
+  "city": "Cologne",
+  "country": "Germany",
+  "category": "Museum"
+ },
+ {
+  "city": "Cologne",
+  "country": "Germany",
+  "category": "Park"
+ },
+ {
+  "city": "Cologne",
+  "country": "Germany",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "category": "Attraction"
+ },
+ {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "category": "Cafe"
+ },
+ {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "category": "Museum"
+ },
+ {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "category": "Park"
+ },
+ {
+  "city": "Copenhagen",
+  "country": "Denmark",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Daegu",
+  "country": "South Korea",
+  "category": "Attraction"
+ },
+ {
+  "city": "Daegu",
+  "country": "South Korea",
+  "category": "Cafe"
+ },
+ {
+  "city": "Daegu",
+  "country": "South Korea",
+  "category": "Museum"
+ },
+ {
+  "city": "Daegu",
+  "country": "South Korea",
+  "category": "Park"
+ },
+ {
+  "city": "Daegu",
+  "country": "South Korea",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Daejeon",
+  "country": "South Korea",
+  "category": "Attraction"
+ },
+ {
+  "city": "Daejeon",
+  "country": "South Korea",
+  "category": "Cafe"
+ },
+ {
+  "city": "Daejeon",
+  "country": "South Korea",
+  "category": "Museum"
+ },
+ {
+  "city": "Daejeon",
+  "country": "South Korea",
+  "category": "Park"
+ },
+ {
+  "city": "Daejeon",
+  "country": "South Korea",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Delft",
+  "country": "Netherlands",
+  "category": "Attraction"
+ },
+ {
+  "city": "Delft",
+  "country": "Netherlands",
+  "category": "Cafe"
+ },
+ {
+  "city": "Delft",
+  "country": "Netherlands",
+  "category": "Museum"
+ },
+ {
+  "city": "Delft",
+  "country": "Netherlands",
+  "category": "Park"
+ },
+ {
+  "city": "Delft",
+  "country": "Netherlands",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Dresden",
+  "country": "Germany",
+  "category": "Attraction"
+ },
+ {
+  "city": "Dresden",
+  "country": "Germany",
+  "category": "Cafe"
+ },
+ {
+  "city": "Dresden",
+  "country": "Germany",
+  "category": "Museum"
+ },
+ {
+  "city": "Dresden",
+  "country": "Germany",
+  "category": "Park"
+ },
+ {
+  "city": "Dresden",
+  "country": "Germany",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Dunedin",
+  "country": "New Zealand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Dunedin",
+  "country": "New Zealand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Dunedin",
+  "country": "New Zealand",
+  "category": "Museum"
+ },
+ {
+  "city": "Dunedin",
+  "country": "New Zealand",
+  "category": "Park"
+ },
+ {
+  "city": "Dunedin",
+  "country": "New Zealand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "category": "Attraction"
+ },
+ {
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "category": "Cafe"
+ },
+ {
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "category": "Museum"
+ },
+ {
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "category": "Park"
+ },
+ {
+  "city": "Edinburgh",
+  "country": "United Kingdom",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Faro",
+  "country": "Portugal",
+  "category": "Attraction"
+ },
+ {
+  "city": "Faro",
+  "country": "Portugal",
+  "category": "Cafe"
+ },
+ {
+  "city": "Faro",
+  "country": "Portugal",
+  "category": "Museum"
+ },
+ {
+  "city": "Faro",
+  "country": "Portugal",
+  "category": "Park"
+ },
+ {
+  "city": "Faro",
+  "country": "Portugal",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Florence",
+  "country": "Italy",
+  "category": "Attraction"
+ },
+ {
+  "city": "Florence",
+  "country": "Italy",
+  "category": "Cafe"
+ },
+ {
+  "city": "Florence",
+  "country": "Italy",
+  "category": "Museum"
+ },
+ {
+  "city": "Florence",
+  "country": "Italy",
+  "category": "Park"
+ },
+ {
+  "city": "Florence",
+  "country": "Italy",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Fukuoka",
+  "country": "Japan",
+  "category": "Attraction"
+ },
+ {
+  "city": "Fukuoka",
+  "country": "Japan",
+  "category": "Cafe"
+ },
+ {
+  "city": "Fukuoka",
+  "country": "Japan",
+  "category": "Museum"
+ },
+ {
+  "city": "Fukuoka",
+  "country": "Japan",
+  "category": "Park"
+ },
+ {
+  "city": "Fukuoka",
+  "country": "Japan",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Geneva",
+  "country": "Switzerland",
+  "category": "Attraction"
+ },
+ {
+  "city": "Geneva",
+  "country": "Switzerland",
+  "category": "Cafe"
+ },
+ {
+  "city": "Geneva",
+  "country": "Switzerland",
+  "category": "Museum"
+ },
+ {
+  "city": "Geneva",
+  "country": "Switzerland",
+  "category": "Park"
+ },
+ {
+  "city": "Geneva",
+  "country": "Switzerland",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Ghent",
+  "country": "Belgium",
+  "category": "Attraction"
+ },
+ {
+  "city": "Ghent",
+  "country": "Belgium",
+  "category": "Cafe"
+ },
+ {
+  "city": "Ghent",
+  "country": "Belgium",
+  "category": "Museum"
+ },
+ {
+  "city": "Ghent",
+  "country": "Belgium",
+  "category": "Park"
+ },
+ {
+  "city": "Ghent",
+  "country": "Belgium",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Gothenburg",
+  "country": "Sweden",
+  "category": "Attraction"
+ },
+ {
+  "city": "Gothenburg",
+  "country": "Sweden",
+  "category": "Cafe"
+ },
+ {
+  "city": "Gothenburg",
+  "country": "Sweden",
+  "category": "Museum"
+ },
+ {
+  "city": "Gothenburg",
+  "country": "Sweden",
+  "category": "Park"
+ },
+ {
+  "city": "Gothenburg",
+  "country": "Sweden",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Graz",
+  "country": "Austria",
+  "category": "Attraction"
+ },
+ {
+  "city": "Graz",
+  "country": "Austria",
+  "category": "Cafe"
+ },
+ {
+  "city": "Graz",
+  "country": "Austria",
+  "category": "Museum"
+ },
+ {
+  "city": "Graz",
+  "country": "Austria",
+  "category": "Park"
+ },
+ {
+  "city": "Graz",
+  "country": "Austria",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Hamburg",
+  "country": "Germany",
+  "category": "Attraction"
+ },
+ {
+  "city": "Hamburg",
+  "country": "Germany",
+  "category": "Cafe"
+ },
+ {
+  "city": "Hamburg",
+  "country": "Germany",
+  "category": "Museum"
+ },
+ {
+  "city": "Hamburg",
+  "country": "Germany",
+  "category": "Park"
+ },
+ {
+  "city": "Hamburg",
+  "country": "Germany",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Hangzhou",
+  "country": "China",
+  "category": "Attraction"
+ },
+ {
+  "city": "Hangzhou",
+  "country": "China",
+  "category": "Cafe"
+ },
+ {
+  "city": "Hangzhou",
+  "country": "China",
+  "category": "Museum"
+ },
+ {
+  "city": "Hangzhou",
+  "country": "China",
+  "category": "Park"
+ },
+ {
+  "city": "Hangzhou",
+  "country": "China",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Incheon",
+  "country": "South Korea",
+  "category": "Attraction"
+ },
+ {
+  "city": "Incheon",
+  "country": "South Korea",
+  "category": "Cafe"
+ },
+ {
+  "city": "Incheon",
+  "country": "South Korea",
+  "category": "Museum"
+ },
+ {
+  "city": "Incheon",
+  "country": "South Korea",
+  "category": "Park"
+ },
+ {
+  "city": "Incheon",
+  "country": "South Korea",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Innsbruck",
+  "country": "Austria",
+  "category": "Attraction"
+ },
+ {
+  "city": "Innsbruck",
+  "country": "Austria",
+  "category": "Cafe"
+ },
+ {
+  "city": "Innsbruck",
+  "country": "Austria",
+  "category": "Museum"
+ },
+ {
+  "city": "Innsbruck",
+  "country": "Austria",
+  "category": "Park"
+ },
+ {
+  "city": "Innsbruck",
+  "country": "Austria",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Kyoto",
+  "country": "Japan",
+  "category": "Attraction"
+ },
+ {
+  "city": "Kyoto",
+  "country": "Japan",
+  "category": "Cafe"
+ },
+ {
+  "city": "Kyoto",
+  "country": "Japan",
+  "category": "Museum"
+ },
+ {
+  "city": "Kyoto",
+  "country": "Japan",
+  "category": "Park"
+ },
+ {
+  "city": "Kyoto",
+  "country": "Japan",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Leuven",
+  "country": "Belgium",
+  "category": "Attraction"
+ },
+ {
+  "city": "Leuven",
+  "country": "Belgium",
+  "category": "Cafe"
+ },
+ {
+  "city": "Leuven",
+  "country": "Belgium",
+  "category": "Museum"
+ },
+ {
+  "city": "Leuven",
+  "country": "Belgium",
+  "category": "Park"
+ },
+ {
+  "city": "Leuven",
+  "country": "Belgium",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Linz",
+  "country": "Austria",
+  "category": "Attraction"
+ },
+ {
+  "city": "Linz",
+  "country": "Austria",
+  "category": "Cafe"
+ },
+ {
+  "city": "Linz",
+  "country": "Austria",
+  "category": "Museum"
+ },
+ {
+  "city": "Linz",
+  "country": "Austria",
+  "category": "Park"
+ },
+ {
+  "city": "Linz",
+  "country": "Austria",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Attraction"
+ },
+ {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Cafe"
+ },
+ {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Museum"
+ },
+ {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Park"
+ },
+ {
+  "city": "Lisbon",
+  "country": "Portugal",
+  "category": "Restaurant"
+ },
+ {
+  "city": "London",
+  "country": "United Kingdom",
+  "category": "Attraction"
+ },
+ {
+  "city": "London",
+  "country": "United Kingdom",
+  "category": "Cafe"
+ },
+ {
+  "city": "London",
+  "country": "United Kingdom",
+  "category": "Museum"
+ },
+ {
+  "city": "London",
+  "country": "United Kingdom",
+  "category": "Park"
+ },
+ {
+  "city": "London",
+  "country": "United Kingdom",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Lucerne",
+  "country": "Switzerland",
+  "category": "Attraction"
+ },
+ {
+  "city": "Lucerne",
+  "country": "Switzerland",
+  "category": "Cafe"
+ },
+ {
+  "city": "Lucerne",
+  "country": "Switzerland",
+  "category": "Museum"
+ },
+ {
+  "city": "Lucerne",
+  "country": "Switzerland",
+  "category": "Park"
+ },
+ {
+  "city": "Lucerne",
+  "country": "Switzerland",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Lund",
+  "country": "Sweden",
+  "category": "Attraction"
+ },
+ {
+  "city": "Lund",
+  "country": "Sweden",
+  "category": "Cafe"
+ },
+ {
+  "city": "Lund",
+  "country": "Sweden",
+  "category": "Museum"
+ },
+ {
+  "city": "Lund",
+  "country": "Sweden",
+  "category": "Park"
+ },
+ {
+  "city": "Lund",
+  "country": "Sweden",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Lyon",
+  "country": "France",
+  "category": "Attraction"
+ },
+ {
+  "city": "Lyon",
+  "country": "France",
+  "category": "Cafe"
+ },
+ {
+  "city": "Lyon",
+  "country": "France",
+  "category": "Museum"
+ },
+ {
+  "city": "Lyon",
+  "country": "France",
+  "category": "Park"
+ },
+ {
+  "city": "Lyon",
+  "country": "France",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Madrid",
+  "country": "Spain",
+  "category": "Attraction"
+ },
+ {
+  "city": "Madrid",
+  "country": "Spain",
+  "category": "Cafe"
+ },
+ {
+  "city": "Madrid",
+  "country": "Spain",
+  "category": "Museum"
+ },
+ {
+  "city": "Madrid",
+  "country": "Spain",
+  "category": "Park"
+ },
+ {
+  "city": "Madrid",
+  "country": "Spain",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Malmo",
+  "country": "Sweden",
+  "category": "Attraction"
+ },
+ {
+  "city": "Malmo",
+  "country": "Sweden",
+  "category": "Cafe"
+ },
+ {
+  "city": "Malmo",
+  "country": "Sweden",
+  "category": "Museum"
+ },
+ {
+  "city": "Malmo",
+  "country": "Sweden",
+  "category": "Park"
+ },
+ {
+  "city": "Malmo",
+  "country": "Sweden",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "category": "Attraction"
+ },
+ {
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "category": "Cafe"
+ },
+ {
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "category": "Museum"
+ },
+ {
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "category": "Park"
+ },
+ {
+  "city": "Manchester",
+  "country": "United Kingdom",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Marseille",
+  "country": "France",
+  "category": "Attraction"
+ },
+ {
+  "city": "Marseille",
+  "country": "France",
+  "category": "Cafe"
+ },
+ {
+  "city": "Marseille",
+  "country": "France",
+  "category": "Museum"
+ },
+ {
+  "city": "Marseille",
+  "country": "France",
+  "category": "Park"
+ },
+ {
+  "city": "Marseille",
+  "country": "France",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Melbourne",
+  "country": "Australia",
+  "category": "Attraction"
+ },
+ {
+  "city": "Melbourne",
+  "country": "Australia",
+  "category": "Cafe"
+ },
+ {
+  "city": "Melbourne",
+  "country": "Australia",
+  "category": "Museum"
+ },
+ {
+  "city": "Melbourne",
+  "country": "Australia",
+  "category": "Park"
+ },
+ {
+  "city": "Melbourne",
+  "country": "Australia",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Milan",
+  "country": "Italy",
+  "category": "Attraction"
+ },
+ {
+  "city": "Milan",
+  "country": "Italy",
+  "category": "Cafe"
+ },
+ {
+  "city": "Milan",
+  "country": "Italy",
+  "category": "Museum"
+ },
+ {
+  "city": "Milan",
+  "country": "Italy",
+  "category": "Park"
+ },
+ {
+  "city": "Milan",
+  "country": "Italy",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Montreal",
+  "country": "Canada",
+  "category": "Attraction"
+ },
+ {
+  "city": "Montreal",
+  "country": "Canada",
+  "category": "Cafe"
+ },
+ {
+  "city": "Montreal",
+  "country": "Canada",
+  "category": "Museum"
+ },
+ {
+  "city": "Montreal",
+  "country": "Canada",
+  "category": "Park"
+ },
+ {
+  "city": "Montreal",
+  "country": "Canada",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Munich",
+  "country": "Germany",
+  "category": "Attraction"
+ },
+ {
+  "city": "Munich",
+  "country": "Germany",
+  "category": "Cafe"
+ },
+ {
+  "city": "Munich",
+  "country": "Germany",
+  "category": "Museum"
+ },
+ {
+  "city": "Munich",
+  "country": "Germany",
+  "category": "Park"
+ },
+ {
+  "city": "Munich",
+  "country": "Germany",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Nagoya",
+  "country": "Japan",
+  "category": "Attraction"
+ },
+ {
+  "city": "Nagoya",
+  "country": "Japan",
+  "category": "Cafe"
+ },
+ {
+  "city": "Nagoya",
+  "country": "Japan",
+  "category": "Museum"
+ },
+ {
+  "city": "Nagoya",
+  "country": "Japan",
+  "category": "Park"
+ },
+ {
+  "city": "Nagoya",
+  "country": "Japan",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Naples",
+  "country": "Italy",
+  "category": "Attraction"
+ },
+ {
+  "city": "Naples",
+  "country": "Italy",
+  "category": "Cafe"
+ },
+ {
+  "city": "Naples",
+  "country": "Italy",
+  "category": "Museum"
+ },
+ {
+  "city": "Naples",
+  "country": "Italy",
+  "category": "Park"
+ },
+ {
+  "city": "Naples",
+  "country": "Italy",
+  "category": "Restaurant"
+ },
+ {
+  "city": "New York",
+  "country": "United States",
+  "category": "Attraction"
+ },
+ {
+  "city": "New York",
+  "country": "United States",
+  "category": "Cafe"
+ },
+ {
+  "city": "New York",
+  "country": "United States",
+  "category": "Museum"
+ },
+ {
+  "city": "New York",
+  "country": "United States",
+  "category": "Park"
+ },
+ {
+  "city": "New York",
+  "country": "United States",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Nice",
+  "country": "France",
+  "category": "Attraction"
+ },
+ {
+  "city": "Nice",
+  "country": "France",
+  "category": "Cafe"
+ },
+ {
+  "city": "Nice",
+  "country": "France",
+  "category": "Museum"
+ },
+ {
+  "city": "Nice",
+  "country": "France",
+  "category": "Park"
+ },
+ {
+  "city": "Nice",
+  "country": "France",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Odense",
+  "country": "Denmark",
+  "category": "Attraction"
+ },
+ {
+  "city": "Odense",
+  "country": "Denmark",
+  "category": "Cafe"
+ },
+ {
+  "city": "Odense",
+  "country": "Denmark",
+  "category": "Museum"
+ },
+ {
+  "city": "Odense",
+  "country": "Denmark",
+  "category": "Park"
+ },
+ {
+  "city": "Odense",
+  "country": "Denmark",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Osaka",
+  "country": "Japan",
+  "category": "Attraction"
+ },
+ {
+  "city": "Osaka",
+  "country": "Japan",
+  "category": "Cafe"
+ },
+ {
+  "city": "Osaka",
+  "country": "Japan",
+  "category": "Museum"
+ },
+ {
+  "city": "Osaka",
+  "country": "Japan",
+  "category": "Park"
+ },
+ {
+  "city": "Osaka",
+  "country": "Japan",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Ottawa",
+  "country": "Canada",
+  "category": "Attraction"
+ },
+ {
+  "city": "Ottawa",
+  "country": "Canada",
+  "category": "Cafe"
+ },
+ {
+  "city": "Ottawa",
+  "country": "Canada",
+  "category": "Museum"
+ },
+ {
+  "city": "Ottawa",
+  "country": "Canada",
+  "category": "Park"
+ },
+ {
+  "city": "Ottawa",
+  "country": "Canada",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Paris",
+  "country": "France",
+  "category": "Attraction"
+ },
+ {
+  "city": "Paris",
+  "country": "France",
+  "category": "Cafe"
+ },
+ {
+  "city": "Paris",
+  "country": "France",
+  "category": "Museum"
+ },
+ {
+  "city": "Paris",
+  "country": "France",
+  "category": "Park"
+ },
+ {
+  "city": "Paris",
+  "country": "France",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Pattaya",
+  "country": "Thailand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Pattaya",
+  "country": "Thailand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Pattaya",
+  "country": "Thailand",
+  "category": "Museum"
+ },
+ {
+  "city": "Pattaya",
+  "country": "Thailand",
+  "category": "Park"
+ },
+ {
+  "city": "Pattaya",
+  "country": "Thailand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Perth",
+  "country": "Australia",
+  "category": "Attraction"
+ },
+ {
+  "city": "Perth",
+  "country": "Australia",
+  "category": "Cafe"
+ },
+ {
+  "city": "Perth",
+  "country": "Australia",
+  "category": "Museum"
+ },
+ {
+  "city": "Perth",
+  "country": "Australia",
+  "category": "Park"
+ },
+ {
+  "city": "Perth",
+  "country": "Australia",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Phuket",
+  "country": "Thailand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Phuket",
+  "country": "Thailand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Phuket",
+  "country": "Thailand",
+  "category": "Museum"
+ },
+ {
+  "city": "Phuket",
+  "country": "Thailand",
+  "category": "Park"
+ },
+ {
+  "city": "Phuket",
+  "country": "Thailand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Attraction"
+ },
+ {
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Cafe"
+ },
+ {
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Museum"
+ },
+ {
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Park"
+ },
+ {
+  "city": "Porto",
+  "country": "Portugal",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Quebec City",
+  "country": "Canada",
+  "category": "Attraction"
+ },
+ {
+  "city": "Quebec City",
+  "country": "Canada",
+  "category": "Cafe"
+ },
+ {
+  "city": "Quebec City",
+  "country": "Canada",
+  "category": "Museum"
+ },
+ {
+  "city": "Quebec City",
+  "country": "Canada",
+  "category": "Park"
+ },
+ {
+  "city": "Quebec City",
+  "country": "Canada",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "category": "Museum"
+ },
+ {
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "category": "Park"
+ },
+ {
+  "city": "Queenstown",
+  "country": "New Zealand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Attraction"
+ },
+ {
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Cafe"
+ },
+ {
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Museum"
+ },
+ {
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Park"
+ },
+ {
+  "city": "Rome",
+  "country": "Italy",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Roskilde",
+  "country": "Denmark",
+  "category": "Attraction"
+ },
+ {
+  "city": "Roskilde",
+  "country": "Denmark",
+  "category": "Cafe"
+ },
+ {
+  "city": "Roskilde",
+  "country": "Denmark",
+  "category": "Museum"
+ },
+ {
+  "city": "Roskilde",
+  "country": "Denmark",
+  "category": "Park"
+ },
+ {
+  "city": "Roskilde",
+  "country": "Denmark",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "category": "Attraction"
+ },
+ {
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "category": "Cafe"
+ },
+ {
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "category": "Museum"
+ },
+ {
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "category": "Park"
+ },
+ {
+  "city": "Rotterdam",
+  "country": "Netherlands",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Salzburg",
+  "country": "Austria",
+  "category": "Attraction"
+ },
+ {
+  "city": "Salzburg",
+  "country": "Austria",
+  "category": "Cafe"
+ },
+ {
+  "city": "Salzburg",
+  "country": "Austria",
+  "category": "Museum"
+ },
+ {
+  "city": "Salzburg",
+  "country": "Austria",
+  "category": "Park"
+ },
+ {
+  "city": "Salzburg",
+  "country": "Austria",
+  "category": "Restaurant"
+ },
+ {
+  "city": "San Francisco",
+  "country": "United States",
+  "category": "Attraction"
+ },
+ {
+  "city": "San Francisco",
+  "country": "United States",
+  "category": "Cafe"
+ },
+ {
+  "city": "San Francisco",
+  "country": "United States",
+  "category": "Museum"
+ },
+ {
+  "city": "San Francisco",
+  "country": "United States",
+  "category": "Park"
+ },
+ {
+  "city": "San Francisco",
+  "country": "United States",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Seattle",
+  "country": "United States",
+  "category": "Attraction"
+ },
+ {
+  "city": "Seattle",
+  "country": "United States",
+  "category": "Cafe"
+ },
+ {
+  "city": "Seattle",
+  "country": "United States",
+  "category": "Museum"
+ },
+ {
+  "city": "Seattle",
+  "country": "United States",
+  "category": "Park"
+ },
+ {
+  "city": "Seattle",
+  "country": "United States",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Seoul",
+  "country": "South Korea",
+  "category": "Attraction"
+ },
+ {
+  "city": "Seoul",
+  "country": "South Korea",
+  "category": "Cafe"
+ },
+ {
+  "city": "Seoul",
+  "country": "South Korea",
+  "category": "Museum"
+ },
+ {
+  "city": "Seoul",
+  "country": "South Korea",
+  "category": "Park"
+ },
+ {
+  "city": "Seoul",
+  "country": "South Korea",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Seville",
+  "country": "Spain",
+  "category": "Attraction"
+ },
+ {
+  "city": "Seville",
+  "country": "Spain",
+  "category": "Cafe"
+ },
+ {
+  "city": "Seville",
+  "country": "Spain",
+  "category": "Museum"
+ },
+ {
+  "city": "Seville",
+  "country": "Spain",
+  "category": "Park"
+ },
+ {
+  "city": "Seville",
+  "country": "Spain",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Shanghai",
+  "country": "China",
+  "category": "Attraction"
+ },
+ {
+  "city": "Shanghai",
+  "country": "China",
+  "category": "Cafe"
+ },
+ {
+  "city": "Shanghai",
+  "country": "China",
+  "category": "Museum"
+ },
+ {
+  "city": "Shanghai",
+  "country": "China",
+  "category": "Park"
+ },
+ {
+  "city": "Shanghai",
+  "country": "China",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Stockholm",
+  "country": "Sweden",
+  "category": "Attraction"
+ },
+ {
+  "city": "Stockholm",
+  "country": "Sweden",
+  "category": "Cafe"
+ },
+ {
+  "city": "Stockholm",
+  "country": "Sweden",
+  "category": "Museum"
+ },
+ {
+  "city": "Stockholm",
+  "country": "Sweden",
+  "category": "Park"
+ },
+ {
+  "city": "Stockholm",
+  "country": "Sweden",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Attraction"
+ },
+ {
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Cafe"
+ },
+ {
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Museum"
+ },
+ {
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Park"
+ },
+ {
+  "city": "Sydney",
+  "country": "Australia",
+  "category": "Restaurant"
+ },
+ {
+  "city": "The Hague",
+  "country": "Netherlands",
+  "category": "Attraction"
+ },
+ {
+  "city": "The Hague",
+  "country": "Netherlands",
+  "category": "Cafe"
+ },
+ {
+  "city": "The Hague",
+  "country": "Netherlands",
+  "category": "Museum"
+ },
+ {
+  "city": "The Hague",
+  "country": "Netherlands",
+  "category": "Park"
+ },
+ {
+  "city": "The Hague",
+  "country": "Netherlands",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Tokyo",
+  "country": "Japan",
+  "category": "Attraction"
+ },
+ {
+  "city": "Tokyo",
+  "country": "Japan",
+  "category": "Cafe"
+ },
+ {
+  "city": "Tokyo",
+  "country": "Japan",
+  "category": "Museum"
+ },
+ {
+  "city": "Tokyo",
+  "country": "Japan",
+  "category": "Park"
+ },
+ {
+  "city": "Tokyo",
+  "country": "Japan",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Toronto",
+  "country": "Canada",
+  "category": "Attraction"
+ },
+ {
+  "city": "Toronto",
+  "country": "Canada",
+  "category": "Cafe"
+ },
+ {
+  "city": "Toronto",
+  "country": "Canada",
+  "category": "Museum"
+ },
+ {
+  "city": "Toronto",
+  "country": "Canada",
+  "category": "Park"
+ },
+ {
+  "city": "Toronto",
+  "country": "Canada",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Uppsala",
+  "country": "Sweden",
+  "category": "Attraction"
+ },
+ {
+  "city": "Uppsala",
+  "country": "Sweden",
+  "category": "Cafe"
+ },
+ {
+  "city": "Uppsala",
+  "country": "Sweden",
+  "category": "Museum"
+ },
+ {
+  "city": "Uppsala",
+  "country": "Sweden",
+  "category": "Park"
+ },
+ {
+  "city": "Uppsala",
+  "country": "Sweden",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "category": "Attraction"
+ },
+ {
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "category": "Cafe"
+ },
+ {
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "category": "Museum"
+ },
+ {
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "category": "Park"
+ },
+ {
+  "city": "Utrecht",
+  "country": "Netherlands",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Valencia",
+  "country": "Spain",
+  "category": "Attraction"
+ },
+ {
+  "city": "Valencia",
+  "country": "Spain",
+  "category": "Cafe"
+ },
+ {
+  "city": "Valencia",
+  "country": "Spain",
+  "category": "Museum"
+ },
+ {
+  "city": "Valencia",
+  "country": "Spain",
+  "category": "Park"
+ },
+ {
+  "city": "Valencia",
+  "country": "Spain",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Vancouver",
+  "country": "Canada",
+  "category": "Attraction"
+ },
+ {
+  "city": "Vancouver",
+  "country": "Canada",
+  "category": "Cafe"
+ },
+ {
+  "city": "Vancouver",
+  "country": "Canada",
+  "category": "Museum"
+ },
+ {
+  "city": "Vancouver",
+  "country": "Canada",
+  "category": "Park"
+ },
+ {
+  "city": "Vancouver",
+  "country": "Canada",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Venice",
+  "country": "Italy",
+  "category": "Attraction"
+ },
+ {
+  "city": "Venice",
+  "country": "Italy",
+  "category": "Cafe"
+ },
+ {
+  "city": "Venice",
+  "country": "Italy",
+  "category": "Museum"
+ },
+ {
+  "city": "Venice",
+  "country": "Italy",
+  "category": "Park"
+ },
+ {
+  "city": "Venice",
+  "country": "Italy",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Vienna",
+  "country": "Austria",
+  "category": "Attraction"
+ },
+ {
+  "city": "Vienna",
+  "country": "Austria",
+  "category": "Cafe"
+ },
+ {
+  "city": "Vienna",
+  "country": "Austria",
+  "category": "Museum"
+ },
+ {
+  "city": "Vienna",
+  "country": "Austria",
+  "category": "Park"
+ },
+ {
+  "city": "Vienna",
+  "country": "Austria",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Wellington",
+  "country": "New Zealand",
+  "category": "Attraction"
+ },
+ {
+  "city": "Wellington",
+  "country": "New Zealand",
+  "category": "Cafe"
+ },
+ {
+  "city": "Wellington",
+  "country": "New Zealand",
+  "category": "Museum"
+ },
+ {
+  "city": "Wellington",
+  "country": "New Zealand",
+  "category": "Park"
+ },
+ {
+  "city": "Wellington",
+  "country": "New Zealand",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Xian",
+  "country": "China",
+  "category": "Attraction"
+ },
+ {
+  "city": "Xian",
+  "country": "China",
+  "category": "Cafe"
+ },
+ {
+  "city": "Xian",
+  "country": "China",
+  "category": "Museum"
+ },
+ {
+  "city": "Xian",
+  "country": "China",
+  "category": "Park"
+ },
+ {
+  "city": "Xian",
+  "country": "China",
+  "category": "Restaurant"
+ },
+ {
+  "city": "Zurich",
+  "country": "Switzerland",
+  "category": "Attraction"
+ },
+ {
+  "city": "Zurich",
+  "country": "Switzerland",
+  "category": "Cafe"
+ },
+ {
+  "city": "Zurich",
+  "country": "Switzerland",
+  "category": "Museum"
+ },
+ {
+  "city": "Zurich",
+  "country": "Switzerland",
+  "category": "Park"
+ },
+ {
+  "city": "Zurich",
+  "country": "Switzerland",
+  "category": "Restaurant"
+ }
+]
