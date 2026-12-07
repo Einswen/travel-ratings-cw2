@@ -89,6 +89,15 @@ cd cw2/frontend && npm run build && npm run preview
 10. 开一个未登录窗口访问 `/manage`，展示被路由守卫挡回（10 秒）。
 11. 回编辑器讲代码（剩余时间）。
 
+## 四之二、代码讲解段的录制方式
+
+代码部分不录 VS Code 屏幕，改为播放 [video/Code_Walkthrough_Slides.pptx](video/Code_Walkthrough_Slides.pptx)：
+
+1. 打开 PPT，进入"演示者视图"。
+2. 每页备注里是本页旁白，照读即可；幻灯片本身只放代码截图与标题。
+3. 第 2–11 页对应脚本 2:40–4:30；封面页停留 3–4 秒。
+4. 截图来自真实 VS Code（16px 等宽字体、已关闭语法校验，避免红色报错线），每张的标题、首行、末行都用 OCR 核对过，没有截断。
+
 ## 五、常见问题
 
 | 现象 | 处理 |

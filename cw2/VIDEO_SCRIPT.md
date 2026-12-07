@@ -49,37 +49,44 @@
 
 > Administrators get one more surface. The account table changes a role and suspends or restores a member through one PATCH. The server refuses to change your own role and refuses to remove the last active administrator. A visitor who types the management URL is turned away by the route guard, and the API would answer 403 anyway.
 
-## 2:40–4:30 代码走查（约 285 词）
+## 2:40–4:30 代码走查（播放 PPT，旁白在备注里）
 
-**2:40–3:03 `explore.ts`：URL 状态与请求取消**
-- 操作：打开 `src/app/pages/explore.ts`，选中 `parseFilters` 调用与 `switchMap`。
+代码这段**不录 VS Code 屏幕**，改为播放 [Code_Walkthrough_Slides.pptx](video/Code_Walkthrough_Slides.pptx)（10 页 + 1 页封面），每页的**演讲者备注里就是这一页要说的话**。录制时打开 PowerPoint/Keynote 的"演示者视图"，照备注念。
 
-> The URL is the authoritative discovery state. parseFilters validates every parameter before it reaches the API. Form changes debounce, write to the URL, and the route stream re-requests. switchMap cancels the previous request, which keeps a late response from replacing newer results.
+| 页 | 时间 | 内容 | 文件与行号 |
+|---:|---|---|---|
+| 2 | 2:40–2:52 | URL 是检索状态的唯一来源，`switchMap` 取消旧请求 | `pages/explore.ts` 78–98 |
+| 3 | 2:52–3:02 | 输入防抖 300ms、下拉立即生效、写回 URL | `pages/explore.ts` 120–140 |
+| 4 | 3:02–3:14 | 类型化请求，`If-Match` 携带用户读到的版本 | `core/api.service.ts` 145–163 |
+| 5 | 3:14–3:22 | 管理员账户更新复用同一个 HTTP 边界 | `core/api.service.ts` 224–232 |
+| 6 | 3:22–3:36 | 编辑器保存草稿与 ETag，412/409 时阻止盲写 | `shared/review-editor.ts` 34–58 |
+| 7 | 3:36–3:48 | `travelPhoto` 拒绝静态地图与不安全协议 | `shared/travel-photo.ts` 1–24 |
+| 8 | 3:48–3:58 | 地点照片 → 城市照片 → 分类封面 | `shared/travel-photo.ts` 25–45 |
+| 9 | 3:58–4:08 | `restore()` 用 `/users/me` 验证身份，不信任本地角色 | `core/auth.service.ts` 20–40 |
+| 10 | 4:08–4:22 | 拦截器只给自家 API 加 Bearer；401 清会话；两个守卫 | `core/auth.service.ts` 45–62 |
+| 11 | 4:22–4:30 | loading / ready / error 一个 helper 统一 | `core/remote.ts` 1–24 |
 
-**3:03–3:25 `api.service.ts`：类型化请求、版本头与账户更新**
-- 操作：打开 `src/app/core/api.service.ts`，选中带 `If-Match` 的写请求、`catalog$` 与 `updateUser`。
+旁白原文（也写在每页备注里）：
 
-> Every request is typed and goes through one service. Mutations carry the version the user read. The catalog is a shared replayed request, invalidated after a confirmed write. Account updates use the same boundary, which is why the administrator action is one method, not a second HTTP layer.
-
-**3:25–3:47 `review-editor.ts`：草稿与冲突**
-- 操作：打开 `src/app/shared/review-editor.ts`，选中加载、保存与错误分支。
-
-> The editor keeps the draft when the server answers 412 or a concurrent 409, blocks blind retries, and offers an explicit reload of the latest version. A capacity 409 is reported as capacity, not as a stale edit.
-
-**3:47–4:07 照片映射：`travel-photo.ts` 与 `place-photos.ts`**
-- 操作：打开 `src/app/shared/travel-photo.ts`，再打开 `src/app/shared/place-photos.ts`。
-
-> Photographs resolve through one chain: a saved custom URL, then the place photograph from the generated city-and-category map, then the city photograph, then the category cover. A failed load drops to the next layer, so a broken image never leaves an empty card.
-
-**4:07–4:25 `auth.service.ts`：会话与权限**
-- 操作：打开 `src/app/core/auth.service.ts`，选中 `restore()`、拦截器与守卫。
-
-> Identity is restored by calling the API, not by trusting a stored role. The interceptor attaches the Bearer header only to our own API prefix, and a protected 401 clears the local session. Guards cover the account and destination pages; the server still authorises every protected write, including the new account update.
-
-**4:25–4:30 状态与取舍**
-- 操作：打开 `src/app/core/remote.ts`（只看一眼即可）。
-
-> Loading, ready and error states are one helper, so every page fails the same way.
+> **第 2 页** The URL is the authoritative discovery state. parseFilters validates every parameter before it reaches the API, and the route stream maps that state into a request. switchMap cancels the previous request, so a late response cannot replace newer results.
+>
+> **第 3 页** Search input is debounced by three hundred milliseconds; select changes are written immediately. Both write the canonical query into the URL with page one, so a bookmark, a refresh or the back button rebuilds the same request.
+>
+> **第 4 页** Every request is typed and goes through one service. Mutations carry the version the user read in If-Match, so the server rejects a stale edit with 412 instead of overwriting a newer version.
+>
+> **第 5 页** Account updates are one method on the same service, which is why the administrator role and status action needed no second HTTP layer.
+>
+> **第 6 页** The editor stores the ETag with the representation loaded into the form. When the server answers 412 or a concurrent 409, the draft stays in the form, saving is blocked, and reloading the latest version is an explicit action.
+>
+> **第 7 页** A saved custom URL wins first. Legacy static-map URLs are refused here, and unsafe schemes fall back. That single function keeps image logic out of every template.
+>
+> **第 8 页** photoFallback prefers the place photograph, then the city photograph, then the category cover. The directive also falls back on a failed load, so a broken image never leaves an empty card.
+>
+> **第 9 页** Restore calls GET /users/me with the stored token. A missing, expired or rejected token clears the session; the interface never trusts a stored role.
+>
+> **第 10 页** The interceptor attaches the Bearer header only to our own API prefix and clears the session on a protected 401. accountGuard and adminGuard protect the account and destination routes; the server still authorises every protected write.
+>
+> **第 11 页** One helper produces loading, ready and recoverable error states, so every page fails the same way and every failure offers a way back.
 
 ## 4:30–4:45 证据与运行（约 40 词）
 
