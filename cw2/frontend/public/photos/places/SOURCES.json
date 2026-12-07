@@ -28,28 +28,6 @@
     {
       "city": "Aalborg",
       "country": "Denmark",
-      "category": "Cafe",
-      "file": "/photos/places/aalborg/cafe-1.jpg",
-      "title": "Elektriniai jonvabaliai || Electric Fireflies",
-      "creator": "Aihara_lt",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/42591114@N05/4178254069"
-    },
-    {
-      "city": "Aalborg",
-      "country": "Denmark",
-      "category": "Cafe",
-      "file": "/photos/places/aalborg/cafe-2.jpg",
-      "title": "Elektriniai jonvabaliai || Electric Fireflies",
-      "creator": "Aihara_lt",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/42591114@N05/4179014864"
-    },
-    {
-      "city": "Aalborg",
-      "country": "Denmark",
       "category": "Museum",
       "file": "/photos/places/aalborg/museum-1.jpg",
       "title": "KUNSTEN Museum Aalborg 2007 detail",
@@ -358,28 +336,6 @@
     {
       "city": "Amsterdam",
       "country": "Netherlands",
-      "category": "Cafe",
-      "file": "/photos/places/amsterdam/cafe-1.jpg",
-      "title": "Mysterious Ways at Amsterdam Cafe",
-      "creator": "MarkScottAustinTX",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/57185608@N00/3652153326"
-    },
-    {
-      "city": "Amsterdam",
-      "country": "Netherlands",
-      "category": "Cafe",
-      "file": "/photos/places/amsterdam/cafe-2.jpg",
-      "title": "Mysterious Ways at Amsterdam Cafe",
-      "creator": "MarkScottAustinTX",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/57185608@N00/3651322337"
-    },
-    {
-      "city": "Amsterdam",
-      "country": "Netherlands",
       "category": "Museum",
       "file": "/photos/places/amsterdam/museum-1.jpg",
       "title": "Netherlands-4413 - Amsterdam Museum",
@@ -512,28 +468,6 @@
     {
       "city": "Antwerp",
       "country": "Belgium",
-      "category": "Park",
-      "file": "/photos/places/antwerp/park-1.jpg",
-      "title": "Antwerp Parking",
-      "creator": "Porfirio",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/21742608@N00/2969248035"
-    },
-    {
-      "city": "Antwerp",
-      "country": "Belgium",
-      "category": "Park",
-      "file": "/photos/places/antwerp/park-2.jpg",
-      "title": "Antwerp Parking meter 1",
-      "creator": "Stefn",
-      "license": "BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=23476671"
-    },
-    {
-      "city": "Antwerp",
-      "country": "Belgium",
       "category": "Restaurant",
       "file": "/photos/places/antwerp/restaurant-1.jpg",
       "title": "Antwerp restaurant",
@@ -552,17 +486,6 @@
       "license": "BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://www.flickr.com/photos/23566085@N00/3182819386"
-    },
-    {
-      "city": "Auckland",
-      "country": "New Zealand",
-      "category": "Attraction",
-      "file": "/photos/places/auckland/attraction-1.jpg",
-      "title": "tower at nite",
-      "creator": "scott1346",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/42549779@N06/33801578038"
     },
     {
       "city": "Auckland",
@@ -1073,17 +996,6 @@
     {
       "city": "Basel",
       "country": "Switzerland",
-      "category": "Park",
-      "file": "/photos/places/basel/park-2.jpg",
-      "title": "Basel parking, Tel Aviv",
-      "creator": "Avi1111 dr. avishai teicher",
-      "license": "BY-SA 3.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=33529299"
-    },
-    {
-      "city": "Basel",
-      "country": "Switzerland",
       "category": "Restaurant",
       "file": "/photos/places/basel/restaurant-1.jpg",
       "title": "Basel- Restaurant aus Holz, Kognumschau - LABW - Staatsarchiv Freiburg W 134 Nr. 110318a",
@@ -1359,17 +1271,6 @@
     {
       "city": "Berlin",
       "country": "Germany",
-      "category": "Cafe",
-      "file": "/photos/places/berlin/cafe-2.jpg",
-      "title": "Berlin Cafe",
-      "creator": "theglobalpanorama",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/121483302@N02/16271682239"
-    },
-    {
-      "city": "Berlin",
-      "country": "Germany",
       "category": "Museum",
       "file": "/photos/places/berlin/museum-1.jpg",
       "title": "Berlin - Museum für Naturkunde - Brachiosaurus brancai",
@@ -1388,17 +1289,6 @@
       "license": "BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/w/index.php?curid=2454759"
-    },
-    {
-      "city": "Berlin",
-      "country": "Germany",
-      "category": "Park",
-      "file": "/photos/places/berlin/park-1.jpg",
-      "title": "2 - Berlin parking at Leipzigerstrasse",
-      "creator": "TijsB",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/17997014@N00/4258815987"
     },
     {
       "city": "Berlin",
@@ -1432,17 +1322,6 @@
       "license": "BY-SA 4.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
       "source": "https://commons.wikimedia.org/w/index.php?curid=107688361"
-    },
-    {
-      "city": "Bern",
-      "country": "Switzerland",
-      "category": "Attraction",
-      "file": "/photos/places/bern/attraction-1.jpg",
-      "title": "Election 2016: Bernie Sanders NYC Fundraiser Draws Campaign Supporters Who Are 'Feelin' The Bern'",
-      "creator": "Michael Vadon",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/80038275@N00/21472070828"
     },
     {
       "city": "Bern",
@@ -1509,17 +1388,6 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/29584669@N00/4916716055"
-    },
-    {
-      "city": "Bern",
-      "country": "Switzerland",
-      "category": "Park",
-      "file": "/photos/places/bern/park-2.jpg",
-      "title": "Bern Parking",
-      "creator": "CoreForce",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/58441544@N00/2607177445"
     },
     {
       "city": "Bern",
@@ -1722,28 +1590,6 @@
     {
       "city": "Bordeaux",
       "country": "France",
-      "category": "Park",
-      "file": "/photos/places/bordeaux/park-1.jpg",
-      "title": "Bordeaux - Parking Victor Hugo",
-      "creator": "corno.fulgur75",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/129231073@N06/27882113261"
-    },
-    {
-      "city": "Bordeaux",
-      "country": "France",
-      "category": "Park",
-      "file": "/photos/places/bordeaux/park-2.jpg",
-      "title": "Bordeaux - Parking Victor Hugo",
-      "creator": "corno.fulgur75",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/129231073@N06/27925110746"
-    },
-    {
-      "city": "Bordeaux",
-      "country": "France",
       "category": "Restaurant",
       "file": "/photos/places/bordeaux/restaurant-1.jpg",
       "title": "Decorated Chocolate Mousse at Bordeaux Restaurant",
@@ -1855,17 +1701,6 @@
       "city": "Boston",
       "country": "United States",
       "category": "Restaurant",
-      "file": "/photos/places/boston/restaurant-1.jpg",
-      "title": "Gopchang Boston restaurant sign",
-      "creator": "chris.rycroft",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/193316968@N06/51514088664"
-    },
-    {
-      "city": "Boston",
-      "country": "United States",
-      "category": "Restaurant",
       "file": "/photos/places/boston/restaurant-2.jpg",
       "title": "Bab Alyemen Boston Restaurant",
       "creator": "clembore",
@@ -1971,17 +1806,6 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/19228420@N00/3497511754"
-    },
-    {
-      "city": "Braga",
-      "country": "Portugal",
-      "category": "Restaurant",
-      "file": "/photos/places/braga/restaurant-2.jpg",
-      "title": "Good Old Braga",
-      "creator": "Black_Claw",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/24833567@N03/22879706001"
     },
     {
       "city": "Brisbane",
@@ -2569,17 +2393,6 @@
     {
       "city": "Chengdu",
       "country": "China",
-      "category": "Cafe",
-      "file": "/photos/places/chengdu/cafe-2.jpg",
-      "title": "成都网吧-chengdu-xingkong-internet-bar-parallect-design",
-      "creator": "ShiyuZW",
-      "license": "CC0 1.0",
-      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=146215067"
-    },
-    {
-      "city": "Chengdu",
-      "country": "China",
       "category": "Museum",
       "file": "/photos/places/chengdu/museum-1.jpg",
       "title": "One corner of the Chengdu Museum of Contemporary Art",
@@ -2631,17 +2444,6 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/126110866@N08/50464661753"
-    },
-    {
-      "city": "Chengdu",
-      "country": "China",
-      "category": "Restaurant",
-      "file": "/photos/places/chengdu/restaurant-2.jpg",
-      "title": "Chengdu Restaurant",
-      "creator": "larrywkoester",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/126110866@N08/50465359246"
     },
     {
       "city": "Chiang Mai",
@@ -2851,17 +2653,6 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/29500824@N06/2756448869"
-    },
-    {
-      "city": "Chicago",
-      "country": "United States",
-      "category": "Restaurant",
-      "file": "/photos/places/chicago/restaurant-2.jpg",
-      "title": "Chicago Restaurant Week - Empty Restaurant",
-      "creator": "apple_pathways",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/57044549@N06/16445230201"
     },
     {
       "city": "Christchurch",
@@ -3109,17 +2900,6 @@
       "city": "Cologne",
       "country": "Germany",
       "category": "Cafe",
-      "file": "/photos/places/cologne/cafe-1.jpg",
-      "title": "Cologne Cafe Ghost Sign",
-      "creator": "pasa47",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/53301297@N00/54472610390"
-    },
-    {
-      "city": "Cologne",
-      "country": "Germany",
-      "category": "Cafe",
       "file": "/photos/places/cologne/cafe-2.jpg",
       "title": "Cologne Cafe",
       "creator": "pasa47",
@@ -3258,17 +3038,6 @@
       "license": "CC0 1.0",
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source": "https://www.flickr.com/photos/48125931@N00/37165454511"
-    },
-    {
-      "city": "Copenhagen",
-      "country": "Denmark",
-      "category": "Park",
-      "file": "/photos/places/copenhagen/park-1.jpg",
-      "title": "Arrogance of Space - Copenhagen Parking",
-      "creator": "Mikael Colville-Andersen",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/96425387@N00/23418386569"
     },
     {
       "city": "Copenhagen",
@@ -3703,34 +3472,12 @@
       "city": "Dresden",
       "country": "Germany",
       "category": "Park",
-      "file": "/photos/places/dresden/park-1.jpg",
-      "title": "Dresden Parking",
-      "creator": "El Gran Dee",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/13275668@N07/1457715025"
-    },
-    {
-      "city": "Dresden",
-      "country": "Germany",
-      "category": "Park",
       "file": "/photos/places/dresden/park-2.jpg",
       "title": "File:Mergus merganser in Dresden Park 114995231.jpg",
       "creator": "Kalispera Dell",
       "license": "BY 3.0",
       "license_url": "https://creativecommons.org/licenses/by/3.0/",
       "source": "https://commons.wikimedia.org/w/index.php?curid=37446079"
-    },
-    {
-      "city": "Dresden",
-      "country": "Germany",
-      "category": "Restaurant",
-      "file": "/photos/places/dresden/restaurant-1.jpg",
-      "title": "Dresden, Restaurant Pulverturm an der Frauenkirche",
-      "creator": "Polybert49",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/69460501@N04/9466851271"
     },
     {
       "city": "Dresden",
@@ -4219,17 +3966,6 @@
     {
       "city": "Fukuoka",
       "country": "Japan",
-      "category": "Cafe",
-      "file": "/photos/places/fukuoka/cafe-2.jpg",
-      "title": "Un café que promueve la virtud. Es refrescante ver que la gente discute lentamente el futuro de la ciudad.",
-      "creator": "ringo134",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/32688128@N00/51708803211"
-    },
-    {
-      "city": "Fukuoka",
-      "country": "Japan",
       "category": "Museum",
       "file": "/photos/places/fukuoka/museum-1.jpg",
       "title": "Fukuoka City Museum",
@@ -4472,28 +4208,6 @@
     {
       "city": "Ghent",
       "country": "Belgium",
-      "category": "Park",
-      "file": "/photos/places/ghent/park-1.jpg",
-      "title": "bike parking 2",
-      "creator": "Flowizm",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/68777082@N00/24863293729"
-    },
-    {
-      "city": "Ghent",
-      "country": "Belgium",
-      "category": "Park",
-      "file": "/photos/places/ghent/park-2.jpg",
-      "title": "bike parking 1",
-      "creator": "Flowizm",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/68777082@N00/24604173103"
-    },
-    {
-      "city": "Ghent",
-      "country": "Belgium",
       "category": "Restaurant",
       "file": "/photos/places/ghent/restaurant-1.jpg",
       "title": "3 Fonteinen Oude Geuze",
@@ -4715,17 +4429,6 @@
       "city": "Graz",
       "country": "Austria",
       "category": "Restaurant",
-      "file": "/photos/places/graz/restaurant-1.jpg",
-      "title": "Skybar on Schlossberg",
-      "creator": "theowl84",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/12717705@N02/2251109008"
-    },
-    {
-      "city": "Graz",
-      "country": "Austria",
-      "category": "Restaurant",
       "file": "/photos/places/graz/restaurant-2.jpg",
       "title": "Scheweinsmedaillons in Pfefferrahmsauce",
       "creator": "Criterion",
@@ -4765,17 +4468,6 @@
       "license": "BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://www.flickr.com/photos/10559879@N00/328976663"
-    },
-    {
-      "city": "Hamburg",
-      "country": "Germany",
-      "category": "Cafe",
-      "file": "/photos/places/hamburg/cafe-2.jpg",
-      "title": "Hamburg Cafe Uhrlaub",
-      "creator": "Ruboz",
-      "license": "BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=99456224"
     },
     {
       "city": "Hamburg",
@@ -4853,17 +4545,6 @@
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/131814204@N04/26174084717"
-    },
-    {
-      "city": "Hangzhou",
-      "country": "China",
-      "category": "Attraction",
-      "file": "/photos/places/hangzhou/attraction-2.jpg",
-      "title": "Pier on Solitary Island - Hangzhou",
-      "creator": "joiseyshowaa",
-      "license": "BY-SA 2.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-      "source": "https://www.flickr.com/photos/30201239@N00/5398041082"
     },
     {
       "city": "Hangzhou",
@@ -5099,17 +4780,6 @@
     {
       "city": "Innsbruck",
       "country": "Austria",
-      "category": "Cafe",
-      "file": "/photos/places/innsbruck/cafe-2.jpg",
-      "title": "Cafe In Innsbruck",
-      "creator": "schoschie",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/87569910@N00/8821253"
-    },
-    {
-      "city": "Innsbruck",
-      "country": "Austria",
       "category": "Museum",
       "file": "/photos/places/innsbruck/museum-1.jpg",
       "title": "Innsbruck-Museum Zeughaus-Staendestaat 1934-01ESD",
@@ -5209,17 +4879,6 @@
     {
       "city": "Kyoto",
       "country": "Japan",
-      "category": "Cafe",
-      "file": "/photos/places/kyoto/cafe-2.jpg",
-      "title": "Kyoto, Cafe IYEMON SALON KYOTO （伊右衛門サロン）",
-      "creator": "nekonomania",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/50093642@N03/4796478441"
-    },
-    {
-      "city": "Kyoto",
-      "country": "Japan",
       "category": "Museum",
       "file": "/photos/places/kyoto/museum-1.jpg",
       "title": "Kyoto Museum of School History gate",
@@ -5260,28 +4919,6 @@
       "license": "BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://www.flickr.com/photos/96301483@N05/26752825365"
-    },
-    {
-      "city": "Kyoto",
-      "country": "Japan",
-      "category": "Restaurant",
-      "file": "/photos/places/kyoto/restaurant-1.jpg",
-      "title": "Kyoto Restaurant",
-      "creator": "np&djjewell",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/10110263@N03/4648843387"
-    },
-    {
-      "city": "Kyoto",
-      "country": "Japan",
-      "category": "Restaurant",
-      "file": "/photos/places/kyoto/restaurant-2.jpg",
-      "title": "Kyoto Restaurant",
-      "creator": "thedailyenglishshow",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/61904084@N00/3935979122"
     },
     {
       "city": "Leuven",
@@ -5407,17 +5044,6 @@
     {
       "city": "Linz",
       "country": "Austria",
-      "category": "Attraction",
-      "file": "/photos/places/linz/attraction-2.jpg",
-      "title": "Linz never sleeps...",
-      "creator": "zeitfaenger.at",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/46652337@N06/12527651404"
-    },
-    {
-      "city": "Linz",
-      "country": "Austria",
       "category": "Cafe",
       "file": "/photos/places/linz/cafe-1.jpg",
       "title": "Linz Cafe Jindrak Herrenstrasse 22",
@@ -5458,17 +5084,6 @@
       "license": "BY-SA 2.0",
       "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
       "source": "https://commons.wikimedia.org/w/index.php?curid=48147473"
-    },
-    {
-      "city": "Linz",
-      "country": "Austria",
-      "category": "Park",
-      "file": "/photos/places/linz/park-1.jpg",
-      "title": "Colourful Fireworks",
-      "creator": "Theo Crazzolara",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/141324643@N05/46849134635"
     },
     {
       "city": "Linz",
@@ -5649,17 +5264,6 @@
     {
       "city": "London",
       "country": "United Kingdom",
-      "category": "Cafe",
-      "file": "/photos/places/london/cafe-2.jpg",
-      "title": "2005-06-19 - United Kingdom - England - London - Cafe in the Crypt",
-      "creator": "C. G. P. Grey",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=1187628"
-    },
-    {
-      "city": "London",
-      "country": "United Kingdom",
       "category": "Museum",
       "file": "/photos/places/london/museum-1.jpg",
       "title": "Fancy that of london - Museum Street, Holborn - road sign - WC1",
@@ -5683,45 +5287,12 @@
       "city": "London",
       "country": "United Kingdom",
       "category": "Park",
-      "file": "/photos/places/london/park-1.jpg",
-      "title": "Sunset in Locked Down London Park",
-      "creator": "sanshiro.kubota",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/126826552@N05/49786598322"
-    },
-    {
-      "city": "London",
-      "country": "United Kingdom",
-      "category": "Park",
       "file": "/photos/places/london/park-2.jpg",
       "title": "'A free drink' in a London park (c.1909)",
       "creator": "pellethepoet",
       "license": "BY 2.0",
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "source": "https://www.flickr.com/photos/47201412@N02/40072129235"
-    },
-    {
-      "city": "London",
-      "country": "United Kingdom",
-      "category": "Restaurant",
-      "file": "/photos/places/london/restaurant-1.jpg",
-      "title": "Four Seasons - Chinese Restaurant - Chinatown, London - restaurant sign",
-      "creator": "ell brown",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/39415781@N06/4043216596"
-    },
-    {
-      "city": "London",
-      "country": "United Kingdom",
-      "category": "Restaurant",
-      "file": "/photos/places/london/restaurant-2.jpg",
-      "title": "Loon Tao Chinese Restaurant - Chinatown, London - restaurant sign",
-      "creator": "ell brown",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/39415781@N06/4042811761"
     },
     {
       "city": "Lucerne",
@@ -6089,17 +5660,6 @@
     {
       "city": "Madrid",
       "country": "Spain",
-      "category": "Cafe",
-      "file": "/photos/places/madrid/cafe-2.jpg",
-      "title": "downtown madrid cafe",
-      "creator": "Dave_B_",
-      "license": "BY 2.0",
-      "license_url": "https://creativecommons.org/licenses/by/2.0/",
-      "source": "https://www.flickr.com/photos/54829270@N00/4382806220"
-    },
-    {
-      "city": "Madrid",
-      "country": "Spain",
       "category": "Museum",
       "file": "/photos/places/madrid/museum-1.jpg",
       "title": "Balónes de Oro at Real Madrid Museum",
@@ -6448,17 +6008,6 @@
       "license": "BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://commons.wikimedia.org/w/index.php?curid=188550579"
-    },
-    {
-      "city": "Marseille",
-      "country": "France",
-      "category": "Park",
-      "file": "/photos/places/marseille/park-1.jpg",
-      "title": "Place Jean Jaurès (Marseille) Parking Sud",
-      "creator": "LaloMassalia",
-      "license": "BY-SA 4.0",
-      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-      "source": "https://commons.wikimedia.org/w/index.php?curid=112021906"
     },
     {
       "city": "Marseille",

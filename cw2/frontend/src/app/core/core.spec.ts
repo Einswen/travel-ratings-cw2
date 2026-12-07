@@ -6,7 +6,7 @@ import { ApiService } from './api.service';
 import { AuthService, authInterceptor, safeReturnUrl } from './auth.service';
 import { DEFAULT_FILTERS, utcTimestamp } from './models';
 import { trendPeriod } from './trend-period';
-import { travelPhoto, photoFallback, placeFallback } from '../shared/travel-photo';
+import { travelPhoto, photoFallback, placeFallback, placePhotoChain, cityPhotoChain } from '../shared/travel-photo';
 import { ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from './filters';
 import { readSelections, SelectionService } from './selection.service';
@@ -187,6 +187,12 @@ describe('deep-link, comparison and error boundaries', () => {
   it('prefers the place photograph and falls back through city to category', () => {
     expect(placeFallback({ city_name: 'Madrid', category: 'Restaurant', _id: '0037ffa212314b772e00cec9' })).toBe('/photos/places/madrid/restaurant-1.jpg');
     expect(placeFallback({ city_name: 'Nowhere', category: 'Park', _id: 'missing' })).toBe('/photos/park.jpg');
+  });
+  it('orders the fallback chain from place to city to category', () => {
+    expect(placePhotoChain({ city_name: 'Madrid', category: 'Restaurant', _id: 'missing' }))
+      .toEqual(['/photos/cities/madrid.jpg', '/photos/restaurant.jpg']);
+    expect(placePhotoChain({ city_name: 'Nowhere', category: 'Park', _id: 'missing' }))
+      .toEqual(['/photos/park.jpg']);
   });
   it('prefers the destination photograph over the category cover', () => {
     expect(photoFallback('Aalborg', 'Park')).toBe('/photos/cities/aalborg.jpg');

@@ -34,7 +34,7 @@
   <img
     class="detail-photo"
     [appTravelPhoto]="place.image_url"
-    [fallbackPhoto]="photoFor(place)"
+    [photoChain]="chain(place)"
     alt=""
     width="1160"
     height="420"

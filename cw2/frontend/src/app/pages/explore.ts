@@ -17,7 +17,7 @@ import {
 import { ApiService } from '../core/api.service';
 import { DEFAULT_FILTERS, Filters, Page, Place } from '../core/models';
 import { RememberPosition, ListReady } from '../shared/list-position';
-import { TravelPhoto, categoryPhoto, placeFallback } from '../shared/travel-photo';
+import { TravelPhoto, categoryPhoto, placePhotoChain } from '../shared/travel-photo';
 import { PlaceFilters, validRatingRange, ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from '../core/filters';
 import { Remote, remote } from '../core/remote';
@@ -168,7 +168,7 @@ export class ExplorePage {
   categoryArt(category: string) {
     return categoryPhoto(category);
   }
-  photoFor(place: Place) {
-    return placeFallback(place);
+  chain(place: Place) {
+    return placePhotoChain(place);
   }
 }
