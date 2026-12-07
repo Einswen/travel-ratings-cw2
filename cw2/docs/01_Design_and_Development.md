@@ -62,6 +62,21 @@ The post-login destination is restricted to an internal path. Protocol-relative,
 
 The storage choice supports the existing Bearer-token API and tab-scoped sessions. An HttpOnly cookie design would reduce JavaScript access to credentials but would require a different server authentication and CSRF arrangement. Angular text binding carries contribution content; review HTML never runs through `innerHTML`.
 
+## Authentication architecture
+
+| Requirement | Implementation | Where |
+|---|---|---|
+| Bearer token | JWT signed with HS256, one hour, issued at login; the interceptor attaches the header only to `/api/v1` | core/auth.service.ts, core/api.service.ts |
+| Registration | `POST /auth/register` with a unique username and a 10-128 character password; the new account is signed in | pages/auth-page.ts |
+| Login | `POST /auth/login`, then a redirect to a validated internal path | pages/auth-page.ts, core/auth.service.ts |
+| Logout | `POST /auth/logout` revokes the token identifier server-side before local state clears | core/auth.service.ts |
+| User management | The account page edits the display name and deactivates the account. Administrators list accounts, change a role and deactivate or reactivate a member through `PATCH /users/{user_id}`; the server refuses self-change and removal of the last active administrator | pages/account.ts, pages/manage.ts, travel_api/auth.py |
+| CRUD permission control | Every write is checked for role and ownership on the server; the interface hides actions the current identity cannot perform | travel_api/auth.py, common.py, resources.py |
+| Shared state | Angular signals in services replace a store such as Pinia: AuthService holds the user and session notice, SelectionService holds the shortlist, and the catalog is a shared replayed request | core/auth.service.ts, core/selection.service.ts, core/api.service.ts |
+| Route guards | `accountGuard` and `adminGuard` protect account and destination routes; a deactivate guard protects unsaved editors | app.routes.ts, core/auth.service.ts |
+
+Session restore calls `GET /users/me`; a failed restore or a protected 401 clears the local identity and token.
+
 ## Version-aware review editing
 
 An edit begins by fetching the individual review with its ETag. The editor stores that ETag alongside the representation loaded into the form. PUT sends the original ETag as `If-Match`, which keeps the write pinned to the version the user read instead of whatever the server holds at save time.

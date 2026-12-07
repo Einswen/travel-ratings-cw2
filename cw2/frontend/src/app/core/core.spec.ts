@@ -38,6 +38,13 @@ describe('API contract and authentication', () => {
     const req = http.expectOne('/api/v1/cities/city/places/place/reviews');
     expect(req.request.method).toBe('POST'); expect(req.request.body.rating).toBe(5); req.flush({});
   });
+  it('sends an administrator account update with PATCH', () => {
+    api.updateUser('507f1f77bcf86cd799439011', { role: 'admin' }).subscribe();
+    const req = http.expectOne('/api/v1/users/507f1f77bcf86cd799439011');
+    expect(req.request.method).toBe('PATCH');
+    expect(req.request.body).toEqual({ role: 'admin' });
+    req.flush({});
+  });
   it('sends PUT with the version read by the editor', () => {
     api.updateReview('city', 'place', 'review', { rating: 3, comment: 'Revised.' }, '"12"').subscribe();
     const req = http.expectOne('/api/v1/cities/city/places/place/reviews/review');

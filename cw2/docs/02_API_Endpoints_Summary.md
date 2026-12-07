@@ -4,13 +4,13 @@
 
 The Travel Ratings frontend is an Angular application served from `http://127.0.0.1:4200`. It calls the CW1 Flask and MongoDB API through the same-origin prefix `/api/v1`, which the development server and the production preview proxy to `http://127.0.0.1:5002`. Keeping the API on the frontend origin removes the need for broad CORS permissions on the existing backend.
 
-The frontend exercises **41 business method/path combinations**. Each one is reached by a user action in the application and observed in the browser request log.
+The frontend exercises **42 business method/path combinations**: the 41 CW1 endpoints plus one administrator account update added for CW2. Each one is reached by a user action in the application and observed in the browser request log.
 
 ## Changes since CW1
 
 | Category | Endpoints | Change |
 |---|---|---|
-| Added | None | No endpoint was added for CW2 |
+| Added | `PATCH /users/{user_id}` | Administrators change a display name, role or account status |
 | Modified | None | No endpoint was changed for CW2 |
 | Reused | 41 method/path combinations | Every CW1 business endpoint is used by the interface |
 
@@ -32,6 +32,7 @@ Backend source: `Travel_Ratings_Runtime_Support.zip`.
 | Method | Path | Purpose | Access |
 |---|---|---|---|
 | GET | `/users` | Paginated account directory | Administrator |
+| PATCH | `/users/{user_id}` | Change a display name, role or account status | Administrator |
 | GET | `/users/me` | Restore the current identity | Authenticated |
 | PATCH | `/users/me` | Update the display name | Authenticated |
 | DELETE | `/users/me` | Deactivate the account and end its sessions | Authenticated; administrator self-deactivation refused |
@@ -297,7 +298,7 @@ Place summaries and place details share one type; the detail route adds `reviews
 
 ## Coverage evidence
 
-All 41 combinations were observed from Angular pages across three recorded browser suites (baseline, extended and journey). `evidence/api-coverage.json` records the method, path and observation for each; `scripts/audit_api_coverage.py` compares the browser request logs against the CW1 route map and reports 41/41.
+All 42 combinations were observed from Angular pages across three recorded browser suites (baseline, extended and journey). `evidence/api-coverage.json` records the method, path and observation for each; `scripts/audit_api_coverage.py` compares the browser request logs against the CW1 route map and reports 42/42.
 
 | Suite | Scope |
 |---|---|

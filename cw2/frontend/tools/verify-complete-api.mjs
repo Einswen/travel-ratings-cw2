@@ -96,6 +96,22 @@ try {
  await check('Administrator account lists and paginated audit logs show server data',async()=>{
   await page.getByRole('button',{name:'Accounts',exact:true}).click();await page.getByRole('rowheader',{name:'admin',exact:true}).waitFor();await a11y('Administrator accounts');await page.getByRole('button',{name:'Activity',exact:true}).click();await page.getByRole('rowheader',{name:'city.update',exact:true}).first().waitFor();await screenshot('10-activity-log.png');await a11y('Administrator activity');
  });
+ await check('Administrators change a member role and account status',async()=>{
+  const member='cw2_role_'+Date.now();
+  const created=await context.request.post(base+'/api/v1/auth/register',{data:{username:member,password:'RoleCheck!2026',display_name:'Role Check'}});
+  assert.equal(created.status(),201);
+  await page.getByRole('button',{name:'Accounts',exact:true}).click();
+  await page.getByRole('rowheader',{name:'admin',exact:true}).waitFor();
+  for(let i=0;i<8;i++){if(await page.getByRole('rowheader',{name:member,exact:true}).count())break;const next=page.getByRole('button',{name:'Next accounts',exact:true});if(await next.isDisabled())break;await next.click();await page.waitForTimeout(300);}
+  await page.getByLabel('Role for '+member,{exact:true}).selectOption('admin');
+  await page.getByText('Role changed to admin.',{exact:true}).waitFor();
+  await page.getByLabel('Role for '+member,{exact:true}).selectOption('user');
+  await page.getByText('Role changed to user.',{exact:true}).waitFor();
+  await page.getByRole('row',{name:new RegExp(member)}).getByRole('button',{name:'Deactivate',exact:true}).click();
+  await page.getByText('Account deactivated.',{exact:true}).waitFor();
+  await page.getByRole('row',{name:new RegExp(member)}).getByRole('button',{name:'Reactivate',exact:true}).click();
+  await page.getByText('Account reactivated.',{exact:true}).waitFor();
+ });
  await check('Administrative deletion removes the selected place and city',async()=>{
   await page.getByRole('button',{name:'Destinations',exact:true}).click();await page.getByRole('button',{name:'Delete '+placeName,exact:true}).click();await page.getByText('Place deleted.',{exact:true}).waitFor();await page.getByRole('link',{name:placeName,exact:true}).waitFor({state:'hidden'});await page.getByRole('button',{name:'Delete '+cityName,exact:true}).click();await page.getByText('City deleted.',{exact:true}).waitFor();assert.equal((await context.request.get(base+'/api/v1/cities/'+cityId)).status(),404);cityId='';
  });

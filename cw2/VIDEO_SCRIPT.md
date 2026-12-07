@@ -1,4 +1,6 @@
-# CW2 视频脚本（2026-12-07 版，目标 4:50 / 上限 5:00）
+# CW2 视频脚本（2026-12-07 版，目标 4:45 / 上限 5:00）
+
+> 标定参考：两份 90/91 分样例视频时长为 4:46 和 4:44（1080p，含旁白），都比 5:00 提前约 15 秒结束。本稿按 4:45 编排，留 15 秒余量。
 
 录制前按 [DEMO_GUIDE.md](DEMO_GUIDE.md) 起好三个服务。语速约 140 词/分钟，旁白合计约 700 词。英文口播可直接照读，中文是操作提示，不要念。
 
@@ -65,14 +67,14 @@
 **4:10–4:30 `auth.service.ts`：会话与权限**
 - 操作：打开 `src/app/core/auth.service.ts`，选中 `restore()`、拦截器与守卫。
 
-> Identity is restored by calling the API, not by trusting a stored role. The interceptor attaches the Bearer header only to our own API prefix, and a protected 401 clears the local session. Route guards cover the account and destination pages; the server still authorises every protected write.
+> Identity is restored by calling the API, not by trusting a stored role. The interceptor attaches the Bearer header only to our own API prefix, and a protected 401 clears the local session. Route guards cover the account and destination pages; the server still authorises every protected write. Admin accounts also change a role or deactivate a member here, and the server refuses self-change and the removal of the last administrator.
 
 **4:30–4:40 状态与取舍**
 - 操作：打开 `src/app/core/remote.ts`。
 
 > Loading, ready and recoverable error states are one small helper, so every page handles failure the same way. State stays in the router instead of a global store because one query, one session and three selections do not need a second source of truth.
 
-## 4:40–4:55 证据与运行（约 60 词）
+## 4:35–4:48 证据与运行（约 60 词）
 
 **画面**：切到 Testing Summary 第一页，再切回应用。
 
@@ -80,6 +82,6 @@
 
 ## 录制检查
 
-1. 时长 ≤ 5:00，全程有声，浏览器演示里至少出现一次真实的创建、修改、删除。
+1. 时长 ≤ 5:00（按样例控制在 4:45 左右），全程有声，浏览器演示里至少出现一次真实的创建、修改、删除。
 2. 不要念文件路径以外的代码行，讲到"为什么"就停。
 3. 导出后命名 `B01089110_Bowen_LAI_CW2_Video.mp4`，放进 `cw2/final_submission/`。

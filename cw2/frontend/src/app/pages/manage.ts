@@ -123,6 +123,36 @@ export class ManagePage {
       .pipe(takeUntilDestroyed(this.destroy))
       .subscribe({ next: (r) => this.users.set(r), error: (e) => this.error.set(errorMessage(e)) });
   }
+  setRole(user: User & { active: boolean }, role: 'user' | 'admin') {
+    if (user.role === role) return;
+    this.changeUser(user, { role }, `Role changed to ${role}.`);
+  }
+  toggleActive(user: User & { active: boolean }) {
+    const next = !user.active;
+    if (!confirm(`${next ? 'Reactivate' : 'Deactivate'} ${user.username}?`)) return;
+    this.changeUser(user, { active: next }, next ? 'Account reactivated.' : 'Account deactivated.');
+  }
+  private changeUser(
+    user: User & { active: boolean },
+    patch: { role?: 'user' | 'admin'; active?: boolean },
+    message: string,
+  ) {
+    this.busy.set(true);
+    this.error.set('');
+    this.api
+      .updateUser(user._id, patch)
+      .pipe(
+        finalize(() => this.busy.set(false)),
+        takeUntilDestroyed(this.destroy),
+      )
+      .subscribe({
+        next: () => {
+          this.notice.set(message);
+          this.loadUsers();
+        },
+        error: (e) => this.error.set(errorMessage(e)),
+      });
+  }
   loadAudit(page = this.auditPage()) {
     this.auditPage.set(page);
     this.api

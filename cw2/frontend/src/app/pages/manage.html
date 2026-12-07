@@ -285,6 +285,7 @@
             <th scope="col">Display name</th>
             <th scope="col">Role</th>
             <th scope="col">Status</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -294,6 +295,20 @@
               <td>{{ user.display_name }}</td>
               <td>{{ user.role }}</td>
               <td>{{ user.active ? 'Active' : 'Deactivated' }}</td>
+              <td class="user-actions">
+                <select
+                  [value]="user.role"
+                  [attr.aria-label]="'Role for ' + user.username"
+                  [disabled]="busy()"
+                  (change)="setRole(user, $any($event.target).value)"
+                >
+                  <option value="user">user</option>
+                  <option value="admin">admin</option>
+                </select>
+                <button class="secondary" [disabled]="busy()" (click)="toggleActive(user)">
+                  {{ user.active ? 'Deactivate' : 'Reactivate' }}
+                </button>
+              </td>
             </tr>
           }
         </tbody>

@@ -66,7 +66,7 @@ cd cw2/frontend && npm run build && npm run preview
 
 ### 账户与管理员
 - `/account`：改昵称；普​通账号可停用（停用后所有旧 token 立即失效）。
-- `/manage`（admin）：城市/场所的新增、PATCH 改字段、PUT 整体替换、删除；账户目录；审计日志；`/health` 连接状态。
+- `/manage`（admin）：城市/场所的新增、PATCH 改字段、PUT 整体替换、删除；账户目录里**可改角色、停用/恢复账号**；审计日志；`/health` 连接状态。
 - 非管理员访问 `/manage` 会被路由守卫挡回，直接调接口则由服务端返回 403。
 
 ### 全局

@@ -123,3 +123,27 @@ def delete_me():
 @required(admin=True)
 def users():
     return respond(page([public(u) for u in db().users.find().sort('username', 1)]))
+
+
+@bp.patch('/users/<user_id>')
+@required(admin=True)
+def update_user(user_id):
+    target = db().users.find_one({'_id': oid(user_id)})
+    if not target:
+        abort(404, description='Account not found.')
+    if target['_id'] == g.user['_id']:
+        abort(403, description='Administrators cannot change their own role or status here.')
+    data = body(['display_name', 'role', 'active'])
+    if 'display_name' in data:
+        data['display_name'] = text(data['display_name'], 'display_name', 80)
+    if 'role' in data and data['role'] not in ('user', 'admin'):
+        abort(400, description='role must be user or admin.')
+    if 'active' in data and type(data['active']) is not bool:
+        abort(400, description='active must be boolean.')
+    removed_admin = target['role'] == 'admin' and target['active'] and (
+        data.get('role') == 'user' or data.get('active') is False)
+    if removed_admin and db().users.count_documents({'role': 'admin', 'active': True}) <= 1:
+        abort(409, description='The last active administrator cannot be demoted or deactivated.')
+    db().users.update_one({'_id': target['_id']}, {'$set': data})
+    audit('user.update', str(target['_id']))
+    return respond(public({**target, **data}))

@@ -225,6 +225,9 @@ export class ApiService {
       params: { page, page_size: 20 },
     });
   }
+  updateUser(id: string, patch: { display_name?: string; role?: 'user' | 'admin'; active?: boolean }) {
+    return this.http.patch<User & { active: boolean }>(`${this.base}/users/${id}`, patch);
+  }
   audit(page = 1) {
     return this.http
       .get<Page<Audit>>(`${this.base}/admin/audit`, {

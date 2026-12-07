@@ -103,7 +103,7 @@ Your account offers an editable display name, sign-out and, for ordinary account
 
 Destinations lists cities and the selected city's places. Add or edit with named form fields for names, country/category, description, address, coordinates, image URL, access and price. Save changed fields uses PATCH; replace editable details uses PUT and removes optional fields left blank. Updates retain nested children according to CW1's contract. Delete actions explain cascading removal and require confirmation. Version conflicts retain the form draft and offer Reload saved details.
 
-Accounts and Activity show paginated server collections. The desk also displays the current service connection. Server authorization protects these capabilities independently of route guards.
+Accounts lists every account with its role and status; the role selector and the Deactivate/Reactivate action write through `PATCH /users/{user_id}`, guarded by the server against self-change and against removing the last active administrator. Activity shows the paginated audit collection. The desk also displays the current service connection. Server authorization protects these capabilities independently of route guards.
 
 ## Photograph sources
 
