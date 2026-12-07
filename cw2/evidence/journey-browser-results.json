@@ -1,57 +1,57 @@
 {
-  "generatedAt": "2026-12-07T06:51:48.917Z",
+  "generatedAt": "2026-12-07T07:42:20.925Z",
   "base": "http://127.0.0.1:4201",
   "browser": "159.0.8154.6",
   "checks": [
     {
       "name": "A new city invalidates the catalog and cities beyond page one stay selectable",
       "status": "passed",
-      "milliseconds": 1819
+      "milliseconds": 1488
     },
     {
       "name": "Saved place and city photographs render publicly and new categories appear immediately",
       "status": "passed",
-      "milliseconds": 602
+      "milliseconds": 678
     },
     {
       "name": "City filters, detail navigation and sign-in return preserve the complete journey",
       "status": "passed",
-      "milliseconds": 1215
+      "milliseconds": 1244
     },
     {
       "name": "City filtering rejects inverted ratings locally and recovers without clearing context",
       "status": "passed",
-      "milliseconds": 143
+      "milliseconds": 146
     },
     {
       "name": "A failed saved image falls back to a real local travel photograph",
       "status": "passed",
-      "milliseconds": 119
+      "milliseconds": 122
     },
     {
       "name": "Daily, weekly and quarterly trends expose precise periods and all-category series stay separate",
       "status": "passed",
-      "milliseconds": 2105
+      "milliseconds": 2101
     },
     {
       "name": "Overview totals match the API and inverted dates show actionable validation",
       "status": "passed",
-      "milliseconds": 54
+      "milliseconds": 50
     },
     {
       "name": "A deleted last item on a city page recovers to the last available page",
       "status": "passed",
-      "milliseconds": 80
+      "milliseconds": 69
     },
     {
       "name": "Deleted destinations provide a clear return path and recoverable catalog failures offer retry",
       "status": "passed",
-      "milliseconds": 657
+      "milliseconds": 778
     },
     {
       "name": "New overview and city filters fit mobile and tablet widths",
       "status": "passed",
-      "milliseconds": 833
+      "milliseconds": 697
     }
   ],
   "errors": [],
