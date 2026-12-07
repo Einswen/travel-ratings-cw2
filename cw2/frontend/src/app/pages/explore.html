@@ -145,7 +145,7 @@
             aria-hidden="true"
             ><img
               [appTravelPhoto]="place.image_url"
-              [fallbackPhoto]="categoryArt(place.category, place.city_name)"
+              [fallbackPhoto]="photoFor(place)"
               alt=""
               width="520"
               height="300"

@@ -6,14 +6,14 @@
 
 **画面**：`http://127.0.0.1:4200/explore` 首屏，停 2 秒再缓慢下滚一屏，让卡片照片露出来。
 
-> This is Travel Ratings, an Angular front end for the CW1 Flask and MongoDB API. It helps a traveller find a place, judge the evidence behind its rating, and contribute a review without losing work. The data covers one hundred cities and one thousand places, and every city carries its own licensed photograph.
+> This is Travel Ratings, an Angular front end for the CW1 Flask and MongoDB API. It helps a traveller find a place, judge the evidence behind its rating, and contribute a review without losing work. The data covers one hundred cities and one thousand places, and each place carries its own licensed photograph.
 
 ## 0:20–2:35 浏览器演示（约 300 词）
 
 **0:20–0:50 检索与照片**
 - 操作：搜索框输入 `museum`；国家选 `Japan`；排序选评分从高到低。滚动结果，指出不同城市的照片不同。
 
-> Discovery combines name search, country, category, rating, access and ordering, and each card shows the photograph of its own city. Typing waits three hundred milliseconds; select changes apply immediately. The query is written into the URL, so this exact result is shareable and survives a refresh.
+> Discovery combines name search, country, category, rating, access and ordering, and each card shows a licensed photograph matched to that place's city and category. Typing waits three hundred milliseconds; select changes apply immediately. The query is written into the URL, so this exact result is shareable and survives a refresh.
 
 **0:50–1:10 翻页与就地更新**
 - 操作：翻到第 2 页；然后改一个筛选，展示旧结果保留 + 更新提示。
@@ -57,10 +57,10 @@
 
 > The editor keeps the draft when the server answers 412 or a concurrent 409, blocks blind retries, and offers an explicit reload of the latest version. A capacity 409 is reported as capacity, not as a stale edit.
 
-**3:50–4:10 照片映射：`travel-photo.ts` 与 `city-photos.ts`**
-- 操作：打开 `src/app/shared/travel-photo.ts`，再打开 `src/app/shared/city-photos.ts`，指一下映射表与 `photoFallback`。
+**3:50–4:10 照片映射：`travel-photo.ts`、`place-photos.ts` 与 `city-photos.ts`**
+- 操作：打开 `src/app/shared/travel-photo.ts`，再打开 `src/app/shared/place-photos.ts`，指一下映射表与 `placeFallback`。
 
-> Photographs resolve through a single chain: a saved custom URL, then the city photograph from this generated map, then the category cover. The map is built from the Commons filenames, and the directive falls back on a failed load, so a broken image never leaves an empty card.
+> Photographs resolve through one chain: a saved custom URL, then the place photograph from the generated city-and-category map, then the city photograph, then the category cover. A failed load drops to the next layer, so a broken image never leaves an empty card.
 
 **4:10–4:30 `auth.service.ts`：会话与权限**
 - 操作：打开 `src/app/core/auth.service.ts`，选中 `restore()`、拦截器与守卫。

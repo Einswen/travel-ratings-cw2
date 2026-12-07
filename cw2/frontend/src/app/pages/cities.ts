@@ -21,7 +21,7 @@ import {
 } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { RememberPosition, ReturnTo, ListReady } from '../shared/list-position';
-import { TravelPhoto, photoFallback } from '../shared/travel-photo';
+import { TravelPhoto, photoFallback, placeFallback } from '../shared/travel-photo';
 import { PlaceFilters, validRatingRange, ratingRangeError } from '../shared/place-filters';
 import { parseFilters } from '../core/filters';
 import { DEFAULT_FILTERS, Filters, Page, Place, City } from '../core/models';
@@ -208,6 +208,9 @@ export class CitiesPage {
   photo(category: string, city?: string) {
     return photoFallback(city, category);
   }
+  photoFor(place: Place) {
+    return placeFallback(place);
+  }
   private readonly reload$ = new Subject<void>();
   readonly page = signal(1);
   readonly form = inject(FormBuilder).nonNullable.group({
@@ -375,7 +378,7 @@ export class CitiesPage {
                   aria-hidden="true"
                   ><img
                     [appTravelPhoto]="place.image_url"
-                    [fallbackPhoto]="photo(place.category, place.city_name)"
+                    [fallbackPhoto]="photoFor(place)"
                     alt=""
                     loading="lazy"
                     width="800"
@@ -545,5 +548,8 @@ export class CityPage {
   }
   photo(category: string, city?: string) {
     return photoFallback(city, category);
+  }
+  photoFor(place: Place) {
+    return placeFallback(place);
   }
 }

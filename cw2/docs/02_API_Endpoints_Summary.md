@@ -317,6 +317,7 @@ All 41 combinations were observed from Angular pages across three recorded brows
 | Nunito | Vernon Adams, Cyreal, Jacques Le Bailly; SIL Open Font License | Self-hosted rounded typography |
 | Unsplash photography | Unsplash License | Six category covers; source URLs and hashes in `public/photos/SOURCES.json` |
 | Wikimedia Commons photography | Wikimedia contributors | One licensed photograph per fixture city; author, licence and file page per image in `public/photos/cities/SOURCES.json` |
+| Openverse photography | Wikimedia, Flickr and other open collections | Two licensed photographs per city and place category where available; 943 files cover 98 cities. Title, creator, licence and source page in `public/photos/places/SOURCES.json` |
 | OpenStreetMap | OpenStreetMap contributors | Coordinate link opened in a separate tab |
 | Project SVG sprite | Original work | Navigation and task icons |
 

@@ -2,13 +2,13 @@
 
 ## Result and purpose
 
-Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **41 browser acceptance scenarios** and **35 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
+Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **41 browser acceptance scenarios** and **36 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
 
 The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.
 
 ## Environment and commands
 
-- Baseline recorded at 2026-12-07T06:51:23.757Z; extended run 2026-12-07T06:51:38.542Z; journey regressions 2026-12-07T06:51:48.917Z (all UTC), Asia/Shanghai browser timezone.
+- Baseline recorded at 2026-12-07T07:41:56.810Z; extended run 2026-12-07T07:42:10.886Z; journey regressions 2026-12-07T07:42:20.925Z (all UTC), Asia/Shanghai browser timezone.
 - Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.
 - Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.
 - Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.
@@ -101,15 +101,16 @@ The journey regressions cover the former audit gaps: catalog pagination beyond 1
 | U24 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
 | U25 | distinguishes daily, weekly, monthly and quarterly periods in UTC | core/core.spec.ts |
 | U26 | keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs | core/core.spec.ts |
-| U27 | prefers the destination photograph over the category cover | core/core.spec.ts |
-| U28 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
-| U29 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
-| U30 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
-| U31 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
-| U32 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
-| U33 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
-| U34 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
-| U35 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
+| U27 | prefers the place photograph and falls back through city to category | core/core.spec.ts |
+| U28 | prefers the destination photograph over the category cover | core/core.spec.ts |
+| U29 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
+| U30 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
+| U31 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
+| U32 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
+| U33 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
+| U34 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
+| U35 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
+| U36 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
 
 HTTP tests inspect method, body, query parameters and headers. Editor tests assert pending-state deduplication, original ETag use, whitespace validation, retained input after failure and conflict blocking. The UTC boundary test ensures a timezone-less UTC period from PyMongo is explicitly suffixed before browser date formatting.
 
