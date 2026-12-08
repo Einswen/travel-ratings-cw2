@@ -37,18 +37,18 @@ conflict.
 二、演示脚本 / Demo script（0:00–2:45）
 ============================================================
 
-[0:00–0:18] 领域与目标 / Area and purpose
+[0:00–0:24] 自我介绍与领域 / About me and the area
 画面 / On screen：
   打开 /explore 首屏，停 2 秒，缓慢下滚一屏。
   Open /explore, hold for two seconds, scroll one screen.
 中文旁白（对照）：
-  这是 Travel Ratings，CW1 Flask 与 MongoDB 接口的 Angular 前端。它帮旅行者找到地点、
-  判断评分背后的证据、并贡献评论而不丢失草稿。100 个城市、1000 个地点，每个地点有自己的授权照片。
+  大家好，我是赖博文（Bowen LAI），学号 B01089110。这是 Travel Ratings，
+  CW1 Flask 与 MongoDB 接口的 Angular 前端；前端、认证、管理员功能、文档和测试由我独立完成。
 English（照读 / say）：
-  This is Travel Ratings, an Angular front end for the CW1 Flask and MongoDB API.
-  It helps a traveller find a place, judge the evidence behind its rating, and
-  contribute a review without losing work. One hundred cities, one thousand places,
-  each with its own licensed photograph.
+  Hello, I am Bowen LAI, student number B01089110. COM661 CW2 is individual work;
+  I built the Angular application, its authentication and administrator features,
+  and the documentation and tests. This video has three parts: the interface with a
+  live demo, the code walkthrough, and the testing evidence.
 
 [0:18–0:42] 检索与照片 / Discovery and photographs
 画面 / On screen：

@@ -2,17 +2,19 @@
 
 > 旁白 571 词，按 140 词/分钟约 4:05，留 45 秒给操作停顿，总长控制在 4:50。两份 90/91 分样例为 4:46 和 4:44。
 >
-> 本版修正：检索演示改用能翻页的筛选（country=Japan 共 50 条 / 5 页），对比页提前放好三个地点；代码段播放 PPT，旁白在备注里。
+> 本版修正：开头加入自我介绍；检索演示改用能翻页的筛选（country=Japan 共 50 条 / 5 页）；对比页提前放好三个地点；全稿合并为 18 页 PPT，代码段旁白在备注里。
 
 录制前按 [DEMO_GUIDE.md](DEMO_GUIDE.md) 起好三个服务。英文口播可直接照读，中文是操作提示，不要念。
 
-## 0:00–0:18 领域与目标（42 词）
+## 0:00–0:24 自我介绍与领域（约 70 词）
 
-**画面**：`http://127.0.0.1:4200/explore` 首屏，停 2 秒再缓慢下滚一屏，让卡片照片露出来。
+**画面**：`http://127.0.0.1:4200/explore` 首屏，停在首屏不动。
 
-> This is Travel Ratings, an Angular front end for the CW1 Flask and MongoDB API. It helps a traveller find a place, judge the evidence behind its rating, and contribute a review without losing work. One hundred cities, one thousand places, each with its own licensed photograph.
+> Hello, I am Bowen LAI, student number B01089110. COM661 CW2 is individual work; I built the Angular application, its authentication and administrator features, and the documentation and tests. This video has three parts: the interface with a live demo, the code walkthrough, and the testing evidence.
 
-## 0:18–0:42 检索与照片（46 词）
+中文对照：大家好，我是赖博文（Bowen LAI），学号 B01089110。COM661 CW2 是个人作业，前端由我独立完成：Angular 应用、认证与管理员功能、文档和测试。视频分三部分：界面与实时演示、代码讲解、测试证据。
+
+## 0:24–0:42 检索与照片（46 词）
 
 - 操作：国家选 `Japan`（50 条结果），滚动一屏，指出不同地点照片不同。
 
@@ -85,7 +87,7 @@
 
 ## 录制检查
 
-1. 时长 ≤ 5:00，目标 4:50，全程有声。
+1. 时长 ≤ 5:00，目标 4:50，全程有声；开头 10 秒是自我介绍（赖博文 / Bowen LAI / B01089110）。
 2. 确保演示里出现：翻页成功、收窄结果、三个地点进对比、评论的增改删、管理员改角色/停用/恢复、未登录访问 `/manage` 被挡。
 3. 代码段用 PPT 演示者视图，照备注念；不要额外念文件路径。
 4. 导出后命名 `B01089110_Bowen_LAI_CW2_Video.mp4`，放进 `cw2/final_submission/`。
