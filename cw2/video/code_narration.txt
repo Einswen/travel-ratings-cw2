@@ -1,0 +1,13 @@
+Let me move to the code, starting with the discovery state in explore.ts.
+This block turns the query string into one stream: every route change is parsed, switchMap replaces the request in flight, and scan keeps the last good page on screen while the next loads.
+That is why a slow response cannot overwrite a newer search.
+Next, the API service.
+Every mutation goes through this service, and this is the review update: the key line is If-Match, which carries the version the user read, so a concurrent save gets 412 instead of being overwritten.
+Then the review editor, and this is the whole save method.
+It refuses to run twice, chooses create or update, and on failure keeps the draft and records whether the error was a version conflict.
+After that, the administrator update.
+One private method carries both the role change and suspend or restore, so busy state, errors and the refresh behave the same.
+Now the photograph chain.
+The directive holds an ordered candidate list and steps to the next on each load error: place, then city, then category cover, without restarting when Angular re-renders.
+Finally, authentication.
+Restore asks the API who the token belongs to instead of trusting storage, and the interceptor attaches Bearer only to our own API prefix; a protected 401 clears the session, and the guards redirect.
