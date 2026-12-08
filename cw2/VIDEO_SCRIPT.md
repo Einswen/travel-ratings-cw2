@@ -1,93 +1,74 @@
-# CW2 视频脚本（2026-12-07 版，目标 4:50 / 上限 5:00）
+# CW2 视频稿件（发言稿版，目标 4:50 / 上限 5:00）
 
-> 旁白 571 词，按 140 词/分钟约 4:05，留 45 秒给操作停顿，总长控制在 4:50。两份 90/91 分样例为 4:46 和 4:44。
->
-> 本版修正：开头加入自我介绍；检索演示改用能翻页的筛选（country=Japan 共 50 条 / 5 页）；对比页提前放好三个地点；全稿合并为 18 页 PPT，代码段旁白在备注里。
+> 口播 522 词，按 140 词/分钟约 3:44，加操作停顿约 4:30–4:50。每段之间用过渡句衔接，不要跳段。
+> 演示部分照读英文；代码部分播放 [CW2_Video_Deck.pptx](video/CW2_Video_Deck.pptx) 第 7–12 页，旁白在该页备注里，代码页只有英文。
 
-录制前按 [DEMO_GUIDE.md](DEMO_GUIDE.md) 起好三个服务。英文口播可直接照读，中文是操作提示，不要念。
+录制前按 [DEMO_GUIDE.md](DEMO_GUIDE.md) 起好三个服务。
 
-## 0:00–0:24 自我介绍与领域（约 70 词）
+## 0:00–0:15 自我介绍
 
-**画面**：`http://127.0.0.1:4200/explore` 首屏，停在首屏不动。
+**画面**：`http://127.0.0.1:4200/explore` 首屏，停住不动。
 
-> Hello, I am Bowen LAI, student number B01089110. COM661 CW2 is individual work; I built the Angular application, its authentication and administrator features, and the documentation and tests. This video has three parts: the interface with a live demo, the code walkthrough, and the testing evidence.
+> Hi, I'm Bowen LAI, student number B01089110. In this video I'll show the Angular front end I built for COM661 CW2, then walk through the code behind its riskiest parts.
 
-中文对照：大家好，我是赖博文（Bowen LAI），学号 B01089110。COM661 CW2 是个人作业，前端由我独立完成：Angular 应用、认证与管理员功能、文档和测试。视频分三部分：界面与实时演示、代码讲解、测试证据。
+中文：大家好，我是赖博文，学号 B01089110。这个视频我先展示为 COM661 CW2 做的 Angular 前端，再讲其中最难处理的几段代码。
 
-## 0:24–0:42 检索与照片（46 词）
+## 0:15–0:40 界面
 
-- 操作：国家选 `Japan`（50 条结果），滚动一屏，指出不同地点照片不同。
+**画面**：停在 Explore，鼠标轻扫过筛选行与卡片。
 
-> Discovery combines name, country, category, rating, access and ordering. Each card shows a licensed photograph matched to its place, so two places in one city no longer share one image. The query lives in the URL, so this result survives a refresh.
+> Let me start with what you see. Everything begins on Explore: one search box, a row of filters, and place cards with their own photographs. The top bar leads to Cities, Compare, Rating insights, and your account. The cards are meant to read like postcards, with the rating as a stamp.
 
-## 0:42–1:00 翻页与收窄（34 词）
+中文：先说界面上有什么。一切从 Explore 开始：一个搜索框、一排筛选、每张都带照片的地点卡片。顶栏通向 Cities、Compare、Rating insights 和账户页。卡片像明信片，评分像邮戳。
 
-- 操作：翻到第 2 页；再在搜索框输入 `museum`，结果收窄到 10 条；指出 URL 同步变化。
+## 0:40–1:20 演示一：检索与翻页
 
-> Pagination keeps the same query state. Typing narrows the set after three hundred milliseconds, and a late response can never replace a newer one because switchMap cancels the previous request.
+- 操作：国家选 Japan（50 条 / 5 页）→ 翻到第 2 页 → 输入 museum 收窄到 10 条 → 点三次 Compare。
 
-## 1:00–1:12 准备对比（22 词）
+> Now let me use it. I'll choose Japan, which gives fifty places over five pages, and scroll through them. Next, page two. As you can see, the address bar carries the whole query, so this link reproduces the result. Now I'll type museum, and the set narrows to ten. Before I leave, I'll add three places to the comparison list.
 
-- 操作：在结果卡片上点三次 Compare，把三个地点加入对比。
+中文：现在实际用一下。选 Japan，得到 50 个地点、5 页，先滚一遍。接下来翻到第 2 页。地址栏带着完整查询，链接能复现结果。然后输入 museum 收窄到 10 条。离开前把三个地点加入对比。
 
-> Three places go into the shortlist here; the comparison page reads them in a moment.
+## 1:20–2:10 演示二：详情、评论、回复、对比、洞察
 
-## 1:12–1:45 详情、评分与写作（55 词）
+- 操作：打开地点 → 指星级分布 → alice 登录 → 写评论提交 → 编辑保存 → 发回复 → 点两次 helpful → `/compare` → `/insights`。
 
-- 操作：打开一个地点；指星级分布；用 alice 登录；写评论提交；再编辑改星级并保存。
+> Let me open one of these places. This is the detail page, with the rating distribution beside the form that adds to it. I'll sign in as alice, and the app returns me here. I'll submit a review, then edit it, so you can see the version check. Below it are replies: I'll add one, then click helpful twice. Next, the comparison page reloads all three records. Finally, insights: a thresholded ranking, and a trend chart with the same numbers in a table.
 
-> The detail page puts rating evidence next to the contribution. Signing in returns to this place. A new review submits with POST; editing loads the review with its ETag and sends that version in If-Match, so someone else's change is rejected instead of overwritten.
+中文：打开其中一个地点。详情页把评分分布放在添加评论的表单旁。用 alice 登录后回到这里，提交评论再编辑，让你看到版本检查。下面是回复，加一条，再点两次 helpful。接着对比页重新拉取三条记录。最后洞察页：带阈值的排行榜，以及数值同表一致的趋势图。
 
-## 1:45–1:58 回复与点赞（26 词）
+## 2:10–2:40 演示三：管理员
 
-- 操作：展开 Replies，发一条回复；点一次 helpful，再点一次取消。
+- 操作：admin 登录 → Destination desk → Accounts → 改角色 → 停用、恢复 → 未登录窗口访问 `/manage`。
 
-> Replies are paginated and their author can edit or delete them. Helpful votes are idempotent: a second click does not create a duplicate.
+> Now the administrator side. I'll sign in as admin and open the Destination desk. Here I can change this member's role, then suspend and restore them, all through one endpoint. To show the guard, I'll open the management URL signed out: the route turns me away, and the API would answer 403 anyway.
 
-## 1:58–2:10 对比（20 词）
+中文：现在是管理员部分。用 admin 登录，打开 Destination desk，改这个会员的角色，再停用、恢复，全部走同一个接口。为了展示守卫，我在未登录窗口打开管理地址：路由把我挡走，接口也会返回 403。
 
-- 操作：打开 `/compare`，展示三个地点的对比表。
+## 2:40–4:25 代码（播放 PPT 第 7–12 页，照备注念）
 
-> Comparison reloads the three records, so the table shows current values rather than a cached snapshot.
+每页备注就是该页旁白，开头都带过渡句（"Let me move to the code…"、"Next…"、"Then…"、"After that…"、"Now…"、"Finally…"）。
 
-## 2:10–2:24 洞察（26 词）
+| 页 | 标题 | 文件 | 讲什么 |
+|---:|---|---|---|
+| 7 | How a URL becomes a request | `pages/explore.ts` | 完整 state 流：parseFilters → switchMap → scan |
+| 8 | Conditional writes in one place | `core/api.service.ts` | 完整 updateReview：If-Match 与 412 |
+| 9 | A save that survives a conflict | `shared/review-editor.ts` | 完整 save()：防重复提交、冲突标记 |
+| 10 | The administrator update | `pages/manage.ts` | setRole / toggleActive / changeUser 三件套 |
+| 11 | The photograph chain | `shared/travel-photo.ts` | 指令的候选链与逐级回退 |
+| 12 | Session and route guards | `core/auth.service.ts` | restore、interceptor、两个守卫 |
 
-- 操作：`/insights`，选一个分类，展示排行榜与月度趋势，展开 Read the trend data 表格。
-
-> Insights adds a review-count threshold for rankings and a period-by-period trend. The chart maps the API's averages, and the same values appear in a table.
-
-## 2:24–2:45 管理员用户管理（40 词）
-
-- 操作：以 admin 登录 → 目的地台 → Accounts → 把某会员角色改为 admin，再改回；停用再恢复；用未登录窗口访问 `/manage` 展示被挡回。
-
-> Administrators change a role and suspend or restore an account through one PATCH. The server refuses self-change and the removal of the last administrator. A visitor who types the management URL is turned away by the guard.
-
-## 2:45–4:35 代码走查（播放 PPT，旁白在备注里）
-
-代码段不录 VS Code 屏幕，播放 [CW2_Video_Deck.pptx](video/CW2_Video_Deck.pptx)（17 页：前 5 页纯文字，其后 10 页代码，末 2 页证据与检查）。每页备注就是这一页要说的话，录制时用"演示者视图"照读。
-
-| 页 | 文件 |
-|---:|---|
-| 2 | `pages/explore.ts` — URL 状态与 switchMap |
-| 3 | `pages/explore.ts` — 防抖与写回 URL |
-| 4 | `core/api.service.ts` — If-Match 条件写 |
-| 5 | `core/api.service.ts` — 管理员账户更新 |
-| 6 | `shared/review-editor.ts` — 草稿与 412/409 |
-| 7 | `shared/travel-photo.ts` — 拒绝静态地图与不安全协议 |
-| 8 | `shared/travel-photo.ts` — 地点→城市→分类的回退链 |
-| 9 | `core/auth.service.ts` — 用 /users/me 恢复身份 |
-| 10 | `core/auth.service.ts` — Bearer 作用域与两个守卫 |
-| 11 | `core/remote.ts` — loading/ready/error |
-
-## 4:35–4:50 证据与运行（30 词）
+## 4:25–4:45 证据与结尾
 
 **画面**：切到 Testing Summary 第一页，再切回应用。
 
-> All forty-two endpoint combinations are exercised from the interface, with forty-two browser scenarios and thirty-eight unit tests recorded beside the code.
+> Before I finish, the evidence: forty-two endpoint combinations from the interface, forty-two browser scenarios and thirty-eight unit tests, all beside the code.
+
+中文：最后是证据：界面上全部 42 个接口组合、42 个浏览器场景、38 个单测，都放在代码旁边。
 
 ## 录制检查
 
-1. 时长 ≤ 5:00，目标 4:50，全程有声；开头 10 秒是自我介绍（赖博文 / Bowen LAI / B01089110）。
-2. 确保演示里出现：翻页成功、收窄结果、三个地点进对比、评论的增改删、管理员改角色/停用/恢复、未登录访问 `/manage` 被挡。
-3. 代码段用 PPT 演示者视图，照备注念；不要额外念文件路径。
-4. 导出后命名 `B01089110_Bowen_LAI_CW2_Video.mp4`，放进 `cw2/final_submission/`。
+1. 时长 ≤ 5:00，目标 4:50，全程有声；开头 10 秒自我介绍。
+2. 段与段之间必须有过渡句，不要静默跳段。
+3. 代码页只有英文，不要额外念文件路径。
+4. 导出命名 `B01089110_Bowen_LAI_CW2_Video.mp4`，放进 `cw2/final_submission/`。
