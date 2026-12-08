@@ -2,13 +2,13 @@
 
 ## Result and purpose
 
-Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **41 browser acceptance scenarios** and **36 unit/component tests**. The browser request logs cover all 41/41 CW1 business method/path combinations. No browser runtime errors were recorded.
+Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed **42 browser acceptance scenarios** and **39 unit/component tests**. The browser request logs cover all 42/42 CW1 business method/path combinations. No browser runtime errors were recorded.
 
 The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.
 
 ## Environment and commands
 
-- Baseline recorded at 2026-12-07T07:41:56.810Z; extended run 2026-12-07T07:42:10.886Z; journey regressions 2026-12-07T07:42:20.925Z (all UTC), Asia/Shanghai browser timezone.
+- Baseline recorded at 2026-12-08T07:09:17.730Z; extended run 2026-12-08T07:09:32.899Z; journey regressions 2026-12-08T07:09:43.608Z (all UTC), Asia/Shanghai browser timezone.
 - Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.
 - Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.
 - Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.
@@ -49,19 +49,20 @@ From frontend/: **npm ci**, **npm run build**, **npm run test:ci**, **npx playwr
 | B26 | City and place PATCH/PUT operations preserve their nested resources | Passed |
 | B27 | A concurrent city change rejects the stale save and retains the draft | Passed |
 | B28 | Administrator account lists and paginated audit logs show server data | Passed |
-| B29 | Administrative deletion removes the selected place and city | Passed |
-| B30 | New public, account and management routes fit phone and tablet widths | Passed |
-| B31 | Discovery loads local photographs and contains no coursework banners | Passed |
-| B32 | A new city invalidates the catalog and cities beyond page one stay selectable | Passed |
-| B33 | Saved place and city photographs render publicly and new categories appear immediately | Passed |
-| B34 | City filters, detail navigation and sign-in return preserve the complete journey | Passed |
-| B35 | City filtering rejects inverted ratings locally and recovers without clearing context | Passed |
-| B36 | A failed saved image falls back to a real local travel photograph | Passed |
-| B37 | Daily, weekly and quarterly trends expose precise periods and all-category series stay separate | Passed |
-| B38 | Overview totals match the API and inverted dates show actionable validation | Passed |
-| B39 | A deleted last item on a city page recovers to the last available page | Passed |
-| B40 | Deleted destinations provide a clear return path and recoverable catalog failures offer retry | Passed |
-| B41 | New overview and city filters fit mobile and tablet widths | Passed |
+| B29 | Administrators change a member role and account status | Passed |
+| B30 | Administrative deletion removes the selected place and city | Passed |
+| B31 | New public, account and management routes fit phone and tablet widths | Passed |
+| B32 | Discovery loads local photographs and contains no coursework banners | Passed |
+| B33 | A new city invalidates the catalog and cities beyond page one stay selectable | Passed |
+| B34 | Saved place and city photographs render publicly and new categories appear immediately | Passed |
+| B35 | City filters, detail navigation and sign-in return preserve the complete journey | Passed |
+| B36 | City filtering rejects inverted ratings locally and recovers without clearing context | Passed |
+| B37 | A failed saved image falls back to a real local travel photograph | Passed |
+| B38 | Daily, weekly and quarterly trends expose precise periods and all-category series stay separate | Passed |
+| B39 | Overview totals match the API and inverted dates show actionable validation | Passed |
+| B40 | A deleted last item on a city page recovers to the last available page | Passed |
+| B41 | Deleted destinations provide a clear return path and recoverable catalog failures offer retry | Passed |
+| B42 | New overview and city filters fit mobile and tablet widths | Passed |
 
 The CRUD sequence registers a temporary account, creates one review, verifies the persisted representation, edits it, introduces a competing version through the API, confirms a 412 while retaining the draft, verifies another user's 403, and deletes the contribution through the UI. The logout check confirms server-side token rejection after revocation. The test restores the review count and deactivates its account afterwards. The complete verification database is then removed; evidence/verification-isolation.json compares hashes and counts of the original cities, users and audit_log collections before and after testing.
 
@@ -77,40 +78,42 @@ The journey regressions cover the former audit gaps: catalog pagination beyond 1
 |---|---|---|
 | U01 | serializes combined filters and never sends blank filters | core/core.spec.ts |
 | U02 | sends a typed review with POST | core/core.spec.ts |
-| U03 | sends PUT with the version read by the editor | core/core.spec.ts |
-| U04 | protects DELETE with an If-Match header | core/core.spec.ts |
-| U05 | normalizes reply and audit timestamps before local date formatting | core/core.spec.ts |
-| U06 | preserves reply versions and distinguishes partial from replacement updates | core/core.spec.ts |
-| U07 | protects likes with the version read immediately before the operation | core/core.spec.ts |
-| U08 | keeps a partial city update separate from a full replacement | core/core.spec.ts |
-| U09 | updates profile identity only after a successful response | core/core.spec.ts |
-| U10 | loads every catalog page, shares the result, and invalidates it after successful writes | core/core.spec.ts |
-| U11 | recovers a catalog failure on explicit retry without requiring a page reload | core/core.spec.ts |
-| U12 | forwards city-scoped filters and recovers an out-of-range results page | core/core.spec.ts |
-| U13 | canonicalizes an empty stale results page without issuing an unnecessary second read | core/core.spec.ts |
-| U14 | restores identity from the API rather than trusting a stored user profile | core/core.spec.ts |
-| U15 | clears identity and the stored token after a protected 401 | core/core.spec.ts |
-| U16 | does not restore expired credentials | core/core.spec.ts |
-| U17 | normalizes invalid query parameters instead of forwarding them | core/core.spec.ts |
-| U18 | preserves valid combined search and pagination | core/core.spec.ts |
-| U19 | prevents external and protocol-relative post-login redirects | core/core.spec.ts |
-| U20 | drops corrupted, duplicated and excessive saved comparison records | core/core.spec.ts |
-| U21 | enforces the three-place limit without silently replacing a selection | core/core.spec.ts |
-| U22 | turns request errors into visible recoverable remote states | core/core.spec.ts |
-| U23 | emits loading before the ready payload | core/core.spec.ts |
-| U24 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
-| U25 | distinguishes daily, weekly, monthly and quarterly periods in UTC | core/core.spec.ts |
-| U26 | keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs | core/core.spec.ts |
-| U27 | prefers the place photograph and falls back through city to category | core/core.spec.ts |
-| U28 | prefers the destination photograph over the category cover | core/core.spec.ts |
-| U29 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
-| U30 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
-| U31 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
-| U32 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
-| U33 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
-| U34 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
-| U35 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
-| U36 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
+| U03 | sends an administrator account update with PATCH | core/core.spec.ts |
+| U04 | sends PUT with the version read by the editor | core/core.spec.ts |
+| U05 | protects DELETE with an If-Match header | core/core.spec.ts |
+| U06 | normalizes reply and audit timestamps before local date formatting | core/core.spec.ts |
+| U07 | preserves reply versions and distinguishes partial from replacement updates | core/core.spec.ts |
+| U08 | protects likes with the version read immediately before the operation | core/core.spec.ts |
+| U09 | keeps a partial city update separate from a full replacement | core/core.spec.ts |
+| U10 | updates profile identity only after a successful response | core/core.spec.ts |
+| U11 | loads every catalog page, shares the result, and invalidates it after successful writes | core/core.spec.ts |
+| U12 | recovers a catalog failure on explicit retry without requiring a page reload | core/core.spec.ts |
+| U13 | forwards city-scoped filters and recovers an out-of-range results page | core/core.spec.ts |
+| U14 | canonicalizes an empty stale results page without issuing an unnecessary second read | core/core.spec.ts |
+| U15 | restores identity from the API rather than trusting a stored user profile | core/core.spec.ts |
+| U16 | clears identity and the stored token after a protected 401 | core/core.spec.ts |
+| U17 | does not restore expired credentials | core/core.spec.ts |
+| U18 | normalizes invalid query parameters instead of forwarding them | core/core.spec.ts |
+| U19 | preserves valid combined search and pagination | core/core.spec.ts |
+| U20 | prevents external and protocol-relative post-login redirects | core/core.spec.ts |
+| U21 | drops corrupted, duplicated and excessive saved comparison records | core/core.spec.ts |
+| U22 | enforces the three-place limit without silently replacing a selection | core/core.spec.ts |
+| U23 | turns request errors into visible recoverable remote states | core/core.spec.ts |
+| U24 | emits loading before the ready payload | core/core.spec.ts |
+| U25 | distinguishes a capacity error from a stale edit | core/core.spec.ts |
+| U26 | distinguishes daily, weekly, monthly and quarterly periods in UTC | core/core.spec.ts |
+| U27 | keeps valid saved photographs while using scenic covers for legacy maps and unsafe URLs | core/core.spec.ts |
+| U28 | prefers the place photograph and falls back through city to category | core/core.spec.ts |
+| U29 | orders the fallback chain from place to city to category | core/core.spec.ts |
+| U30 | prefers the destination photograph over the category cover | core/core.spec.ts |
+| U31 | rejects inverted rating ranges without rejecting an open-ended range | core/core.spec.ts |
+| U32 | preserves UTC period boundaries when the API omits a timezone suffix | core/core.spec.ts |
+| U33 | blocks an empty or whitespace-only review | shared/review-editor.spec.ts |
+| U34 | trims a valid contribution and emits success after the server response | shared/review-editor.spec.ts |
+| U35 | prevents a repeated click from creating two contributions | shared/review-editor.spec.ts |
+| U36 | loads an existing representation and sends its original ETag | shared/review-editor.spec.ts |
+| U37 | retains the draft on 412 and blocks blind overwrite attempts | shared/review-editor.spec.ts |
+| U38 | preserves input on a network failure and allows an explicit retry | shared/review-editor.spec.ts |
 
 HTTP tests inspect method, body, query parameters and headers. Editor tests assert pending-state deduplication, original ETag use, whitespace validation, retained input after failure and conflict blocking. The UTC boundary test ensures a timezone-less UTC period from PyMongo is explicitly suffixed before browser date formatting.
 
@@ -127,7 +130,7 @@ HTTP tests inspect method, body, query parameters and headers. Editor tests asse
 | Cities and nearby search | 0 | 70 | 4.85:1 |
 | Review discussion | 0 | 107 | 4.6:1 |
 | Destination management | 0 | 80 | 4.85:1 |
-| Administrator accounts | 0 | 111 | 4.85:1 |
+| Administrator accounts | 0 | 132 | 4.85:1 |
 | Administrator activity | 0 | 111 | 4.85:1 |
 | Photographic discovery | 0 | 187 | 3.07:1 |
 | All-category rating insights | 0 | 292 | 4.59:1 |

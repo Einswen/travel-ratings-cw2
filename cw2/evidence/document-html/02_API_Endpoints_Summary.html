@@ -5,7 +5,7 @@ h1{font-size:25pt;line-height:1.12;letter-spacing:-.5pt;margin:0 0 16pt;color:#2
 p{margin:0 0 9pt;orphans:3;widows:3}ul,ol{padding-left:18pt;margin:8pt 0 12pt}li{margin-bottom:5pt}a{color:#243a78;text-decoration:none;overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin:12pt 0 17pt;table-layout:fixed}th,td{border:1px solid #cdd3df;padding:6pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf0f8;text-align:left;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}
 code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
-</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>API Endpoints Summary</h1>
+</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 8 December 2026</div><h1>API Endpoints Summary</h1>
 <h2>Purpose and scope</h2>
 <p>The Travel Ratings frontend is an Angular application served from <code>http://127.0.0.1:4200</code>. It calls the CW1 Flask and MongoDB API through the same-origin prefix <code>/api/v1</code>, which the development server and the production preview proxy to <code>http://127.0.0.1:5002</code>. Keeping the API on the frontend origin removes the need for broad CORS permissions on the existing backend.</p>
 <p>The frontend exercises <strong>42 business method/path combinations</strong>: the 41 CW1 endpoints plus one administrator account update added for CW2. Each one is reached by a user action in the application and observed in the browser request log.</p>
@@ -615,7 +615,7 @@ interface Login { access_token: string; expires_in: number; user: User; }
 <tr>
 <td>Openverse photography</td>
 <td>Wikimedia, Flickr and other open collections</td>
-<td>Two licensed photographs for every city and place category; 1,000 files cover 100 cities and bind to all 1,000 places. Title, creator, licence and source page in <code>public/photos/places/SOURCES.json</code></td>
+<td>Two licensed photographs for every city and place category; 959 files cover 100 cities and bind to 986 of the 1,000 places. Title, creator, licence and source page in <code>public/photos/places/SOURCES.json</code></td>
 </tr>
 <tr>
 <td>OpenStreetMap</td>

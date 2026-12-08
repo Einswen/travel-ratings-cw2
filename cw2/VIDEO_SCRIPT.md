@@ -62,9 +62,9 @@
 
 **画面**：切到 Testing Summary 第一页，再切回应用。
 
-> Before I finish, the evidence: forty-two endpoint combinations from the interface, forty-two browser scenarios and thirty-eight unit tests, all beside the code.
+> Before I finish, the evidence: forty-two endpoint combinations from the interface, forty-two browser scenarios and thirty-nine unit tests, all beside the code.
 
-中文：最后是证据：界面上全部 42 个接口组合、42 个浏览器场景、38 个单测，都放在代码旁边。
+中文：最后是证据：界面上全部 42 个接口组合、42 个浏览器场景、39 个单测，都放在代码旁边。
 
 ## 录制检查
 

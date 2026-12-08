@@ -58,7 +58,7 @@ CODE = [
     ('c1-explore-stream', 'How a URL becomes a request', 'pages/explore.ts',
      "Let me move to the code, starting with the discovery state in explore.ts. This block turns the query string into one stream: every route change is parsed, switchMap replaces the request in flight, and scan keeps the last good page on screen while the next loads. That is why a slow response cannot overwrite a newer search."),
     ('c2-api-conditional', 'Conditional writes in one place', 'core/api.service.ts',
-     "Next, the API service. Every mutation is typed and passes through this method, and the key line is If-Match: it carries the version the user read, so a concurrent save gets 412 instead of being overwritten."),
+     "Next, the API service. Every mutation goes through this service, and this is the review update: the key line is If-Match, which carries the version the user read, so a concurrent save gets 412 instead of being overwritten."),
     ('c3-review-save', 'A save that survives a conflict', 'shared/review-editor.ts',
      "Then the review editor, and this is the whole save method. It refuses to run twice, chooses create or update, and on failure keeps the draft and records whether the error was a version conflict."),
     ('c4-admin-account', 'The administrator update', 'pages/manage.ts',
@@ -70,8 +70,8 @@ CODE = [
 ]
 
 CLOSING = ('证据与结尾', 'Evidence and close', [
-    ('English（照读）', "Before I finish, the evidence: forty-two endpoint combinations from the interface, forty-two browser scenarios and thirty-eight unit tests, all beside the code.", INK, 15),
-    ('中文', '最后是证据：记录下来的运行覆盖了界面上全部 42 个接口组合、42 个浏览器场景和 38 个单测，都放在代码旁边。这就是本次提交。', MUTED, 13),
+    ('English（照读）', "Before I finish, the evidence: forty-two endpoint combinations from the interface, forty-two browser scenarios and thirty-nine unit tests, all beside the code.", INK, 15),
+    ('中文', '最后是证据：记录下来的运行覆盖了界面上全部 42 个接口组合、42 个浏览器场景和 39 个单测，都放在代码旁边。这就是本次提交。', MUTED, 13),
 ], 'End on a full stop.')
 
 CHECKS = ('录制检查', 'Before you export', [

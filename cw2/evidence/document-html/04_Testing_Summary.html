@@ -5,13 +5,13 @@ h1{font-size:25pt;line-height:1.12;letter-spacing:-.5pt;margin:0 0 16pt;color:#2
 p{margin:0 0 9pt;orphans:3;widows:3}ul,ol{padding-left:18pt;margin:8pt 0 12pt}li{margin-bottom:5pt}a{color:#243a78;text-decoration:none;overflow-wrap:anywhere}
 table{border-collapse:collapse;width:100%;font-size:8.2pt;line-height:1.4;margin:12pt 0 17pt;table-layout:fixed}th,td{border:1px solid #cdd3df;padding:6pt;vertical-align:top;overflow-wrap:anywhere}th{background:#edf0f8;text-align:left;font-weight:700}thead{display:table-header-group}tr{break-inside:avoid}
 code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font:7.2pt/1.42 Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f5f8;padding:10pt;margin:10pt 0;tab-size:2}blockquote{border:1px solid #cdd3df;padding:10pt;margin:12pt 0}img{max-width:100%}.meta{font-size:8pt;color:#596373;margin-bottom:20pt}.file-start{break-before:page}.code-listing pre{background:white;padding:0;font-size:7pt;line-height:1.45}.code-listing h2{font-size:13pt}.code-listing{font-size:9pt}
-</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 7 December 2026</div><h1>Application Testing Summary</h1>
+</style><body><div class="meta">COM661 CW2 · Bowen LAI · B01089110 · 8 December 2026</div><h1>Application Testing Summary</h1>
 <h2>Result and purpose</h2>
-<p>Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed <strong>42 browser acceptance scenarios</strong> and <strong>37 unit/component tests</strong>. The browser request logs cover all 42/42 CW1 business method/path combinations. No browser runtime errors were recorded.</p>
+<p>Travel Ratings was verified as a complete discovery-to-contribution workflow against the production Angular build and the real CW1 API on a temporary clone of the CW2 MongoDB database. The latest recorded run passed <strong>42 browser acceptance scenarios</strong> and <strong>39 unit/component tests</strong>. The browser request logs cover all 42/42 CW1 business method/path combinations. No browser runtime errors were recorded.</p>
 <p>The checks focus on the mechanisms that make the workflow dependable: combined query state, back navigation, real persistent CRUD, ownership, original-version conflict handling and session revocation. Component tests isolate request and editor boundaries; browser checks exercise the complete UI and server interaction.</p>
 <h2>Environment and commands</h2>
 <ul>
-<li>Baseline recorded at 2026-12-07T10:13:40.498Z; extended run 2026-12-07T10:13:54.622Z; journey regressions 2026-12-07T10:14:03.906Z (all UTC), Asia/Shanghai browser timezone.</li>
+<li>Baseline recorded at 2026-12-08T07:09:17.730Z; extended run 2026-12-08T07:09:32.899Z; journey regressions 2026-12-08T07:09:43.608Z (all UTC), Asia/Shanghai browser timezone.</li>
 <li>Chromium 159.0.8154.6; desktop, tablet and phone widths 1440, 768 and 390 pixels.</li>
 <li>Node.js v24.15.0; Angular core 21.2.27; RxJS 7.8.2.</li>
 <li>Angular production build, Flask API on 5003, verification preview on 4201, MongoDB 8.0.34 on 27019. The verification runner clones travel_ratings_cw2 into a temporary database and removes only that clone on exit. Normal user preview remains on 4200/API 5002.</li>
@@ -394,46 +394,51 @@ code{font-family:Menlo,monospace;font-size:.88em;overflow-wrap:anywhere}pre{font
 </tr>
 <tr>
 <td>U29</td>
-<td>prefers the destination photograph over the category cover</td>
+<td>orders the fallback chain from place to city to category</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U30</td>
-<td>rejects inverted rating ranges without rejecting an open-ended range</td>
+<td>prefers the destination photograph over the category cover</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U31</td>
-<td>preserves UTC period boundaries when the API omits a timezone suffix</td>
+<td>rejects inverted rating ranges without rejecting an open-ended range</td>
 <td>core/core.spec.ts</td>
 </tr>
 <tr>
 <td>U32</td>
+<td>preserves UTC period boundaries when the API omits a timezone suffix</td>
+<td>core/core.spec.ts</td>
+</tr>
+<tr>
+<td>U33</td>
 <td>blocks an empty or whitespace-only review</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U33</td>
+<td>U34</td>
 <td>trims a valid contribution and emits success after the server response</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U34</td>
+<td>U35</td>
 <td>prevents a repeated click from creating two contributions</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U35</td>
+<td>U36</td>
 <td>loads an existing representation and sends its original ETag</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U36</td>
+<td>U37</td>
 <td>retains the draft on 412 and blocks blind overwrite attempts</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
 <tr>
-<td>U37</td>
+<td>U38</td>
 <td>preserves input on a network failure and allows an explicit retry</td>
 <td>shared/review-editor.spec.ts</td>
 </tr>
