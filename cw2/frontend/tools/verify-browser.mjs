@@ -67,7 +67,7 @@ try {
       if (new URL(route.request().url()).searchParams.get('category') === 'Museum') {
         markStarted(); await gate;
       }
-      try { await route.continue(); } catch { /* Superseded requests are intentionally cancelled. */ }
+      try { await route.continue(); } catch { /* Superseded requests are cancelled. */ }
     };
     await page.route('**/api/v1/places?*', handler);
     const before = await page.evaluate(() => {

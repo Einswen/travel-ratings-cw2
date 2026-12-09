@@ -81,7 +81,7 @@ ${allAccessibility.map((x, i) => `| ${x.page} | ${x.violations.length} | ${allCo
 
 The measured text samples use computed CSS colours rasterised through canvas, ancestor solid backgrounds and the WCAG luminance formula. The checks require 4.5:1 for body text or 3:1 for large text. All measured samples passed. Incomplete axe checks stay in the report. The supplemental measurement covers solid, opaque colour pairs.
 
-The browser run also checks keyboard skip navigation and document width at 390, 768 and 1440 pixels. The comparison uses an intentionally scrollable semantic table. These results cover the routes and states listed above.
+The browser run also checks keyboard skip navigation and document width at 390, 768 and 1440 pixels. The comparison uses a scrollable semantic table. These results cover the routes and states listed above.
 
 ## Build, dependencies and evidence
 
