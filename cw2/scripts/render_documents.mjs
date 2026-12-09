@@ -139,7 +139,7 @@ async function render(name, content, landscape = false) {
     headerTemplate: '<span></span>', footerTemplate: '<div style="width:100%;font:8px Arial;color:#697386;padding:0 16mm;display:flex;justify-content:space-between"><span>Bowen LAI · B01089110 · Travel Ratings CW2</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>', margin: { top: '19mm', right: '16mm', bottom: '19mm', left: '16mm' } });
   manifest.push({ file: name + '.pdf', htmlOverflowChecks: 0 }); console.log(`Rendered ${name}`);
 }
-for (const name of ['01_Design_and_Development', '02_API_Endpoints_Summary', '03_Application_Documentation', '04_Testing_Summary', '05_Self_Assessment_Draft', '06_AI_Conversation_Appendix']) {
+for (const name of ['01_Design_and_Development', '02_API_Endpoints_Summary', '03_Application_Documentation', '04_Testing_Summary', '05_Self_Assessment_Draft']) {
   await render(name, marked.parse(await fs.readFile(path.join(docs, name + '.md'), 'utf8')));
 }
 

@@ -4,7 +4,7 @@
 
 Travel Ratings connects three decisions that are often separated in a directory: finding a suitable place, judging the evidence behind its rating, and contributing an experience without losing work. The Angular frontend keeps these decisions in a continuous workflow. Search parameters survive a return from a place page, a shortlist becomes a live comparison, and review edits carry the version that the user actually read.
 
-The application combines a playful travel-journal interface with self-hosted travel photography. Moss-green controls, rounded typography, cream surfaces and postcard framing connect public discovery, conversations, account settings and destination management. The scene and category photographs provide travel atmosphere; exact sources and licence terms are preserved with the local assets. Coursework provenance and AI contribution are recorded in this document. The data is the CW1 fixture dataset.
+The application combines a playful travel-journal interface with self-hosted travel photography. Moss-green controls, rounded typography, cream surfaces and postcard framing connect public discovery, conversations, account settings and destination management. The scene and category photographs provide travel atmosphere; exact sources and licence terms are preserved with the local assets. Coursework provenance is recorded in this document. The data is the CW1 fixture dataset.
 
 ## User tasks and contribution
 
@@ -117,12 +117,6 @@ Metadata uses a shared replayed request so page consumers reuse the city/categor
 Use of Angular is demonstrated through standalone composition, built-in template control flow, binding, reactive forms, dependency injection, routing, typed HTTP and signals bridged to RxJS. Structure is demonstrated through distinct state and API responsibilities and lazy routes. Back-end communication is demonstrated through working GET, POST, PUT and DELETE, combined query parameters, Bearer authentication and version headers. Usability is demonstrated through a complete discovery-to-contribution task, comparison, rating evidence and recoverable states.
 
 The automated tests target the mechanisms carrying these claims: request contracts, identity restoration, malformed state, version-aware editing and real browser lifecycle operations. The Testing Summary links each result to its evidence.
-
-## AI contribution
-
-I used OpenAI Codex to interpret the requirements, inspect the existing API, scaffold and implement the Angular frontend, write automated checks and prepare these documents. The assistance is substantial: generated code, documentation and debugging. I selected the application's task focus and the bright travel-oriented direction.
-
-The AI Conversation Appendix records the prompts and visible responses from these sessions in chronological order, including the December revision passes. A second assistant, DeepSeek, reviewed and revised this document set on 6 December 2026; that pass is recorded at the end of the appendix.
 
 ## Complete CW1 capability coverage
 

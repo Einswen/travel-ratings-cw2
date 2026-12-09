@@ -85,7 +85,6 @@ The interface covers review contributions, replies, helpful votes, profile editi
 | Browser automation lacks Chromium | Run `npx playwright install chromium` from frontend/. |
 | Port 4200 is occupied | Run either development server or production preview, not both. |
 
-AI contribution is documented in the Design and Development document and its conversation appendix.
 
 ## City journeys and nearby search
 

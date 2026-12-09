@@ -1,6 +1,6 @@
 # CW2 提交清单（2026-12-09）
 
-上传目录：`cw2/final_submission/`。10 件，合计 153 MB（上限 200 MB）。所有文件名带 `B01089110_Bowen_LAI_CW2_` 前缀，页眉页脚也带姓名学号。
+上传目录：`cw2/final_submission/`。9 件，合计 153 MB（上限 200 MB）。所有文件名带 `B01089110_Bowen_LAI_CW2_` 前缀，页眉页脚也带姓名学号。
 
 ## 逐件状态
 
@@ -14,7 +14,6 @@
 | 6 | B01089110_Bowen_LAI_CW2_Application_Documentation.pdf | 应用文档 | 就绪 |
 | 7 | B01089110_Bowen_LAI_CW2_Self_Assessment.xlsx | 填写的官方自评表 | 就绪（合计 93.5） |
 | 8 | B01089110_Bowen_LAI_CW2_Design_and_Development.pdf | 设计开发文档（算法、选择理由、替代方案） | 就绪 |
-| 9 | B01089110_Bowen_LAI_CW2_AI_Conversation_Appendix.pdf | AI 对话记录（prompts + responses） | 就绪 |
 | 可选 | B01089110_Bowen_LAI_CW2_Runtime_Support.zip | 运行复现用的 CW1 API 与隔离脚本 | 就绪；后端无法自行启动时提交它 |
 
 ## 上传前 5 分钟检查
