@@ -28,7 +28,7 @@ const audit = JSON.parse(await fs.readFile(path.join(root, 'evidence/npm-audit.j
 const packageJson = JSON.parse(await fs.readFile(path.join(root, 'frontend/package.json'), 'utf8'));
 const versions = JSON.parse(await fs.readFile(path.join(root, 'evidence/dependency-versions.json'), 'utf8'));
 const unitNames = [];
-for (const filename of ['src/app/core/core.spec.ts', 'src/app/shared/review-editor.spec.ts']) {
+for (const filename of ['src/app/core/core.spec.ts', 'src/app/shared/review-editor.spec.ts', 'src/app/shared/travel-photo.spec.ts']) {
   const source = await fs.readFile(path.join(root, 'frontend', filename), 'utf8');
   for (const match of source.matchAll(/\bit\('([^']+)'/g)) unitNames.push({ name: match[1], file: filename });
 }
