@@ -167,7 +167,7 @@ The production build passed within the configured initial-bundle budget. The rec
 
 ## Interpretation and review scope
 
-The evidence records the implemented task flow and its tested failure boundaries. The automated browser run uses Chromium at the three widths listed above; coverage percentages were not part of this run.
+The evidence records the implemented task flow and its tested failure boundaries. The automated browser run uses Chromium at the three widths listed above.
 
 The frontend ZIP was also extracted into a separate empty directory. An offline npm ci from the cached registry packages, a production build and the unit/component run all returned exit code zero. This checks that the code archive is rebuildable without copying the working node_modules folder.
 

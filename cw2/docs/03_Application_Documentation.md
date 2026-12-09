@@ -22,7 +22,7 @@ An unavailable record is shown individually and can be removed. Clear comparison
 
 ## Place details and reviews
 
-The detail route is `/places/{cityId}/{placeId}`. It presents the description, practical facts, an optional external coordinates link, review distribution and paginated reviews. Contributors are shown as the current user or a stable shortened traveller identifier because the API does not expose public display names in review responses.
+The detail route is `/places/{cityId}/{placeId}`. It presents the description, practical facts, an optional external coordinates link, review distribution and paginated reviews. Contributors are shown as the current user or a stable shortened traveller identifier.
 
 Read-only replies are available through native disclosure controls. Review ordering can switch between newest and highest rating. Write a review opens an inline form; signed-out visitors are directed to sign in and returned to the place after authentication.
 
@@ -66,7 +66,7 @@ The tab stores its token and expiry in session storage and validates a restored 
 
 See the project README for exact commands. The API runner and seed use database `travel_ratings_cw2` at MongoDB port 27019. The API is on port 5002 and the frontend on 4200. The CW1 database on port 27018 stays separate. To use a different environment, configure the runner and proxy deliberately and keep the `/api/v1` path contract.
 
-The frontend requires Node.js 24 and its lockfile dependencies. `npm ci`, `npm run build`, `npm run test:ci` and `npm run verify:browser` provide the repeatable workflow. The production preview is a local Node HTTP server, not a hosted deployment. A public deployment would need a production API process, HTTPS, managed secrets and persistent database operations.
+The frontend requires Node.js 24 and its lockfile dependencies. `npm ci`, `npm run build`, `npm run test:ci` and `npm run verify:browser` provide the repeatable workflow. The production preview serves the built application from a local Node HTTP server.
 
 ## Accessibility and current scope
 

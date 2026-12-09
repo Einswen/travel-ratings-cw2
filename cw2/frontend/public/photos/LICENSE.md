@@ -14,4 +14,4 @@ The six category covers (attraction, cafe, journey, museum, park, restaurant) co
 
 ## Use
 
-Photography provides travel atmosphere and destination covers. A photograph is not a verified depiction of an individual listing; place records in the fixture dataset are synthetic, and the photographs are matched by city and category where available; category-only covers are identified in the per-file source records. Image selection was made by the project; where a source records no photographer name, `SOURCES.json` leaves the creator field empty rather than asserting one.
+Photography provides travel atmosphere and destination covers. Place records in the fixture dataset are synthetic, and photographs are matched by city and category where available; category-only covers are identified in the per-file source records. Sources and licences are recorded per file, and where a source names no photographer the creator field stays empty.

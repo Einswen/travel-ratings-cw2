@@ -28,6 +28,6 @@ npx playwright install chromium
 npm run verify:browser
 ```
 
-The browser run requires the preview and API/database to be running. It writes reports to the sibling `evidence/` folder, creates a temporary synthetic account, cleans up its review and deactivates that account. No credentials are written to the report.
+The browser run requires the preview and API/database to be running. It writes reports to the sibling `evidence/` folder, creates a temporary synthetic account, cleans up its review and deactivates that account.
 
-The source uses Angular standalone components, lazy routes, reactive forms, strict typed HTTP, signals and RxJS. Source tests are under `src/app/`; `tools/verify-browser.mjs` checks actual persistent flows and accessibility. Documentation and source listing are supplied separately. `node_modules`, `.angular` and build output are intentionally excluded from the code ZIP.
+The source uses Angular standalone components, lazy routes, reactive forms, strict typed HTTP, signals and RxJS. Source tests are under `src/app/`; `tools/verify-browser.mjs` checks actual persistent flows and accessibility. Documentation and source listing are supplied separately. `node_modules`, `.angular` and build output are excluded from the code ZIP.
